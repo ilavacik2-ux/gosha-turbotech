@@ -3891,7 +3891,12 @@ window.toggleTeamExpand = function() {
 function renderTeamGrid(teamList) {
   const grid = document.getElementById('teamGrid');
   if (!grid || !Array.isArray(teamList)) return;
-  grid.innerHTML = teamList.map((m, idx) => {
+  const visibleTeam = teamList.filter(m => {
+    const photo = (m.photo && typeof m.photo === 'string') ? m.photo.trim() : '';
+    const hasPhoto = Boolean(photo && !photo.includes('tildacdn.com') && !photo.includes('team_pilot_paddock') && !photo.includes('rdrc_team_huddle') && !photo.includes('team_female_pilot'));
+    return hasPhoto || m.id === 'm_gosha';
+  });
+  grid.innerHTML = visibleTeam.map((m, idx) => {
     const rawPhoto = (m.photo && typeof m.photo === 'string') ? m.photo.trim() : '';
     const hasPhoto = Boolean(rawPhoto && !rawPhoto.includes('tildacdn.com') && !rawPhoto.includes('team_pilot_paddock') && !rawPhoto.includes('rdrc_team_huddle') && !rawPhoto.includes('team_female_pilot'));
     const social = m.social ? String(m.social) : '';
