@@ -2177,18 +2177,23 @@ function sanitizeTeamMemberApp(m) {
   return m;
 }
 
+const TEAM_DATA_CACHE_VERSION = '20261130-team-portraits';
+
 async function syncTeamFromAPI() {
   let hasValidLocal = false;
-  // 1. Instant check from admin localStorage
+  let cachedLocalTeam = null;
+  // Use browser-cached team data only after it has been refreshed for this release.
   try {
     const local = localStorage.getItem('gtt_admin_team_db') || localStorage.getItem('gtt_team_v2');
     if (local) {
       const parsed = JSON.parse(local);
       if (Array.isArray(parsed) && parsed.length > 0) {
-        const clean = parsed.map(sanitizeTeamMemberApp);
-        cachedTeamData = clean;
-        renderTeamGrid(clean);
-        hasValidLocal = true;
+        cachedLocalTeam = parsed.map(sanitizeTeamMemberApp);
+        if (localStorage.getItem('gtt_team_data_version') === TEAM_DATA_CACHE_VERSION) {
+          cachedTeamData = cachedLocalTeam;
+          renderTeamGrid(cachedLocalTeam);
+          hasValidLocal = true;
+        }
       }
     }
   } catch (e) {}
@@ -2206,12 +2211,10 @@ async function syncTeamFromAPI() {
     } catch (e) {}
 
     if (!serverTeam || !Array.isArray(serverTeam) || serverTeam.length === 0) {
-      if (!hasValidLocal) {
-        try {
-          const res = await fetch('data/team.json?v=' + Date.now());
-          if (res.ok) serverTeam = await res.json();
-        } catch (e) {}
-      }
+      try {
+        const res = await fetch('data/team.json?v=' + Date.now());
+        if (res.ok) serverTeam = await res.json();
+      } catch (e) {}
     }
 
     if (Array.isArray(serverTeam) && serverTeam.length > 0 && (isLiveBackend || !hasValidLocal)) {
@@ -2219,7 +2222,12 @@ async function syncTeamFromAPI() {
       cachedTeamData = cleanServerTeam;
       localStorage.setItem('gtt_admin_team_db', JSON.stringify(cleanServerTeam));
       localStorage.setItem('gtt_team_v2', JSON.stringify(cleanServerTeam));
+      localStorage.setItem('gtt_team_data_version', TEAM_DATA_CACHE_VERSION);
       renderTeamGrid(cleanServerTeam);
+    } else if (!hasValidLocal && cachedLocalTeam) {
+      // Keep the last known team visible if both the API and static file are unavailable.
+      cachedTeamData = cachedLocalTeam;
+      renderTeamGrid(cachedLocalTeam);
     }
   } catch (err) {
     // Offline / static fallback
