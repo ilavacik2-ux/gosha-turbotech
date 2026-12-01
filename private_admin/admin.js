@@ -880,7 +880,7 @@ const defaultMoto = [
     "bullets": "212 л.с. // 14 500 об/мин\nКарбоновые винглеты M-Winglets\nСухой вес 170 кг",
     "img": "assets/moto/bmw_m1000rr_gtt.jpg",
     "sort_order": 1,
-    "is_active": 1,
+    "is_active": 0,
     "object_position": "center 50%",
     "objectPosition": "center 50%"
   },

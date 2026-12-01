@@ -644,16 +644,11 @@ body.is-loading {
   inset: 0;
   width: 100%;
   height: 100%;
-  background-image: url('../assets/photos/hero_atelier_backdrop_web.jpg');
-  background-image: image-set(
-    url('../assets/photos/hero_atelier_backdrop_web.jpg') 1x,
-    url('../assets/photos/hero_atelier_backdrop.jpg') 2x
-  );
+  background-image: url('../assets/photos/hero_atelier_backdrop_hd.webp');
   background-size: cover;
   background-position: center 36%;
   background-repeat: no-repeat;
   filter: contrast(1.1) brightness(0.9);
-  transform: scale(1.02);
   z-index: 1;
   opacity: 1;
   visibility: visible;
@@ -1257,6 +1252,27 @@ body.is-loading {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
+}
+
+.car-card.reveal-init {
+  opacity: 0;
+  transform: translateY(32px) scale(0.985);
+  transition: opacity 0.7s var(--ease-out-expo),
+              transform 0.7s var(--ease-out-expo),
+              border-color 0.3s ease,
+              box-shadow 0.38s var(--ease-out-expo);
+  will-change: opacity, transform;
+}
+
+.car-card.reveal-init.revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.car-card.reveal-init.revealed:hover {
+  transform: translateY(-4px) scale(1);
+  border-color: rgba(234, 91, 12, 0.5);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.78), 0 0 24px rgba(234, 91, 12, 0.14), var(--specular-top);
 }
 
 .car-card {
@@ -2870,21 +2886,32 @@ body.is-loading {
 .team-role {
   font-family: var(--font-mono);
   font-size: 10px;
+  line-height: 1.4;
+  min-height: 28px;
   color: var(--gtt-orange);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   margin-bottom: 4px;
   font-weight: 600;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .team-name {
   font-family: var(--font-display);
   font-size: 17px;
+  line-height: 1.3;
+  min-height: 22px;
   font-weight: 800;
   color: #fff;
   text-transform: uppercase;
   letter-spacing: 0.03em;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .team-social {
@@ -4577,77 +4604,6 @@ body.is-loading {
   color: #4ade80;
 }
 
-/* Map Viewport & Preloader Skeleton */
-.route-map-viewport {
-  position: relative;
-  width: 100%;
-  height: 280px;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-deep);
-}
-
-.route-map-iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
-  display: block;
-  opacity: 0;
-  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.route-map-viewport.is-loaded .route-map-iframe {
-  opacity: 1;
-}
-
-.route-map-skeleton {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  background: radial-gradient(circle at center, #161b26 0%, #0b0d13 100%);
-  z-index: 1;
-  pointer-events: none;
-  transition: opacity 0.45s ease-out, visibility 0.45s ease-out;
-}
-
-.route-map-viewport.is-loaded .route-map-skeleton {
-  opacity: 0;
-  visibility: hidden;
-}
-
-.route-map-skeleton-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: rgba(234, 91, 12, 0.12);
-  border: 1px solid rgba(234, 91, 12, 0.35);
-  box-shadow: 0 0 24px rgba(234, 91, 12, 0.25);
-  animation: routeMapPulse 1.8s infinite ease-in-out;
-}
-
-.route-map-skeleton-text {
-  font-family: var(--font-mono, monospace);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: rgba(255, 255, 255, 0.55);
-  text-align: center;
-  padding: 0 16px;
-}
-
-@keyframes routeMapPulse {
-  0%, 100% { transform: scale(1); opacity: 0.85; }
-  50% { transform: scale(1.08); opacity: 1; box-shadow: 0 0 32px rgba(234, 91, 12, 0.45); }
-}
-
 /* Navigation Actions */
 .route-actions-hub {
   display: flex;
@@ -4741,9 +4697,6 @@ body.is-loading {
   }
   .phone-hero-number {
     font-size: 28px;
-  }
-  .route-map-viewport {
-    height: 220px;
   }
 }
 
@@ -7185,6 +7138,41 @@ body.modal-open {
   transform: translateY(0);
 }
 
+.team-card.reveal-init,
+.moto-card.reveal-init,
+.partner-card.reveal-init,
+.record-item.reveal-init,
+.founder-visual.reveal-init,
+.founder-content.reveal-init,
+.achieve-pill.reveal-init,
+.records-carousel-stage.reveal-init,
+.section-header.reveal-init {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s var(--ease-out-expo), 
+              transform 0.75s var(--ease-out-expo);
+  will-change: opacity, transform;
+}
+
+.team-card.reveal-init.revealed,
+.moto-card.reveal-init.revealed,
+.partner-card.reveal-init.revealed,
+.record-item.reveal-init.revealed,
+.founder-visual.reveal-init.revealed,
+.founder-content.reveal-init.revealed,
+.achieve-pill.reveal-init.revealed,
+.records-carousel-stage.reveal-init.revealed,
+.section-header.reveal-init.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.team-card.reveal-init.revealed:hover,
+.moto-card.reveal-init.revealed:hover,
+.partner-card.reveal-init.revealed:hover {
+  transform: translateY(-4px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal-init {
     opacity: 1 !important;
@@ -7955,4 +7943,8 @@ body.modal-open {
 
 @media (max-width: 680px) {
   .brand-mark { height: 36px; }
+}
+
+.moto-cards-grid:empty {
+  display: none;
 }

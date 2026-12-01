@@ -1250,7 +1250,7 @@ let gttProjects = [
     "brand": "PORSCHE & GTT",
     "type": "porsche",
     "name": {
-      "ru": "PORSCHE 911 GT3 RS «МАККУИН»",
+      "ru": "PORSCHE 911 GT3 RS «MCQUEEN»",
       "en": "PORSCHE 911 GT3 RS «MCQUEEN»"
     },
     "tag": {
@@ -1261,7 +1261,7 @@ let gttProjects = [
     "quarterMile": "10.8 сек",
     "topSpeed": "300+ км/ч",
     "badge": {
-      "ru": "GT3 RS «Маккуин»",
+      "ru": "GT3 RS «McQueen»",
       "en": "Track-Day Spec McQueen"
     },
     "img": "assets/cars/porsche_911_gt3rs_mcqueen_front.webp",
@@ -1357,7 +1357,6 @@ const i18n = {
     contact_sub_yandex: "Яндекс Карты",
     contact_sub_2gis: "2ГИС",
     contact_guidance_text: "Заезд осуществляется с дублёра Можайского шоссе при движении из центра в область (р.п. Новоивановское). Для автовозов и прицепов с гоночной техникой открыт широкий въездной створ.",
-    contact_map_loading: "Загрузка карты ателье...",
     contact_phone_lbl: "Телефон мастерской",
     contact_tg_lbl: "Официальный Telegram канал",
     contact_media_lbl: "Реклама и сотрудничество",
@@ -1416,7 +1415,7 @@ const i18n = {
     sig_replay: "Повторить росчерк",
     founder_achieve_tag: "// КЛЮЧЕВЫЕ ВЕХИ И ИНЖЕНЕРНЫЕ ЗАСЛУГИ",
     achieve1_title: "Абсолютные рекорды RDRC",
-    achieve1_desc: "Многократные абсолютные чемпионы России в классе 1/4 мили (7.1 сек)",
+    achieve1_desc: "Многократные абсолютные чемпионы России в классе 1/4 мили",
     achieve2_title: "3000+ HP «Draco»",
     achieve2_desc: "Гоночный Nissan GT-R R35 с двигателем VR38 Billet",
     achieve3_title: "Европейский триумф на Unlim 500+",
@@ -1591,7 +1590,6 @@ const i18n = {
     contact_sub_yandex: "Yandex Maps",
     contact_sub_2gis: "2GIS",
     contact_guidance_text: "Access via Mozhayskoye Highway service lane outbound from central Moscow (Novoivanovskoye). Wide commercial gate available for car haulers and race trailers.",
-    contact_map_loading: "Loading workshop map...",
     contact_phone_lbl: "Workshop Direct Line",
     contact_tg_lbl: "Official Telegram Channel",
     contact_media_lbl: "PR, Media & Partnerships",
@@ -1650,7 +1648,7 @@ const i18n = {
     sig_replay: "Replay Stroke",
     founder_achieve_tag: "// KEY MILESTONES & ENGINEERING ACCOLADES",
     achieve1_title: "Absolute RDRC National Records",
-    achieve1_desc: "Multiple all-time Russian national champions in 1/4-mile drag racing (7.1 sec)",
+    achieve1_desc: "Multiple all-time Russian national champions in 1/4-mile drag racing",
     achieve2_title: "3,000+ HP «Draco»",
     achieve2_desc: "Nissan GT-R R35 race car with a billet VR38 engine",
     achieve3_title: "European Glory at Unlim 500+",
@@ -1853,7 +1851,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileStickyBar();
   initBackToTopButton();
   initTelemetryCounters();
-  initFastYandexMap();
 });
 
 // Dynamic SQLite & LocalStorage Synchronization for Cars
@@ -2510,6 +2507,7 @@ function renderPartnersGrid(partners) {
       </div>
     `;
   }).join('');
+  if (typeof refreshRevealObserver === 'function') refreshRevealObserver();
 }
 
 window.filterPartners = function() {
@@ -2606,7 +2604,7 @@ const defaultMotoList = [
     "bullets": "212 л.с. // 14 500 об/мин\nКарбоновые винглеты M-Winglets\nСухой вес 170 кг",
     "img": "assets/moto/bmw_m1000rr_gtt.jpg",
     "sort_order": 1,
-    "is_active": 1,
+    "is_active": 0,
     "object_position": "center 50%",
     "objectPosition": "center 50%"
   },
@@ -2866,6 +2864,7 @@ function renderMotoGrid(motoList) {
       </div>
     `;
   }).join('');
+  if (typeof refreshRevealObserver === 'function') refreshRevealObserver();
 }
 
 async function syncMotoFromAPI() {
@@ -3403,8 +3402,10 @@ function renderRecordsEditorial(recordsList) {
     `;
   };
 
-  const primaryCards = recordsList.map((r, i) => renderSingle(r, i, false)).join('');
-  const duplicateCards = recordsList.map((r, i) => renderSingle(r, i, true)).join('');
+  const photoRecords = recordsList.filter(r => r && r.img);
+  const renderList = photoRecords.length > 0 ? photoRecords : recordsList;
+  const primaryCards = renderList.map((r, i) => renderSingle(r, i, false)).join('');
+  const duplicateCards = renderList.map((r, i) => renderSingle(r, i, true)).join('');
   track.innerHTML = primaryCards + duplicateCards;
 
   // Synchronously reveal any cached record images
@@ -3961,6 +3962,7 @@ function renderTeamGrid(teamList) {
     `;
   }).join('');
   updateTeamVisibility();
+  if (typeof refreshRevealObserver === 'function') refreshRevealObserver();
 }
 
 // Reliable Multi-Platform Hero Video Engine with Instant Backdrop Fallback
@@ -4128,7 +4130,6 @@ window.toggleHeroMediaMode = function() {
 
 window.testHeroBackdrop = function(showPhoto = true) {
   window.setHeroMediaMode(showPhoto ? 'photo' : 'video');
-  console.log(`[GTT Hero] Mode set to: ${showPhoto ? 'PHOTO BACKDROP (hero_atelier_backdrop_web.jpg)' : 'VIDEO STREAM (hero_bg_optimized.mp4)'}`);
 };
 
 // GTT Atelier Navigation & Route Handlers
@@ -4188,73 +4189,6 @@ window.openYandexNavi = function(event, link) {
     }
   }, 1200);
 };
-
-// Fast Yandex Maps Preloader & Background Warmup
-function initFastYandexMap() {
-  const iframe = document.querySelector('.route-map-iframe');
-  const viewport = document.getElementById('routeMapViewport') || document.querySelector('.route-map-viewport');
-  if (!iframe) return;
-
-  let isTriggered = false;
-
-  function triggerMapLoad() {
-    if (isTriggered) return;
-    isTriggered = true;
-
-    // Unbind one-time interaction listeners
-    interactionEvents.forEach(evt => {
-      window.removeEventListener(evt, triggerMapLoad, { passive: true });
-    });
-
-    const targetSrc = iframe.getAttribute('data-src') || iframe.src;
-    if (!targetSrc) return;
-
-    iframe.onload = () => {
-      if (viewport) viewport.classList.add('is-loaded');
-    };
-
-    // Failsafe in case onload event is delayed or sandboxed by external widget
-    setTimeout(() => {
-      if (viewport && !viewport.classList.contains('is-loaded')) {
-        viewport.classList.add('is-loaded');
-      }
-    }, 4500);
-
-    if (iframe.getAttribute('data-src')) {
-      iframe.src = targetSrc;
-      iframe.removeAttribute('data-src');
-    }
-  }
-
-  // 1. Trigger immediately on user interaction anywhere on the page (first scroll, wheel, touch, click)
-  const interactionEvents = ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'];
-  interactionEvents.forEach(evt => {
-    window.addEventListener(evt, triggerMapLoad, { once: true, passive: true });
-  });
-
-  // 2. Trigger on background idle (loads silently after 1.8s while user is viewing hero section)
-  if ('requestIdleCallback' in window) {
-    requestIdleCallback(() => setTimeout(triggerMapLoad, 1800), { timeout: 3500 });
-  } else {
-    setTimeout(triggerMapLoad, 2000);
-  }
-
-  // 3. Trigger early via IntersectionObserver with massive margin (2500px ahead of time)
-  if ('IntersectionObserver' in window && viewport) {
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some(e => e.isIntersecting)) {
-        triggerMapLoad();
-        observer.disconnect();
-      }
-    }, { rootMargin: '2500px 0px' });
-    observer.observe(viewport);
-  }
-
-  // 4. Trigger immediately if user clicks any link to #contacts or navigation
-  document.querySelectorAll('a[href*="#contacts"], a[href*="#contact"]').forEach(link => {
-    link.addEventListener('click', triggerMapLoad, { passive: true });
-  });
-}
 
 // Clean Premium Motorsport Preloader (Cinematic, Seamless & Silky Smooth)
 function initPreloader() {
@@ -4665,7 +4599,7 @@ function renderGarageGrid(filterType) {
         const showVideoBtn = Boolean(car.videoSrc || car.video_src || car.youtubeId);
 
         return `
-        <div class="car-card car-card-fade-in ${isClass ? 'is-classified' : ''}" data-id="${escapeHtml(car.id)}" onclick="openCarModal('${escapeJS(car.id)}')" style="cursor: pointer; animation-delay: ${(idx % 8) * 0.07}s">
+        <div class="car-card reveal-init ${isClass ? 'is-classified' : ''}" data-id="${escapeHtml(car.id)}" data-reveal-delay="${((idx % 3) * 0.08).toFixed(2)}" onclick="openCarModal('${escapeJS(car.id)}')" style="cursor: pointer;">
           <div class="car-card-media ${isClass ? 'classified-media' : ''}" style="position: relative;">
             <img class="car-card-img ${car.isPhoto ? 'photo-fit' : ''}"
                  src="${escapeHtml(withLocalAssetVersion(convertGoogleDriveUrl(car.img)))}"
@@ -4718,6 +4652,7 @@ function renderGarageGrid(filterType) {
       console.error('Error in renderGarageGrid:', err);
     } finally {
       container.classList.remove('filtering');
+      if (typeof refreshRevealObserver === 'function') refreshRevealObserver();
       if (window.apply3DTiltCards) window.apply3DTiltCards();
     }
   }, 140);
@@ -5577,22 +5512,75 @@ function animateNumericValue(element) {
   requestAnimationFrame(updateCount);
 }
 
-// 5. Cinematic Reveal on Scroll
-function initRevealOnScroll() {
-  const revealTargets = document.querySelectorAll('.section-header, .moto-showcase-card, .founder-achievements, .records-editorial-table, .contact-container');
+// 5. Cinematic Reveal on Scroll (Fluid Staggered Physics for Cards & Images)
+let gttScrollObserver = null;
 
-  revealTargets.forEach(el => el.classList.add('reveal-init'));
+function refreshRevealObserver() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    document.querySelectorAll('.reveal-init').forEach(el => el.classList.add('revealed'));
+    return;
+  }
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('revealed');
-        observer.unobserve(entry.target);
-      }
+  if (!gttScrollObserver) {
+    gttScrollObserver = new IntersectionObserver((entries) => {
+      const intersecting = entries.filter(e => e.isIntersecting);
+      if (!intersecting.length) return;
+
+      intersecting.forEach((entry, idx) => {
+        const el = entry.target;
+        let delay = el.dataset.revealDelay;
+        if (delay === undefined || delay === null || delay === '') {
+          delay = ((idx % 4) * 0.08).toFixed(2);
+        }
+
+        el.style.transitionDelay = `${delay}s`;
+        el.classList.add('revealed');
+        gttScrollObserver.unobserve(el);
+
+        const durationMs = (parseFloat(delay) + 0.85) * 1000;
+        setTimeout(() => {
+          if (el.classList.contains('revealed')) {
+            el.style.transitionDelay = '';
+            el.style.willChange = 'auto';
+          }
+        }, durationMs);
+      });
+    }, {
+      threshold: 0.08,
+      rootMargin: '0px 0px -40px 0px'
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  }
 
-  revealTargets.forEach(el => observer.observe(el));
+  const selector = [
+    '.section-header',
+    '#garageGrid .car-card',
+    '.founder-visual',
+    '.founder-content',
+    '.founder-achievements',
+    '.achieve-pill',
+    '.records-carousel-stage',
+    '.record-item',
+    '#teamGrid .team-card',
+    '#motoGrid .moto-card',
+    '.moto-showcase-card',
+    '#partnersGrid .partner-card',
+    '.contact-container'
+  ].join(', ');
+
+  const elements = document.querySelectorAll(selector);
+  elements.forEach((el, index) => {
+    if (!el.classList.contains('revealed')) {
+      el.classList.add('reveal-init');
+      if (!el.dataset.revealDelay) {
+        el.dataset.revealDelay = ((index % 3) * 0.08).toFixed(2);
+      }
+      gttScrollObserver.observe(el);
+    }
+  });
+}
+
+function initRevealOnScroll() {
+  refreshRevealObserver();
 }
 
 // 6. Interactive Gallery Filmstrip Slider (Pure Continuous Flow Marquee + Infinite Bounded Ticker)
