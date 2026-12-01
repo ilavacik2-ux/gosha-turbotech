@@ -2174,7 +2174,7 @@ function sanitizeTeamMemberApp(m) {
   return m;
 }
 
-const TEAM_DATA_CACHE_VERSION = '20261130-team-portraits';
+const TEAM_DATA_CACHE_VERSION = '20261201-team-order-v2';
 
 async function syncTeamFromAPI() {
   let hasValidLocal = false;
