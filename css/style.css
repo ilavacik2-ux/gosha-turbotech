@@ -894,19 +894,12 @@ body.is-loading {
 }
 
 .hero-telemetry-bar::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--gtt-orange) 0%, rgba(234, 91, 12, 0.35) 38%, rgba(255, 255, 255, 0.08) 100%);
-  pointer-events: none;
+  display: none;
 }
 
 .telemetry-item {
   position: relative;
-  padding: 2px 18px;
+  padding: 4px 20px;
   transition: transform 0.24s var(--ease-out-expo);
 }
 
@@ -919,7 +912,7 @@ body.is-loading {
 }
 
 .telemetry-item:not(:last-child) {
-  border-right: 1px solid rgba(255, 255, 255, 0.09);
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .telemetry-item:hover {
@@ -928,6 +921,10 @@ body.is-loading {
 
 .telemetry-item .value {
   font-family: var(--font-display);
+  font-size: clamp(28px, 2.8vw, 40px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
   font-size: clamp(20px, 2.2vw, 25px);
   font-weight: 800;
   color: #fff;
