@@ -921,12 +921,10 @@ body.is-loading {
 
 .telemetry-item .value {
   font-family: var(--font-display);
-  font-size: clamp(28px, 2.8vw, 40px);
+  font-size: clamp(32px, 3vw, 44px);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.02em;
-  font-size: clamp(20px, 2.2vw, 25px);
-  font-weight: 800;
   color: #fff;
   display: flex;
   align-items: baseline;
