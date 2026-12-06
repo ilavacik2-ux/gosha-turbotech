@@ -864,6 +864,7 @@ let gttProjects = [
   },
   {
     "id": "bmw_m7_gtt",
+    "category": "street",
     "brand": "BMW M-POWER",
     "type": "bmw",
     "name": {
@@ -938,6 +939,7 @@ let gttProjects = [
   },
   {
     "id": "ferrari_512tr",
+    "category": "street",
     "brand": "FERRARI & GTT",
     "type": "other",
     "name": {
