@@ -717,6 +717,17 @@ async def remove_car(car_id: str, session: Dict[str, Any] = Depends(verify_admin
 
 # ================= TEAM ENDPOINTS =================
 
+class TeamReorderRequest(BaseModel):
+    member_ids: List[str]
+
+
+@app.post("/api/team/reorder")
+async def reorder_all_team_endpoint(req: TeamReorderRequest, session: Dict[str, Any] = Depends(verify_admin_session)):
+    if not database.reorder_all_team(req.member_ids):
+        raise HTTPException(status_code=400, detail="Ошибка переупорядочивания команды")
+    return {"status": "ok", "count": len(req.member_ids)}
+
+
 @app.get("/api/team")
 async def list_team():
     return database.get_all_team()
@@ -1093,6 +1104,14 @@ async def serve_index():
 @app.api_route("/favicon.ico", methods=["GET", "HEAD"])
 async def serve_favicon():
     return FileResponse(BASE_DIR / "favicon.ico")
+
+
+@app.api_route("/records-concepts", methods=["GET", "HEAD"])
+async def serve_records_concepts():
+    concepts_file = BASE_DIR / "tmp" / "records-concepts.html"
+    if IS_PROD or not concepts_file.exists():
+        return not_found_response()
+    return FileResponse(concepts_file, media_type="text/html; charset=utf-8")
 
 
 @app.api_route("/{other_path:path}", methods=["GET", "POST", "PUT", "DELETE", "PATCH", "HEAD", "OPTIONS"])

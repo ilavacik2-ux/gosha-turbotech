@@ -1,7 +1,7 @@
 [
   {
-    "id": 1,
-    "name": "Гоша",
+    "id": "m_gosha",
+    "name": "Гоша Перцхелия",
     "role": "Основатель & Главный конструктор GTT",
     "status": "active",
     "sort_order": 1,
@@ -14,8 +14,8 @@
     "objectPosition": "center 20%"
   },
   {
-    "id": 2,
-    "name": "Гиви",
+    "id": "m_pertskheliya_givi",
+    "name": "Гиви Перцхелия",
     "role": "Босс",
     "status": "active",
     "sort_order": 2,
@@ -28,8 +28,8 @@
     "objectPosition": "center 20%"
   },
   {
-    "id": 3,
-    "name": "Михаил",
+    "id": "m_pertskheliya_mikhail",
+    "name": "Михаил Перцхелия",
     "role": "Исполнительный директор",
     "status": "active",
     "sort_order": 3,
@@ -42,8 +42,8 @@
     "objectPosition": "center 20%"
   },
   {
-    "id": 4,
-    "name": "Эдуард",
+    "id": "m_sarkisyan",
+    "name": "Эдуард Саркисян",
     "role": "Технический директор",
     "status": "active",
     "sort_order": 4,
@@ -56,11 +56,11 @@
     "objectPosition": "center 20%"
   },
   {
-    "id": 5,
-    "name": "Мария",
+    "id": "m_zolotareva",
+    "name": "Мария Золотарева",
     "role": "Делопроизводитель",
     "status": "atelier",
-    "sort_order": 31,
+    "sort_order": 5,
     "photo": "assets/team/m_zolotareva.webp",
     "social": "",
     "name_en": "Maria Zolotareva",
@@ -70,11 +70,11 @@
     "objectPosition": "center 20%"
   },
   {
-    "id": 6,
-    "name": "Дмитрий",
+    "id": "m_barankin",
+    "name": "Дмитрий Баранкин",
     "role": "Менеджер по закупкам",
     "status": "atelier",
-    "sort_order": 28,
+    "sort_order": 6,
     "photo": "assets/team/m_barankin.webp",
     "social": "",
     "name_en": "Dmitry Barankin",
@@ -84,11 +84,11 @@
     "objectPosition": "center 20%"
   },
   {
-    "id": 7,
-    "name": "Павел",
+    "id": "m_gazaryan",
+    "name": "Павел Газарьян",
     "role": "Менеджер по закупкам",
     "status": "atelier",
-    "sort_order": 29,
+    "sort_order": 7,
     "photo": "assets/team/m_gazaryan.webp",
     "social": "",
     "name_en": "Pavel Gazaryan",
@@ -98,23 +98,25 @@
     "objectPosition": "center 20%"
   },
   {
-    "id": 8,
-    "name": "Владислав",
-    "role": "Логистика и склад",
+    "id": "m_moritz",
+    "name": "Владислав Мориц",
+    "role": "Менеджер по продажам",
     "status": "active",
-    "sort_order": 34,
+    "sort_order": 8,
     "photo": "assets/team/m_moritz.webp",
-    "object_position": "center 20%",
     "social": "",
     "name_en": "Vladislav Moritz",
-    "role_en": "Sales Manager"
+    "role_en": "Sales Manager",
+    "dept": "management",
+    "object_position": "center 20%",
+    "objectPosition": "center 20%"
   },
   {
-    "id": 9,
-    "name": "Даниил",
+    "id": "m_pashchenko",
+    "name": "Даниил Пащенко",
     "role": "Руководитель медиа отдела",
     "status": "active",
-    "sort_order": 6,
+    "sort_order": 9,
     "photo": "",
     "social": "",
     "name_en": "Daniil Pashchenko",
@@ -124,11 +126,11 @@
     "objectPosition": "center 20%"
   },
   {
-    "id": 10,
-    "name": "Ульяна",
+    "id": "m_kopyl",
+    "name": "Ульяна Копыл",
     "role": "Контент-Мейкер",
     "status": "atelier",
-    "sort_order": 32,
+    "sort_order": 10,
     "photo": "assets/team/m_kopyl.webp",
     "social": "",
     "name_en": "Ulyana Kopyl",
@@ -138,11 +140,11 @@
     "objectPosition": "center 20%"
   },
   {
-    "id": 11,
-    "name": "Дмитрий",
+    "id": "m_gurov",
+    "name": "Дмитрий Гуров",
     "role": "Инженер-проектировщик",
     "status": "atelier",
-    "sort_order": 7,
+    "sort_order": 11,
     "photo": "assets/team/m_gurov.webp",
     "social": "",
     "name_en": "Dmitry Gurov",
@@ -152,11 +154,11 @@
     "objectPosition": "center 20%"
   },
   {
-    "id": 12,
-    "name": "Евгений",
+    "id": "m_labkovich",
+    "name": "Евгений Лабкович",
     "role": "Диагност",
     "status": "active",
-    "sort_order": 10,
+    "sort_order": 12,
     "photo": "assets/team/m_labkovich.webp",
     "social": "",
     "name_en": "Evgeny Labkovich",
@@ -166,11 +168,11 @@
     "objectPosition": "center 20%"
   },
   {
-    "id": 13,
-    "name": "Георгий",
+    "id": "m_shevtsov",
+    "name": "Георгий Шевцов",
     "role": "Ст. Электрик",
     "status": "active",
-    "sort_order": 8,
+    "sort_order": 13,
     "photo": "assets/team/m_shevtsov.webp",
     "social": "",
     "name_en": "Georgy Shevtsov",
@@ -180,11 +182,11 @@
     "objectPosition": "center 20%"
   },
   {
-    "id": 14,
-    "name": "Рустам",
+    "id": "m_turdibaev",
+    "name": "Рустам Турдибаев",
     "role": "Моторист-агрегатчик",
     "status": "active",
-    "sort_order": 12,
+    "sort_order": 14,
     "photo": "assets/team/m_turdibaev.webp",
     "social": "",
     "name_en": "Rustam Turdibaev",
@@ -194,11 +196,11 @@
     "objectPosition": "center 20%"
   },
   {
-    "id": 15,
-    "name": "Алексей",
+    "id": "m_yakovlev",
+    "name": "Алексей Яковлев",
     "role": "Мото-механик",
     "status": "atelier",
-    "sort_order": 27,
+    "sort_order": 15,
     "photo": "assets/team/m_yakovlev.webp",
     "social": "",
     "name_en": "Aleksey Yakovlev",
@@ -208,11 +210,11 @@
     "objectPosition": "center 20%"
   },
   {
-    "id": 16,
-    "name": "Иван",
+    "id": "m_mazhorov",
+    "name": "Иван Мажоров",
     "role": "Механик",
     "status": "paddock",
-    "sort_order": 20,
+    "sort_order": 16,
     "photo": "assets/team/m_mazhorov.webp",
     "social": "",
     "name_en": "Ivan Mazhorov",
@@ -222,11 +224,11 @@
     "objectPosition": "center 20%"
   },
   {
-    "id": 17,
-    "name": "Никита",
+    "id": "m_ivanov",
+    "name": "Никита Иванов",
     "role": "Механик",
     "status": "paddock",
-    "sort_order": 19,
+    "sort_order": 17,
     "photo": "assets/team/m_ivanov.webp",
     "social": "",
     "name_en": "Nikita Ivanov",
@@ -236,11 +238,11 @@
     "objectPosition": "center 20%"
   },
   {
-    "id": 18,
-    "name": "Алексей",
+    "id": "m_malofeev",
+    "name": "Алексей Малофеев",
     "role": "Механик",
     "status": "paddock",
-    "sort_order": 21,
+    "sort_order": 18,
     "photo": "assets/team/m_malofeev.webp",
     "social": "",
     "name_en": "Aleksey Malofeev",
@@ -250,11 +252,11 @@
     "objectPosition": "center 20%"
   },
   {
-    "id": 19,
-    "name": "Зураб",
+    "id": "m_pertskheliya_zurab",
+    "name": "Зураб Перцхелия",
     "role": "Помощник руководителя",
     "status": "active",
-    "sort_order": 5,
+    "sort_order": 19,
     "photo": "",
     "social": "",
     "name_en": "Zurab Pertskheliya",
@@ -264,11 +266,11 @@
     "objectPosition": "center 20%"
   },
   {
-    "id": 20,
-    "name": "Артем",
+    "id": "m_nikolaev",
+    "name": "Артем Николаев",
     "role": "Мл. Электрик",
     "status": "atelier",
-    "sort_order": 9,
+    "sort_order": 20,
     "photo": "",
     "social": "",
     "name_en": "Artem Nikolaev",
@@ -278,11 +280,11 @@
     "objectPosition": "center 20%"
   },
   {
-    "id": 21,
-    "name": "Сергей",
+    "id": "m_stotsky",
+    "name": "Сергей Стоцкий",
     "role": "Моторист-агрегатчик",
     "status": "active",
-    "sort_order": 11,
+    "sort_order": 21,
     "photo": "assets/team/m_stotsky.webp",
     "social": "",
     "name_en": "Sergey Stotsky",
@@ -292,11 +294,11 @@
     "objectPosition": "center 20%"
   },
   {
-    "id": 22,
-    "name": "Солехджон",
+    "id": "m_mazhnunov",
+    "name": "Солехджон Мажнунов",
     "role": "Помощник моториста",
     "status": "atelier",
-    "sort_order": 13,
+    "sort_order": 22,
     "photo": "assets/team/m_mazhnunov.webp",
     "social": "",
     "name_en": "Solekhdzhon Mazhnunov",
@@ -306,11 +308,11 @@
     "objectPosition": "center 20%"
   },
   {
-    "id": 23,
-    "name": "Павел",
+    "id": "m_petrushin",
+    "name": "Павел Петрушин",
     "role": "Помощник моториста",
     "status": "atelier",
-    "sort_order": 14,
+    "sort_order": 23,
     "photo": "assets/team/m_petrushin.webp",
     "social": "",
     "name_en": "Pavel Petrushin",
@@ -320,11 +322,11 @@
     "objectPosition": "center 20%"
   },
   {
-    "id": 24,
-    "name": "Ксанти",
+    "id": "m_mamsurov",
+    "name": "Ксанти Мамсуров",
     "role": "Сварщик-фабрикатор",
     "status": "active",
-    "sort_order": 15,
+    "sort_order": 24,
     "photo": "assets/team/m_mamsurov.webp",
     "social": "",
     "name_en": "Ksanti Mamsurov",
@@ -334,11 +336,11 @@
     "objectPosition": "center 20%"
   },
   {
-    "id": 25,
-    "name": "Роман",
+    "id": "m_fetkulin",
+    "name": "Роман Феткулин",
     "role": "Сварщик-фабрикатор",
     "status": "active",
-    "sort_order": 16,
+    "sort_order": 25,
     "photo": "assets/team/m_fetkulin.webp",
     "social": "",
     "name_en": "Roman Fetkulin",
@@ -348,11 +350,11 @@
     "objectPosition": "center 20%"
   },
   {
-    "id": 26,
-    "name": "Микаел",
+    "id": "m_bagdasaryan",
+    "name": "Микаел Багдасарян",
     "role": "Механик",
     "status": "paddock",
-    "sort_order": 17,
+    "sort_order": 26,
     "photo": "",
     "social": "",
     "name_en": "Mikael Bagdasaryan",
@@ -362,11 +364,11 @@
     "objectPosition": "center 20%"
   },
   {
-    "id": 27,
-    "name": "Эрик",
+    "id": "m_burnashov",
+    "name": "Эрик Бурнашов",
     "role": "Механик",
     "status": "paddock",
-    "sort_order": 18,
+    "sort_order": 27,
     "photo": "assets/team/m_burnashov.webp",
     "social": "",
     "name_en": "Erik Burnashov",
@@ -376,11 +378,11 @@
     "objectPosition": "center 20%"
   },
   {
-    "id": 28,
-    "name": "Вадим",
+    "id": "m_marin",
+    "name": "Вадим Марин",
     "role": "Механик",
     "status": "atelier",
-    "sort_order": 22,
+    "sort_order": 28,
     "photo": "assets/team/m_marin.webp",
     "social": "",
     "name_en": "Vadim Marin",
@@ -390,11 +392,11 @@
     "objectPosition": "center 20%"
   },
   {
-    "id": 29,
-    "name": "Артем",
+    "id": "m_osipov",
+    "name": "Артем Осипов",
     "role": "Механик",
     "status": "atelier",
-    "sort_order": 23,
+    "sort_order": 29,
     "photo": "assets/team/m_osipov.webp",
     "social": "",
     "name_en": "Artem Osipov",
@@ -404,11 +406,11 @@
     "objectPosition": "center 20%"
   },
   {
-    "id": 30,
-    "name": "Николай",
+    "id": "m_ponomarev",
+    "name": "Николай Пономарев",
     "role": "Механик",
     "status": "atelier",
-    "sort_order": 24,
+    "sort_order": 30,
     "photo": "assets/team/m_ponomarev.webp",
     "social": "",
     "name_en": "Nikolay Ponomarev",
@@ -418,11 +420,11 @@
     "objectPosition": "center 20%"
   },
   {
-    "id": 31,
-    "name": "Андрей",
+    "id": "m_sergeev",
+    "name": "Андрей Сергеев",
     "role": "Механик",
     "status": "atelier",
-    "sort_order": 25,
+    "sort_order": 31,
     "photo": "assets/team/m_sergeev.webp",
     "social": "",
     "name_en": "Andrey Sergeev",
@@ -432,11 +434,11 @@
     "objectPosition": "center 20%"
   },
   {
-    "id": 32,
-    "name": "Степан",
+    "id": "m_shinkarenko",
+    "name": "Степан Шинкаренко",
     "role": "Механик",
     "status": "atelier",
-    "sort_order": 26,
+    "sort_order": 32,
     "photo": "",
     "social": "",
     "name_en": "Stepan Shinkarenko",
@@ -446,11 +448,11 @@
     "objectPosition": "center 20%"
   },
   {
-    "id": 33,
-    "name": "Илья",
+    "id": "m_gusarov",
+    "name": "Илья Гусаров",
     "role": "Заведующий складом",
     "status": "atelier",
-    "sort_order": 30,
+    "sort_order": 33,
     "photo": "",
     "social": "",
     "name_en": "Ilya Gusarov",
@@ -460,11 +462,11 @@
     "objectPosition": "center 20%"
   },
   {
-    "id": 34,
-    "name": "Никита",
+    "id": "m_babyakin",
+    "name": "Никита Бабякин",
     "role": "Специалист по хозяйственному обеспечению",
     "status": "atelier",
-    "sort_order": 33,
+    "sort_order": 34,
     "photo": "assets/team/m_babyakin.webp",
     "social": "",
     "name_en": "Nikita Babyakin",
@@ -472,29 +474,5 @@
     "dept": "logistics",
     "object_position": "center 20%",
     "objectPosition": "center 20%"
-  },
-  {
-    "id": 35,
-    "name": "Аперик",
-    "role": "Логистика и склад",
-    "status": "active",
-    "sort_order": 35,
-    "photo": "assets/team/m_aperik.webp",
-    "object_position": "center 20%",
-    "social": "",
-    "name_en": "Aperik",
-    "role_en": "GTT Team Member"
-  },
-  {
-    "id": 36,
-    "name": "Стас",
-    "role": "Механик",
-    "status": "active",
-    "sort_order": 36,
-    "photo": "assets/team/m_stas.webp",
-    "object_position": "center 20%",
-    "social": "",
-    "name_en": "Stas",
-    "role_en": "GTT Team Member"
   }
 ]

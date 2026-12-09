@@ -917,6 +917,7 @@ def seed_initial_data(cursor):
                 'fallback_img': 'assets/cars/bmw_m5_rdrc_race.jpg',
                 'hp': '900+ HP',
                 'id': 'bmw_m7_gtt',
+                'category': 'street',
                 'img': 'assets/cars/bmw_m7_gtt_blue.jpg',
                 'name_en': 'BMW M7 GTT',
                 'name_ru': 'BMW M7 GTT',
@@ -963,6 +964,7 @@ def seed_initial_data(cursor):
                 'fallback_img': 'assets/cars/ferrari_512tr_dyno_red.jpg',
                 'hp': '',
                 'id': 'ferrari_512tr',
+                'category': 'street',
                 'img': 'assets/cars/ferrari_512tr_dyno_red.jpg',
                 'is_photo': 1,
                 'name_en': 'FERRARI 512 TR GTT',
@@ -1268,31 +1270,28 @@ def seed_initial_data(cursor):
         {'id': 'rec_puncher', 'year': '2021 • Мировой ориентир UNLIM FEST', 'car': 'PORSCHE 911 TURBO S (992) PUNCHER', 'telemetry': '9.303 сек • 235.83 км/ч', 'desc': '', 'img': 'assets/archive_tilda/porsche_992_puncher.jpg', 'object_position': None, 'sort_order': 19},
         {'id': 'rec_projects_03', 'year': '', 'car': 'Porsche 911 Turbo S (992) Инцкирвели', 'telemetry': '9.355 сек • 231.73 км/ч', 'desc': '', 'img': '', 'object_position': None, 'sort_order': 20},
         {'id': 'rec_projects_23', 'year': '', 'car': 'Porsche 911 Turbo S (992) «GTT-STAGE 2»', 'telemetry': '9.431 сек • 231.88 км/ч', 'desc': '', 'img': '', 'object_position': None, 'sort_order': 21},
-        {'id': 'rec_projects_09', 'year': '', 'car': 'Dodge Challenger SRT Demon', 'telemetry': '9.533 сек • 257.23 км/ч', 'desc': '', 'img': '', 'object_position': None, 'sort_order': 22},
+        {'id': 'rec_projects_09', 'year': '', 'car': 'Dodge Challenger SRT Demon', 'telemetry': '9.533 сек • 257.23 км/ч', 'desc': '', 'img': 'assets/cars/challenger_srt_gtt.jpg', 'object_position': None, 'sort_order': 22},
         {'id': 'rec_projects_28', 'year': '', 'car': 'Lamborghini Huracán Performante Кардан', 'telemetry': '9.555 сек • 235.14 км/ч', 'desc': '', 'img': '', 'object_position': None, 'sort_order': 23},
-        {'id': 'rec_projects_15', 'year': '', 'car': 'Porsche 911 RS «FELIX FERRO EDITION»', 'telemetry': '9.601 сек • 232.40 км/ч', 'desc': '', 'img': '', 'object_position': None, 'sort_order': 24},
+        {'id': 'rec_projects_15', 'year': '', 'car': 'Porsche 911 RS «FELIX FERRO EDITION»', 'telemetry': '9.601 сек • 232.40 км/ч', 'desc': '', 'img': 'assets/cars/porsche_991_felix_grey.jpg', 'object_position': None, 'sort_order': 24},
         {'id': 'rec_projects_20', 'year': '', 'car': 'Nissan GT-R Тарэтов', 'telemetry': '9.712 сек • 229.45 км/ч', 'desc': '', 'img': '', 'object_position': None, 'sort_order': 25},
         {'id': 'rec_projects_14', 'year': '', 'car': 'Mercedes-Benz E63 S', 'telemetry': '9.785 сек • 237.81 км/ч', 'desc': '', 'img': '', 'object_position': None, 'sort_order': 26},
         {'id': 'rec_projects_12', 'year': '', 'car': 'Dodge Challenger SRT Demon «Demon Мегон»', 'telemetry': '9.891 сек • 231.36 км/ч', 'desc': '', 'img': 'assets/cars/dodge_burnout_sunset.jpg', 'object_position': None, 'sort_order': 27},
         {'id': 'rec_projects_40', 'year': '', 'car': 'Audi R8 V10 Plus «OCTO GTT800»', 'telemetry': '9.952 сек • 220.25 км/ч', 'desc': '', 'img': '', 'object_position': None, 'sort_order': 28},
         {'id': 'rec_projects_22', 'year': '', 'car': 'Lamborghini Huracan Spyder «GTT-800 SPYDER»', 'telemetry': '9.988 сек • 222.35 км/ч', 'desc': '', 'img': 'assets/cars/huracan_spyder_orange.jpg', 'object_position': None, 'sort_order': 29},
         {'id': 'rec_projects_35', 'year': '', 'car': 'BMW M5 G90', 'telemetry': '10.212 сек • 224.37 км/ч', 'desc': '', 'img': 'assets/cars/bmw_m5_rdrc_race.jpg', 'object_position': None, 'sort_order': 30},
-        {'id': 'rec_projects_34', 'year': '', 'car': 'BMW M5 CS', 'telemetry': '10.291 сек • 214.80 км/ч', 'desc': '', 'img': '', 'object_position': None, 'sort_order': 31},
+        {'id': 'rec_projects_34', 'year': '', 'car': 'BMW M5 CS', 'telemetry': '10.291 сек • 214.80 км/ч', 'desc': '', 'img': 'assets/cars/bmw_m5_paddock_front.jpg', 'object_position': None, 'sort_order': 31},
         {'id': 'rec_projects_07', 'year': '', 'car': 'BMW M3 Никитин', 'telemetry': '10.410 сек • 214.54 км/ч', 'desc': '', 'img': '', 'object_position': None, 'sort_order': 32},
         {'id': 'rec_projects_33', 'year': '', 'car': 'BMW M5', 'telemetry': '10.518 сек • 217.59 км/ч', 'desc': '', 'img': '', 'object_position': None, 'sort_order': 33},
-        {'id': 'rec_projects_02', 'year': '', 'car': 'Zeekr 007 Performance ZEVS', 'telemetry': '10.521 сек • 205.07 км/ч', 'desc': '', 'img': '', 'object_position': None, 'sort_order': 34},
-        {'id': 'rec_projects_04', 'year': '', 'car': 'Zeekr 9X Hyper', 'telemetry': '10.610 сек • 211.52 км/ч', 'desc': '', 'img': '', 'object_position': None, 'sort_order': 35},
-        {'id': 'rec_projects_10', 'year': '', 'car': 'Audi RS Q8 «DAMBIOUS GTT700»', 'telemetry': '10.899 сек • 201.34 км/ч', 'desc': '', 'img': '', 'object_position': None, 'sort_order': 36},
-        {'id': 'rec_projects_24', 'year': '', 'car': 'Nissan GT-R R35 «GTT600»', 'telemetry': '11.112 сек • 199.50 км/ч', 'desc': '', 'img': '', 'object_position': None, 'sort_order': 37},
-        {'id': 'rec_projects_19', 'year': '', 'car': 'Nissan GT-R Авдейко', 'telemetry': '11.372 сек • 205.13 км/ч', 'desc': '', 'img': '', 'object_position': None, 'sort_order': 38},
-        {'id': 'rec_projects_08', 'year': '', 'car': 'BMW M4 Саркисян', 'telemetry': '11.438 сек • 195.28 км/ч', 'desc': '', 'img': '', 'object_position': None, 'sort_order': 39},
-        {'id': 'rec_projects_16', 'year': '', 'car': 'Mercedes-Benz G63 AMG', 'telemetry': '11.648 сек • 186.58 км/ч', 'desc': '', 'img': '', 'object_position': None, 'sort_order': 40},
-        {'id': 'rec_projects_17', 'year': '', 'car': 'Mercedes-Benz GLA45 AMG Перцхелия', 'telemetry': '11.768 сек • 186.48 км/ч', 'desc': '', 'img': '', 'object_position': None, 'sort_order': 41},
-        {'id': 'rec_projects_47', 'year': '', 'car': 'Lamborghini Urus', 'telemetry': '11.856 сек • 191.74 км/ч', 'desc': '', 'img': '', 'object_position': None, 'sort_order': 42},
-        {'id': 'rec_projects_48', 'year': '', 'car': 'Zeekr X', 'telemetry': '11.886 сек • 181.22 км/ч', 'desc': '', 'img': '', 'object_position': None, 'sort_order': 43},
-        {'id': 'rec_projects_36', 'year': '', 'car': 'BMW M7', 'telemetry': '11.945 сек • 190.47 км/ч', 'desc': '', 'img': '', 'object_position': None, 'sort_order': 44},
-        {'id': 'rec_projects_50', 'year': '', 'car': 'Волга КГБ', 'telemetry': '13.318 сек • 189.02 км/ч', 'desc': '', 'img': '', 'object_position': None, 'sort_order': 45},
-        {'id': 'rec_gallardo', 'year': 'Мировой рекорд • 1 миля (1609 м)', 'car': 'LAMBORGHINI GALLARDO NERA TWIN TURBO', 'telemetry': '20.845 сек • 409.55 км/ч', 'desc': '', 'img': 'assets/archive_tilda/lamborghini_gallardo_nera.webp', 'object_position': None, 'sort_order': 46},
+        {'id': 'rec_projects_10', 'year': '', 'car': 'Audi RS Q8 «DAMBIOUS GTT700»', 'telemetry': '10.899 сек • 201.34 км/ч', 'desc': '', 'img': '', 'object_position': None, 'sort_order': 34},
+        {'id': 'rec_projects_24', 'year': '', 'car': 'Nissan GT-R R35 «GTT600»', 'telemetry': '11.112 сек • 199.50 км/ч', 'desc': '', 'img': '', 'object_position': None, 'sort_order': 35},
+        {'id': 'rec_projects_19', 'year': '', 'car': 'Nissan GT-R Авдейко', 'telemetry': '11.372 сек • 205.13 км/ч', 'desc': '', 'img': '', 'object_position': None, 'sort_order': 36},
+        {'id': 'rec_projects_08', 'year': '', 'car': 'BMW M4 Саркисян', 'telemetry': '11.438 сек • 195.28 км/ч', 'desc': '', 'img': 'assets/cars/bmw_m4_g82_gtt.jpg', 'object_position': None, 'sort_order': 37},
+        {'id': 'rec_projects_16', 'year': '', 'car': 'Mercedes-Benz G63 AMG', 'telemetry': '11.648 сек • 186.58 км/ч', 'desc': '', 'img': '', 'object_position': None, 'sort_order': 38},
+        {'id': 'rec_projects_17', 'year': '', 'car': 'Mercedes-Benz GLA45 AMG Перцхелия', 'telemetry': '11.768 сек • 186.48 км/ч', 'desc': '', 'img': '', 'object_position': None, 'sort_order': 39},
+        {'id': 'rec_projects_47', 'year': '', 'car': 'Lamborghini Urus', 'telemetry': '11.856 сек • 191.74 км/ч', 'desc': '', 'img': '', 'object_position': None, 'sort_order': 40},
+        {'id': 'rec_projects_36', 'year': '', 'car': 'BMW M7', 'telemetry': '11.945 сек • 190.47 км/ч', 'desc': '', 'img': 'assets/cars/bmw_m7_gtt_blue.jpg', 'object_position': None, 'sort_order': 41},
+        {'id': 'rec_projects_50', 'year': '', 'car': 'Волга КГБ', 'telemetry': '13.318 сек • 189.02 км/ч', 'desc': '', 'img': 'assets/cars/volga_kgb_v8_workshop.jpg', 'object_position': None, 'sort_order': 42},
+        {'id': 'rec_gallardo', 'year': 'Мировой рекорд • 1 миля (1609 м)', 'car': 'LAMBORGHINI GALLARDO NERA TWIN TURBO', 'telemetry': '20.845 сек • 409.55 км/ч', 'desc': '', 'img': 'assets/archive_tilda/lamborghini_gallardo_nera.webp', 'object_position': None, 'sort_order': 43},
     ]
     for rec in default_records:
         cursor.execute(
@@ -1730,6 +1729,25 @@ def delete_team_member(member_id: str) -> bool:
     except Exception:
         pass
     return deleted
+
+
+def reorder_all_team(member_ids: List[str]) -> bool:
+    if not member_ids or len(member_ids) < 1:
+        return False
+    try:
+        with get_db() as conn:
+            cursor = conn.cursor()
+            for idx, member_id in enumerate(member_ids):
+                cursor.execute("UPDATE team SET sort_order = ? WHERE id = ?", (idx + 1, member_id))
+            conn.commit()
+    except Exception as e:
+        print(f"[GTT DB Error] Reorder all team: {e}")
+        return False
+    try:
+        sync_all_json_caches()
+    except Exception:
+        pass
+    return True
 
 # --- Records ---
 def get_all_records() -> List[Dict[str, Any]]:

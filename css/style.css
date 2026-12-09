@@ -627,7 +627,7 @@ body.is-loading {
   position: relative;
   display: flex;
   align-items: center;
-  padding: 120px 6% 80px;
+  padding: 120px 4% 72px;
   overflow: hidden;
 }
 
@@ -693,7 +693,6 @@ body.is-loading {
   position: absolute;
   inset: 0;
   z-index: 3;
-  /* Multi-stage cinematic gradient: soft dark top for navbar, dark left vignette for text readability, and smooth fade at bottom into --bg-deep */
   background: 
     radial-gradient(ellipse at 75% 45%, rgba(0, 0, 0, 0.12) 0%, rgba(7, 7, 9, 0.72) 100%),
     linear-gradient(180deg, 
@@ -793,17 +792,17 @@ body.is-loading {
   position: relative;
   z-index: 10;
   width: 100%;
-  max-width: 1320px;
+  max-width: 1840px;
   margin: 0 auto;
   margin-top: auto;
   padding-top: 140px;
   text-align: left;
   display: grid;
-  grid-template-columns: 1.1fr 1fr auto;
+  grid-template-columns: 1.2fr 1fr auto;
   grid-template-areas:
     "title title title"
     "desc telemetry cta";
-  column-gap: 40px;
+  column-gap: 48px;
   row-gap: 28px;
   align-items: center;
 }
@@ -860,17 +859,20 @@ body.is-loading {
 
 .hero-description {
   grid-area: desc;
-  font-size: clamp(13.5px, 1.1vw, 15px);
+  font-size: clamp(13.5px, 1.1vw, 15.5px);
   color: rgba(255, 255, 255, 0.78);
   line-height: 1.55;
   margin: 0;
-  max-width: 460px;
+  max-width: 580px;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
 }
 
 .hero-cta {
   grid-area: cta;
   justify-self: end;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
 /* Pit-Wall Telemetry HUD — Borderless Architectural Strip */
@@ -923,8 +925,7 @@ body.is-loading {
   font-family: var(--font-display);
   font-size: clamp(32px, 3vw, 44px);
   font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.02em;
+  line-height: 1.15;
   color: #fff;
   display: flex;
   align-items: baseline;
@@ -932,7 +933,6 @@ body.is-loading {
   letter-spacing: 0.02em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  line-height: 1.15;
 }
 
 .telemetry-item .value .counter-val {
@@ -954,12 +954,6 @@ body.is-loading {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   line-height: 1.35;
-}
-
-.hero-cta {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
 }
 
 .hero-car-preview {
@@ -1012,8 +1006,265 @@ body.is-loading {
 
 /* Garage / Hangar Filter & Grid (Compact) */
 .hangar-section {
-  padding: 60px 4% 45px;
+  padding: 64px 4% 52px;
   position: relative;
+  overflow: hidden;
+  background: #070709;
+}
+
+.hangar-section::before {
+  display: none;
+}
+
+.hangar-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #070709 0%,
+    rgba(7, 7, 9, 0.22) 20%,
+    rgba(7, 7, 9, 0.18) 76%,
+    #070709 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hangar-smoke-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Variant 1: Atelier Hangar with Cars in Bays */
+.hangar-bg-atelier {
+  position: absolute;
+  inset: 0;
+  background: url('../assets/photos/hangar_atelier_cars_bg.jpg') center 35% / cover no-repeat;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+
+.hangar-section[data-bg-mode="atelier"]::before {
+  opacity: 0;
+}
+
+.hangar-section[data-bg-mode="atelier"] .hangar-bg-atelier {
+  opacity: 0.78;
+}
+
+/* Variant 3: Blurred Burnout Video Loop */
+.hangar-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 0;
+  filter: blur(2.5px) contrast(1.1) saturate(1.15);
+  transform: scale(1.04);
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.hangar-section[data-bg-mode="video"]::before {
+  opacity: 0.16;
+}
+
+.hangar-section[data-bg-mode="video"] .hangar-bg-video {
+  opacity: 0.36;
+}
+
+/* Variant 2: Overhead Volumetric Spotlight Beams (paired with Canvas Embers) */
+.hangar-bg-beams {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse 46% 52% at 50% 6%, rgba(234, 118, 38, 0.22) 0%, rgba(234, 91, 12, 0.06) 48%, transparent 78%),
+    conic-gradient(from 156deg at 50% -10%, transparent 0deg, rgba(255, 198, 130, 0.085) 22deg, rgba(234, 91, 12, 0.04) 36deg, transparent 54deg);
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+
+.hangar-section[data-bg-mode="embers"] .hangar-bg-beams {
+  opacity: 1;
+}
+
+/* Variant 4: Engineering Grid + GTT Shield Watermark + Adaptive Tab Glow */
+.hangar-bg-blueprint {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background-image:
+    radial-gradient(circle at 50% 28%, rgba(234, 91, 12, 0.18) 0%, transparent 58%);
+  background-size: 100% 100%;
+  background-position: center top;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 38px;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+
+.hangar-section[data-bg-mode="blueprint"][data-garage-cat="street"] .hangar-bg-blueprint {
+  background-image:
+    radial-gradient(circle at 50% 28%, rgba(59, 130, 246, 0.18) 0%, transparent 58%);
+}
+
+.hangar-blueprint-shield {
+  width: min(360px, 60vw);
+  height: auto;
+  opacity: 0.28;
+  filter: none;
+  user-select: none;
+}
+
+.hangar-section[data-bg-mode="blueprint"]::before {
+  opacity: 0.2;
+}
+
+.hangar-section[data-bg-mode="blueprint"] .hangar-bg-blueprint {
+  opacity: 1;
+}
+
+/* Live Background Mode Switcher */
+.hangar-bg-switcher {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 auto 18px;
+  padding: 5px 10px;
+  width: fit-content;
+  background: rgba(12, 13, 16, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  backdrop-filter: blur(8px);
+}
+
+.hangar-bg-switcher-lbl {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-right: 4px;
+}
+
+.hangar-bg-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.hangar-bg-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.hangar-bg-btn.active {
+  color: #fff;
+  background: rgba(234, 91, 12, 0.2);
+  border-color: rgba(234, 91, 12, 0.7);
+}
+
+.hangar-smoke-plume {
+  display: none;
+  position: absolute;
+  inset: -4% -3%;
+  background: url('../assets/photos/hangar_smoke_bg.jpg') center center / cover no-repeat;
+  mix-blend-mode: screen;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.hangar-smoke-plume--left {
+  opacity: 0.48;
+  -webkit-mask-image: radial-gradient(ellipse 42% 78% at 10% 62%, #000 18%, rgba(0, 0, 0, 0.45) 52%, transparent 82%);
+  mask-image: radial-gradient(ellipse 42% 78% at 10% 62%, #000 18%, rgba(0, 0, 0, 0.45) 52%, transparent 82%);
+  transform-origin: 8% 72%;
+  animation: hangarSmokeDriftLeft 18s ease-in-out infinite alternate;
+}
+
+.hangar-smoke-plume--right {
+  opacity: 0.5;
+  -webkit-mask-image: radial-gradient(ellipse 44% 82% at 90% 38%, #000 18%, rgba(0, 0, 0, 0.45) 52%, transparent 82%);
+  mask-image: radial-gradient(ellipse 44% 82% at 90% 38%, #000 18%, rgba(0, 0, 0, 0.45) 52%, transparent 82%);
+  transform-origin: 92% 35%;
+  animation: hangarSmokeDriftRight 22s ease-in-out infinite alternate;
+}
+
+.hangar-smoke-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+  opacity: 0.88;
+  pointer-events: none;
+}
+
+@keyframes hangarSmokeDriftLeft {
+  0% {
+    transform: translate3d(-1.5%, 1.5%, 0) scale(1);
+    opacity: 0.36;
+  }
+  50% {
+    transform: translate3d(1.6%, -1.4%, 0) scale(1.06);
+    opacity: 0.56;
+  }
+  100% {
+    transform: translate3d(-0.6%, -2.8%, 0) scale(1.09);
+    opacity: 0.42;
+  }
+}
+
+@keyframes hangarSmokeDriftRight {
+  0% {
+    transform: translate3d(1.5%, -1.2%, 0) scale(1.02);
+    opacity: 0.38;
+  }
+  50% {
+    transform: translate3d(-1.8%, 1.2%, 0) scale(1.07);
+    opacity: 0.58;
+  }
+  100% {
+    transform: translate3d(0.8%, 2.4%, 0) scale(1.04);
+    opacity: 0.44;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hangar-smoke-plume {
+    animation: none !important;
+  }
+  .hangar-smoke-canvas {
+    display: none;
+  }
+}
+
+.hangar-section > :not(.hangar-smoke-fx) {
+  position: relative;
+  z-index: 2;
+}
+
+.hangar-section .section-title {
+  color: #F2DFC4;
 }
 
 /* Category Switch Tabs (Race Division vs Street / City Division) */
@@ -1227,6 +1478,189 @@ body.is-loading {
   }
 }
 
+/* View Switcher (Grid vs Full-Width Showcase) */
+.garage-view-switcher {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.garage-view-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 7px 14px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.garage-view-btn.active,
+.garage-view-btn:hover {
+  border-color: var(--gtt-orange);
+  color: #fff;
+  background: rgba(234, 91, 12, 0.12);
+}
+
+/* Option 2: Full-Width Atmospheric Slider Showcase */
+.garage-slider-showcase {
+  display: none;
+  position: relative;
+  height: 480px;
+  background: #0d0e10;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.garage-slider-showcase.is-active {
+  display: block;
+}
+
+.garage-slider-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 65%;
+  transition: opacity 0.35s ease;
+}
+
+.garage-slider-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(10, 11, 13, 0.94) 0%, rgba(10, 11, 13, 0.72) 45%, rgba(10, 11, 13, 0.18) 100%),
+    linear-gradient(180deg, transparent 50%, rgba(10, 11, 13, 0.92) 100%);
+  pointer-events: none;
+}
+
+.garage-slider-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  max-width: 560px;
+  padding: 44px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 18px;
+}
+
+.garage-slider-counter {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--gtt-orange);
+}
+
+.garage-slider-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.05;
+  color: #fff;
+  margin: 0;
+}
+
+.garage-slider-telemetry {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 14px 0;
+}
+
+.garage-slider-stat {
+  padding-right: 18px;
+}
+
+.garage-slider-stat + .garage-slider-stat {
+  padding-left: 18px;
+  padding-right: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.garage-slider-stat .val {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.garage-slider-stat .val span {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--gtt-orange);
+  margin-left: 4px;
+}
+
+.garage-slider-stat .lbl {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 4px;
+}
+
+.garage-slider-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.garage-slider-nav {
+  position: absolute;
+  right: 32px;
+  bottom: 36px;
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+}
+
+.garage-slider-arrow {
+  width: 44px;
+  height: 44px;
+  background: rgba(13, 14, 16, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 2px;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.garage-slider-arrow:hover {
+  border-color: var(--gtt-orange);
+  background: var(--gtt-orange);
+}
+
+@media (max-width: 768px) {
+  .garage-slider-showcase {
+    height: 420px;
+  }
+  .garage-slider-content {
+    padding: 24px 20px 76px;
+  }
+  .garage-slider-nav {
+    right: 20px;
+    bottom: 20px;
+  }
+}
+
 .garage-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
@@ -1296,39 +1730,21 @@ body.is-loading {
 }
 
 .car-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
+  background: #131416;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
   overflow: hidden;
-  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.38s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), var(--specular-top);
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+  box-shadow: none;
   position: relative;
   display: flex;
   flex-direction: column;
 }
 
-.car-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 50%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.03), transparent);
-  transform: skewX(-25deg);
-  transition: 0.75s;
-  pointer-events: none;
-  z-index: 3;
-}
-
-.car-card:hover::before {
-  left: 150%;
-}
-
 .car-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(234, 91, 12, 0.5);
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.78), 0 0 24px rgba(234, 91, 12, 0.14), var(--specular-top);
+  border-color: rgba(234, 91, 12, 0.65);
+  background: #17181b;
+  box-shadow: none;
 }
 
 .car-card:active {
@@ -1380,7 +1796,7 @@ body.is-loading {
 
 .car-card-media {
   position: relative;
-  height: 260px;
+  height: 300px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1620,13 +2036,15 @@ body.is-loading {
 .car-specs-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  background: rgba(7, 7, 9, 0.55);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 8px 10px;
-  margin-bottom: 14px;
-  min-height: 56px;
+  gap: 0;
+  background: transparent;
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+  padding: 14px 0;
+  margin-bottom: 16px;
+  min-height: 60px;
   box-sizing: border-box;
   align-items: center;
 }
@@ -1634,20 +2052,25 @@ body.is-loading {
 .spec-cell {
   text-align: center;
   min-width: 0;
+  padding: 0 8px;
+}
+
+.spec-cell:first-child {
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .spec-val {
   font-family: var(--font-display);
-  font-size: clamp(11.5px, 1.15vw, 15px);
+  font-size: clamp(16px, 1.4vw, 20px);
   font-weight: 700;
   color: #fff;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
-  line-height: 1.2;
+  line-height: 1.15;
   display: flex;
   align-items: baseline;
   justify-content: center;
-  gap: 3px;
+  gap: 4px;
 }
 
 .spec-val .spec-num {
@@ -1743,8 +2166,8 @@ body.is-loading {
 
 /* Records Section (Full-Bleed Continuous Edge-to-Edge Stage) */
 .records-section {
-  padding: 55px 0 65px;
-  background: var(--bg-deep);
+  padding: 68px 0 76px;
+  background: #070709;
   position: relative;
   overflow: hidden;
 }
@@ -1757,17 +2180,20 @@ body.is-loading {
   z-index: 5;
 }
 
+.records-section .section-title {
+  color: #F2DFC4;
+}
+
 /* ==========================================================================
-   AUTHENTIC GTT RACE CAR SILHOUETTE BACKDROP
+   AUTHENTIC GTT RDRC SUNSET BURNOUT ATMOSPHERE BACKDROP
    ========================================================================== */
 .records-bg-backdrop {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 1;
-  background: radial-gradient(circle at 50% 15%, rgba(234, 91, 12, 0.05) 0%, transparent 65%),
-              radial-gradient(circle at 85% 85%, rgba(255, 255, 255, 0.02) 0%, transparent 50%),
-              var(--bg-deep);
+  background: #070709;
+  opacity: 1;
 }
 
 .records-silhouette-layer,
@@ -1776,8 +2202,487 @@ body.is-loading {
 }
 
 /* ==========================================================================
-   HALL OF FAME RECORDS: MOTORSPORT EDITORIAL SHOWCASE
+   HALL OF FAME RECORDS: RDRC TIMING BOARD + LIVE CAR STAGE
    ========================================================================== */
+.records-showcase-stage {
+  max-width: 1480px;
+  margin: 34px auto 0;
+  padding: 0 3%;
+  position: relative;
+  z-index: 5;
+}
+
+.records-board-shell {
+  width: 100%;
+}
+
+.records-board-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* Bottom: Ranked Timing Board (2-Column Roster) */
+.records-board-list-wrap {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  order: 2;
+}
+
+.records-board-head {
+  display: none;
+}
+
+.records-board-head-right {
+  text-align: right;
+}
+
+.records-board-rows {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 36px;
+}
+
+@media (max-width: 900px) {
+  .records-board-rows {
+    grid-template-columns: 1fr;
+  }
+}
+
+.records-board-rows.is-expanded {
+  max-height: 560px;
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(234, 91, 12, 0.55) transparent;
+}
+
+.records-board-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 38px 1fr 112px 116px;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  padding: 13px 14px 13px 16px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.records-board-row:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.records-board-row.is-active {
+  background: rgba(234, 91, 12, 0.1);
+  border-bottom-color: rgba(234, 91, 12, 0.4);
+}
+
+.records-row-rank {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.records-board-row.is-active .records-row-rank,
+.records-board-row.is-top-rank .records-row-rank {
+  color: var(--gtt-orange);
+}
+
+.records-row-car {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.records-row-title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.18s ease;
+}
+
+.records-board-row.is-active .records-row-title {
+  color: #fff;
+}
+
+.records-row-note {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.records-row-time {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--gtt-orange);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.records-row-time span,
+.records-row-speed span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.8;
+  margin-left: 3px;
+}
+
+.records-row-speed {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: #e4e4e7;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.records-board-footer {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.records-board-more-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 2px;
+  color: var(--text-muted);
+  padding: 11px 20px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.records-board-more-btn:hover {
+  border-color: var(--gtt-orange);
+  color: #fff;
+  background: rgba(234, 91, 12, 0.1);
+}
+
+.records-board-more-btn svg {
+  transition: transform 0.25s ease;
+}
+
+.records-board-more-btn.is-open svg {
+  transform: rotate(180deg);
+}
+
+.records-board-hint {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+/* Top Stage: Full-Width Unobstructed Car Photo + Clean Info Bar */
+.records-board-preview {
+  order: 1;
+  position: relative;
+  top: 0;
+  height: 420px;
+  background: rgba(13, 14, 17, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: none;
+}
+
+.records-preview-img-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  cursor: pointer;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.04) 0%, #090a0d 72%);
+}
+
+.records-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  transition: transform 0.55s var(--ease-out-expo);
+}
+
+.records-preview-img.is-placeholder {
+  object-fit: contain;
+  padding: 14% 22%;
+  opacity: 0.72;
+}
+
+.records-preview-img-wrap:hover .records-preview-img:not(.is-placeholder) {
+  transform: scale(1.025);
+}
+
+.records-preview-protocol {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  padding: 36px 38px;
+  background: radial-gradient(circle at 82% 24%, rgba(234, 91, 12, 0.1) 0%, transparent 55%), #0a0b0e;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.records-protocol-watermark {
+  position: absolute;
+  right: 28px;
+  bottom: 22px;
+  width: 130px;
+  height: 130px;
+  opacity: 0.08;
+  pointer-events: none;
+  object-fit: contain;
+}
+
+.records-protocol-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 14px;
+}
+
+.records-protocol-name {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.3vw, 34px);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.12;
+  color: #fff;
+  margin: 0 0 26px;
+  max-width: 88%;
+}
+
+.records-protocol-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px 44px;
+}
+
+.records-protocol-val {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 3.3vw, 48px);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.records-protocol-val.is-time {
+  color: var(--gtt-orange);
+}
+
+.records-protocol-val.is-speed {
+  color: #fff;
+}
+
+.records-protocol-val span {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  margin-left: 5px;
+  opacity: 0.85;
+}
+
+.records-protocol-lbl {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-top: 8px;
+}
+
+.records-preview-panel {
+  flex-shrink: 0;
+  padding: 18px 24px;
+  background: #111216;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.records-preview-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.records-preview-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--gtt-orange);
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.records-preview-title {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 1.5vw, 23px);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.15;
+  color: #fff;
+  margin: 0 0 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.records-preview-specs {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.records-preview-actions {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.records-btn-passport {
+  background: var(--gtt-orange);
+  border: 1px solid var(--gtt-orange);
+  border-radius: 2px;
+  color: #fff;
+  padding: 10px 18px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.records-btn-passport:hover {
+  background: #ff6a18;
+}
+
+.records-btn-video {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 2px;
+  color: #fff;
+  padding: 10px 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.records-btn-video:hover {
+  border-color: var(--gtt-orange);
+  background: rgba(234, 91, 12, 0.16);
+}
+
+@media (max-width: 1080px) {
+  .records-board-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .records-board-preview {
+    order: -1;
+    position: relative;
+    top: 0;
+    height: auto;
+  }
+  .records-preview-img-wrap {
+    height: 360px;
+    flex: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .records-preview-img-wrap {
+    height: 240px;
+  }
+  .records-preview-panel {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px 18px;
+    gap: 14px;
+  }
+  .records-board-head {
+    grid-template-columns: 32px 1fr 94px;
+    padding: 0 10px 10px 12px;
+  }
+  .records-board-head-speed {
+    display: none;
+  }
+  .records-board-row {
+    grid-template-columns: 32px 1fr 94px;
+    padding: 12px 10px 12px 12px;
+  }
+  .records-row-speed {
+    display: none;
+  }
+  .records-preview-actions .records-btn-passport,
+  .records-preview-actions .records-btn-video {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
 
 /* 1. Carousel Stage & Track (Continuous Full-Bleed Stream — Cards Go Edge-to-Edge) */
 .records-carousel-stage {
@@ -3261,60 +4166,65 @@ body.is-loading {
 
 /* Moto Division Section (Compact) */
 .moto-section {
-  padding: 55px 4%;
-  background: radial-gradient(circle at 50% 50%, rgba(234, 91, 12, 0.03) 0%, transparent 60%), var(--bg-deep);
+  padding: 68px 4% 72px;
+  background:
+    linear-gradient(180deg, #070709 0%, rgba(14, 15, 18, 0.96) 50%, #070709 100%);
   position: relative;
-  border-top: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.moto-section .section-title {
+  color: #F2DFC4;
 }
 
 .moto-badge {
-  background: rgba(234, 91, 12, 0.08);
-  border: 1px solid rgba(234, 91, 12, 0.28);
+  background: transparent;
+  border: none;
   color: var(--gtt-orange);
-  padding: 4px 12px;
-  border-radius: var(--radius-sm);
+  padding: 0;
+  border-radius: 0;
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   display: inline-block;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
-/* Scalable Moto Division Layout (Uncropped & Authentic) */
+/* Editorial Superbike Diptych Layout */
 .moto-hero-banner {
   max-width: 1400px;
   margin: 0 auto 36px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
+  background: #101113;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), var(--specular-top);
-  transition: var(--transition-smooth);
+  box-shadow: none;
+  transition: border-color 0.25s ease;
 }
 
 .moto-hero-banner:hover {
-  border-color: rgba(234, 91, 12, 0.45);
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 28px rgba(234, 91, 12, 0.12), var(--specular-top);
+  border-color: rgba(234, 91, 12, 0.5);
+  box-shadow: none;
 }
 
 .moto-hero-media {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  background: var(--bg-surface);
-  padding: 16px;
+  gap: 2px;
+  background: #070709;
+  padding: 0;
 }
 
 @media (max-width: 800px) {
   .moto-hero-media {
     grid-template-columns: 1fr;
-    padding: 10px;
-    gap: 10px;
+    padding: 0;
+    gap: 2px;
   }
   .moto-hero-photo-wrap:nth-child(2) {
     display: none !important;
@@ -3324,10 +4234,10 @@ body.is-loading {
 .moto-hero-photo-wrap {
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   background: #0d1118;
   aspect-ratio: 4 / 3;
-  max-height: 440px;
+  max-height: 460px;
   width: 100%;
 }
 
@@ -3355,23 +4265,23 @@ body.is-loading {
 }
 
 .moto-hero-photo-wrap:hover .moto-hero-img {
-  transform: scale(1.03);
+  transform: scale(1.025);
 }
 
 .moto-hero-badge {
   position: absolute;
   bottom: 14px;
   left: 14px;
-  background: var(--bg-card-glass);
-  border: 1px solid var(--border-hairline);
-  color: #fff;
-  padding: 5px 12px;
-  border-radius: var(--radius-sm);
+  background: rgba(10, 11, 13, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #F2DFC4;
+  padding: 5px 11px;
+  border-radius: 2px;
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  backdrop-filter: blur(10px);
+  letter-spacing: 0.1em;
+  backdrop-filter: none;
   pointer-events: none;
   z-index: 5;
   white-space: nowrap;
@@ -4115,39 +5025,50 @@ body.is-loading {
   flex: 1;
 }
 
-/* Flagship BMW M1000RR Banner Telemetry Bar */
+/* Flagship BMW M1000RR Banner Telemetry Bar (Hero-style Hairline Strip) */
 .moto-banner-specs {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-top: 22px;
-  padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  gap: 0;
+  margin-top: 24px;
+  padding: 18px 0 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .moto-spec-stat-card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 12px 14px;
+  background: transparent;
+  border: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 0;
+  padding: 4px 20px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  transition: border-color 0.22s ease, background 0.22s ease;
+  gap: 5px;
+  transition: none;
+}
+
+.moto-spec-stat-card:first-child {
+  padding-left: 0;
+}
+
+.moto-spec-stat-card:last-child {
+  border-right: none;
+  padding-right: 0;
 }
 
 .moto-spec-stat-card:hover {
-  background: var(--bg-card-hover);
-  border-color: rgba(234, 91, 12, 0.35);
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.09);
 }
 
 .moto-spec-stat-card .m-stat-val {
   font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 900;
+  font-size: 24px;
+  font-weight: 800;
   color: #fff;
   letter-spacing: 0.02em;
   line-height: 1.1;
+  font-variant-numeric: tabular-nums;
 }
 
 .moto-spec-stat-card .m-stat-val small {
@@ -7166,6 +8087,7 @@ body.modal-open {
 .founder-content.reveal-init,
 .achieve-pill.reveal-init,
 .records-carousel-stage.reveal-init,
+.records-showcase-stage.reveal-init,
 .section-header.reveal-init {
   opacity: 0;
   transform: translateY(28px);
@@ -7182,6 +8104,7 @@ body.modal-open {
 .founder-content.reveal-init.revealed,
 .achieve-pill.reveal-init.revealed,
 .records-carousel-stage.reveal-init.revealed,
+.records-showcase-stage.reveal-init.revealed,
 .section-header.reveal-init.revealed {
   opacity: 1;
   transform: translateY(0);

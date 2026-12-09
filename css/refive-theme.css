@@ -1,0 +1,2120 @@
+/* ==========================================================================
+   GOSHATURBOTECH × REFIVE EDITORIAL DESIGN SYSTEM
+   Alternating Obsidian (#070709) & Warm Stone (#EAE3DD) rhythm
+   ========================================================================== */
+
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --refive-light-bg: #EAE3DD;
+  --refive-light-surface: #F3EEE9;
+  --refive-light-ink: #17171A;
+  --refive-light-muted: rgba(23, 23, 26, 0.62);
+  --refive-light-line: rgba(23, 23, 26, 0.14);
+  --refive-dark-bg: #070709;
+  --refive-dark-ink: #EFECE6;
+  --refive-dark-muted: rgba(239, 236, 230, 0.62);
+  --refive-dark-line: rgba(255, 255, 255, 0.14);
+  --refive-radius: 16px;
+}
+
+/* Smooth adaptive navbar over light vs dark sections */
+.navbar {
+  background: rgba(7, 7, 9, 0.56) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease !important;
+}
+
+.navbar.navbar--light {
+  background: rgba(20, 20, 24, 0.78) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.navbar.navbar--light .nav-link {
+  color: rgba(239, 236, 230, 0.78) !important;
+}
+
+.navbar.navbar--light .nav-link:hover,
+.navbar.navbar--light .nav-link.active {
+  color: #fff !important;
+}
+
+.navbar.navbar--light .lang-btn {
+  color: rgba(239, 236, 230, 0.6) !important;
+}
+
+.navbar.navbar--light .lang-btn.active {
+  color: #fff !important;
+}
+
+.navbar.navbar--light .lang-divider {
+  color: rgba(239, 236, 230, 0.25) !important;
+}
+
+.navbar.navbar--light .nav-social-btn {
+  color: rgba(239, 236, 230, 0.8) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.navbar.navbar--light .nav-social-btn:hover {
+  color: #fff !important;
+  background: var(--gtt-orange) !important;
+  border-color: var(--gtt-orange) !important;
+}
+
+.navbar.navbar--light .mobile-burger-btn span {
+  background: #fff !important;
+}
+
+.navbar .btn-primary.desktop-only-btn {
+  border-radius: 999px !important;
+  background: transparent !important;
+  border: 1px solid rgba(234, 91, 12, 0.72) !important;
+  color: #EA5B0C !important;
+  box-shadow: none !important;
+  padding: 9px 20px !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+  white-space: nowrap !important;
+}
+
+.navbar .btn-primary.desktop-only-btn:hover {
+  background: #EA5B0C !important;
+  color: #fff !important;
+}
+
+/* ==========================================================================
+   HERO EDITORIAL WORD REVEAL (#hero)
+   ========================================================================== */
+.hero.refive-dark .hero-title {
+  position: relative;
+  border-bottom-color: transparent;
+}
+
+.hero.refive-dark .hero-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(234, 91, 12, 0.78) 0%,
+    rgba(255, 255, 255, 0.18) 26%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  transform-origin: left center;
+}
+
+.hero-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0.1em 0.04em 0.14em;
+  margin: -0.1em -0.04em -0.14em;
+}
+
+.hero-word {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
+.hero.hero--anim-ready:not(.hero--revealed) .hero-word {
+  opacity: 0;
+  transform: translate3d(0, 118%, 0) skewY(2.5deg);
+  filter: blur(7px);
+}
+
+.hero.hero--anim-ready:not(.hero--revealed) .hero-title::after {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.hero.hero--anim-ready:not(.hero--revealed) .hero-description {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  filter: blur(4px);
+}
+
+.hero.hero--anim-ready:not(.hero--revealed) .telemetry-item {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+}
+
+.hero.hero--anim-ready:not(.hero--revealed) .hero-cta {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(0.97);
+}
+
+.hero.hero--anim-ready.hero--revealed .hero-word {
+  animation: gttHeroWordIn 0.96s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--word-i, 0) * 120ms) backwards;
+}
+
+.hero.hero--anim-ready.hero--revealed .hero-title::after {
+  animation: gttHeroLineDraw 0.95s cubic-bezier(0.16, 1, 0.3, 1) 260ms backwards;
+}
+
+.hero.hero--anim-ready.hero--revealed .hero-description {
+  animation: gttHeroDockFade 0.85s cubic-bezier(0.16, 1, 0.3, 1) 340ms backwards;
+}
+
+.hero.hero--anim-ready.hero--revealed .telemetry-item {
+  animation: gttHeroItemUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) calc(380ms + var(--item-index, 1) * 95ms) backwards;
+}
+
+.hero.hero--anim-ready.hero--revealed .hero-cta {
+  animation: gttHeroCtaIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 560ms backwards;
+}
+
+@keyframes gttHeroWordIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 118%, 0) skewY(2.5deg);
+    filter: blur(7px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) skewY(0deg);
+    filter: blur(0);
+  }
+}
+
+@keyframes gttHeroLineDraw {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes gttHeroDockFade {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+@keyframes gttHeroItemUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes gttHeroCtaIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero.hero--anim-ready:not(.hero--revealed) .hero-word,
+  .hero.hero--anim-ready:not(.hero--revealed) .hero-description,
+  .hero.hero--anim-ready:not(.hero--revealed) .telemetry-item,
+  .hero.hero--anim-ready:not(.hero--revealed) .hero-cta,
+  .hero.hero--anim-ready:not(.hero--revealed) .hero-title::after {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .hero.hero--anim-ready.hero--revealed .hero-word,
+  .hero.hero--anim-ready.hero--revealed .hero-title::after,
+  .hero.hero--anim-ready.hero--revealed .hero-description,
+  .hero.hero--anim-ready.hero--revealed .telemetry-item,
+  .hero.hero--anim-ready.hero--revealed .hero-cta {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   EDITORIAL 2-COLUMN SECTION HEADERS (Refive Signature + GTT Display Font)
+   Left: hairline + muted label | Right: clean large title
+   ========================================================================== */
+.refive-editorial-head {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+  max-width: 1840px;
+  margin: 0 auto 48px;
+}
+
+.refive-eyebrow-col {
+  border-top: 1px solid var(--refive-dark-line);
+  padding-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--refive-dark-muted);
+}
+
+.refive-light .refive-eyebrow-col {
+  border-top-color: var(--refive-light-line);
+  color: var(--refive-light-muted);
+}
+
+.refive-headline {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.3vw, 44px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--refive-dark-ink);
+  margin: 0;
+  max-width: 760px;
+  text-transform: uppercase;
+}
+
+.refive-light .refive-headline {
+  color: var(--refive-light-ink);
+}
+
+.refive-subline {
+  margin: 14px 0 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--refive-dark-muted);
+  max-width: 560px;
+}
+
+.refive-light .refive-subline {
+  color: var(--refive-light-muted);
+}
+
+/* Refive Category / Feature Rule with Orange Accent Tick */
+.refive-rule-bar {
+  position: relative;
+  border-top: 1px solid var(--refive-dark-line);
+  padding-top: 14px;
+}
+
+.refive-rule-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 2px;
+  background: var(--gtt-orange);
+}
+
+.refive-light .refive-rule-bar {
+  border-top-color: var(--refive-light-line);
+}
+
+/* ==========================================================================
+   GARAGE SECTION (#garage) — Dark Editorial Grid (Inspired by Refive Shot 5)
+   ========================================================================== */
+.hangar-section {
+  background: var(--refive-dark-bg) !important;
+  padding: 64px 4% 64px !important;
+}
+
+.gtt-garage-head {
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto 28px;
+}
+
+.gtt-garage-head .refive-headline {
+  margin: 0 auto;
+  text-align: center;
+  max-width: none;
+}
+
+/* Segmented Capsule Category Tabs (GTT Display Font, No Ugly Top/Bottom Rules) */
+.hangar-section .project-category-tabs {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 24px !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: rgba(16, 18, 24, 0.88) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 999px !important;
+  padding: 5px !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+}
+
+.hangar-section .category-tab-btn {
+  position: relative;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  padding: 11px 22px !important;
+  color: rgba(239, 236, 230, 0.58) !important;
+  box-shadow: none !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: color 0.25s ease, background 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, transform 0.22s ease, box-shadow 0.28s ease !important;
+}
+
+.hangar-section .category-tab-btn::after {
+  display: none !important;
+}
+
+.hangar-section .category-tab-btn:hover {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+.hangar-section .category-tab-btn.active {
+  color: #FFFFFF !important;
+  background: linear-gradient(135deg, rgba(234, 91, 12, 0.26), rgba(234, 91, 12, 0.12)) !important;
+  border-color: rgba(234, 91, 12, 0.65) !important;
+  box-shadow: 0 4px 18px rgba(234, 91, 12, 0.22) !important;
+}
+
+.hangar-section .cat-title {
+  font-family: var(--font-display) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+}
+
+.hangar-section .cat-count {
+  font-family: var(--font-mono) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  padding: 2px 9px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: rgba(239, 236, 230, 0.78) !important;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.hangar-section .category-tab-btn.active .cat-count {
+  background: #EA5B0C !important;
+  color: #FFFFFF !important;
+}
+
+/* Animated Glass Filter Bar (Hidden until "Показать все проекты" is clicked) */
+.hangar-section .filter-pills {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 28px !important;
+  padding: 6px !important;
+  display: none;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  background: rgba(14, 15, 20, 0.82) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 14px !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42) !important;
+}
+
+.hangar-section .filter-pills.is-revealed {
+  display: flex !important;
+  animation: gttFilterDockIn 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes gttFilterDockIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.95);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.hangar-section .filter-pills.is-revealed .filter-pill {
+  animation: gttFilterPillPop 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hangar-section .filter-pills.is-revealed .filter-pill:nth-child(1) { animation-delay: 0.03s; }
+.hangar-section .filter-pills.is-revealed .filter-pill:nth-child(2) { animation-delay: 0.07s; }
+.hangar-section .filter-pills.is-revealed .filter-pill:nth-child(3) { animation-delay: 0.11s; }
+.hangar-section .filter-pills.is-revealed .filter-pill:nth-child(4) { animation-delay: 0.15s; }
+.hangar-section .filter-pills.is-revealed .filter-pill:nth-child(5) { animation-delay: 0.19s; }
+.hangar-section .filter-pills.is-revealed .filter-pill:nth-child(6) { animation-delay: 0.23s; }
+.hangar-section .filter-pills.is-revealed .filter-pill:nth-child(7) { animation-delay: 0.27s; }
+
+@keyframes gttFilterPillPop {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hangar-section .filter-pill {
+  position: relative;
+  overflow: hidden;
+  border-radius: 9px !important;
+  padding: 9px 15px !important;
+  font-family: var(--font-display) !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: rgba(239, 236, 230, 0.62) !important;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), color 0.22s ease, background 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease !important;
+}
+
+.hangar-section .filter-pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.14) 50%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 0.55s ease;
+  pointer-events: none;
+}
+
+.hangar-section .filter-pill:hover {
+  transform: translateY(-2px) !important;
+  color: #FFFFFF !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.hangar-section .filter-pill:hover::before {
+  transform: translateX(120%);
+}
+
+.hangar-section .filter-pill.active {
+  background: linear-gradient(135deg, #EA5B0C 0%, #c94600 100%) !important;
+  border-color: rgba(255, 165, 110, 0.45) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 20px rgba(234, 91, 12, 0.34) !important;
+}
+
+/* Crisp Aligned Garage Car Cards */
+#garageGrid.garage-grid {
+  width: 100%;
+  max-width: 1840px;
+  margin: 0 auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 24px !important;
+  align-items: stretch !important;
+}
+
+#garageGrid.garage-grid.is-collapsed-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 22px !important;
+}
+
+#garageGrid .car-card {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  background: #0E1015 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45) !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease !important;
+}
+
+#garageGrid .car-card:hover {
+  transform: translateY(-4px) !important;
+  border-color: rgba(234, 91, 12, 0.6) !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.68) !important;
+}
+
+#garageGrid .car-card::before,
+#garageGrid .car-card::after {
+  display: none !important;
+}
+
+.hangar-section .hangar-bg-blueprint {
+  padding-top: 90px !important;
+}
+
+.hangar-section .hangar-blueprint-shield {
+  opacity: 0.22 !important;
+  width: min(360px, 52vw) !important;
+}
+
+#garageGrid .car-card-media {
+  position: relative;
+  border-radius: 0 !important;
+  overflow: hidden !important;
+  height: 265px !important;
+  flex-shrink: 0;
+  background: #111216 !important;
+  border: none !important;
+}
+
+#garageGrid.is-collapsed-4 .car-card-media {
+  height: 245px !important;
+}
+
+#garageGrid .car-card-media::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 52%, rgba(14, 16, 21, 0.78) 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+#garageGrid .car-card-media::after {
+  display: none !important;
+  content: none !important;
+}
+
+#garageGrid .car-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+#garageGrid .car-card:hover .car-card-img {
+  transform: scale(1.04) !important;
+}
+
+#garageGrid .car-card-info {
+  padding: 15px 16px 16px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  background: #0E1015 !important;
+}
+
+#garageGrid .car-model-title {
+  font-family: var(--font-display) !important;
+  font-size: 15.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  color: #FFFFFF !important;
+  letter-spacing: -0.01em !important;
+  margin: 0 !important;
+  min-height: 38px !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+
+#garageGrid .car-specs-row,
+#garageGrid .car-specs-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 0 !important;
+  background: rgba(255, 255, 255, 0.035) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 10px !important;
+  padding: 10px 14px !important;
+  margin: 0 !important;
+}
+
+#garageGrid .spec-cell {
+  border: none !important;
+  padding: 0 !important;
+  background: transparent !important;
+  display: flex !important;
+  flex-direction: column-reverse !important;
+  align-items: flex-start !important;
+  gap: 3px !important;
+}
+
+#garageGrid .spec-cell:last-child {
+  padding-left: 14px !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+#garageGrid .spec-cell .spec-val {
+  font-family: var(--font-display) !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
+  color: #FFFFFF !important;
+  white-space: nowrap !important;
+}
+
+#garageGrid .spec-cell .spec-val .spec-num {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+#garageGrid .spec-cell .spec-val .spec-unit {
+  font-family: var(--font-mono) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: #EA5B0C !important;
+  margin-left: 4px !important;
+}
+
+#garageGrid .spec-cell .spec-lbl {
+  display: block !important;
+  font-family: var(--font-mono) !important;
+  font-size: 9.5px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  color: rgba(239, 236, 230, 0.52) !important;
+}
+
+#garageGrid .car-card-actions,
+#garageGrid .car-card-footer {
+  display: none !important;
+}
+
+#garageGrid .car-card-footer:has(.btn-card-video) {
+  display: flex !important;
+  align-items: center !important;
+  padding: 0 !important;
+  margin: 2px 0 0 !important;
+  border-top: none !important;
+  min-height: 0 !important;
+}
+
+#garageGrid .car-card-footer .btn-card-passport {
+  display: none !important;
+}
+
+#garageGrid .car-card-footer .btn-card-video {
+  width: 100% !important;
+  height: 38px !important;
+  border-radius: 10px !important;
+  background: #14161D !important;
+  border: 1px solid rgba(234, 91, 12, 0.62) !important;
+  box-shadow: none !important;
+  color: #FFFFFF !important;
+  font-family: var(--font-display) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 0 14px !important;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
+}
+
+#garageGrid .car-card-footer .btn-card-video span {
+  display: inline-block;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  color: #EA5B0C;
+  font-size: 10px;
+  line-height: 1;
+  transition: color 0.2s ease;
+}
+
+#garageGrid .car-card-footer .btn-card-video:hover {
+  background: #EA5B0C !important;
+  border-color: #EA5B0C !important;
+  box-shadow: none !important;
+  transform: none !important;
+  color: #FFFFFF !important;
+}
+
+#garageGrid .car-card-footer .btn-card-video:hover span {
+  background: transparent;
+  color: #FFFFFF;
+}
+
+.hangar-section .garage-expand-wrap {
+  margin-top: 28px !important;
+}
+
+.hangar-section .btn-garage-expand {
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  color: #EFECE6 !important;
+  padding: 13px 32px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+}
+
+.hangar-section .btn-garage-expand:hover {
+  border-color: var(--gtt-orange) !important;
+  color: #fff !important;
+  background: rgba(234, 91, 12, 0.14) !important;
+}
+
+/* ==========================================================================
+   FOUNDER SECTION (#founder) — Deep Obsidian (#070709) + Balanced Portrait
+   ========================================================================== */
+.founder-section.refive-dark {
+  background: var(--refive-dark-bg) !important;
+  color: var(--refive-dark-ink) !important;
+  padding: 76px 4% 84px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+.founder-section.refive-dark::before,
+.founder-section.refive-dark::after {
+  display: none !important;
+}
+
+.founder-section.refive-dark .founder-container {
+  max-width: 1840px !important;
+  grid-template-columns: clamp(410px, 36vw, 540px) minmax(0, 1fr) !important;
+  gap: 48px !important;
+  align-items: center !important;
+}
+
+.founder-section.refive-dark .founder-visual {
+  display: flex !important;
+  flex-direction: column !important;
+  height: auto !important;
+}
+
+.founder-section.refive-dark .founder-img-wrapper {
+  position: relative !important;
+  flex: none !important;
+  width: 100% !important;
+  height: clamp(470px, 38vw, 560px) !important;
+  min-height: 0 !important;
+  border-radius: var(--refive-radius) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55) !important;
+}
+
+.founder-section.refive-dark .founder-img-wrapper img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  object-fit: cover !important;
+  object-position: center 22% !important;
+}
+
+.founder-section.refive-dark .founder-floating-card {
+  background: rgba(16, 17, 21, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 12px !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+.founder-section.refive-dark .founder-title {
+  color: #FFFFFF !important;
+  font-family: 'Manrope', var(--font-display) !important;
+  font-size: clamp(32px, 3.2vw, 46px) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.05 !important;
+  margin-bottom: 20px !important;
+}
+
+.founder-section.refive-dark .founder-quote {
+  color: #F5F2EC !important;
+  font-family: 'Manrope', var(--font-body) !important;
+  font-style: normal !important;
+  font-weight: 500 !important;
+  border-left: 3px solid var(--gtt-orange) !important;
+  background: transparent !important;
+  padding: 6px 0 6px 22px !important;
+  font-size: clamp(17px, 1.28vw, 19.5px) !important;
+  line-height: 1.55 !important;
+  letter-spacing: -0.01em !important;
+  margin-bottom: 20px !important;
+}
+
+.founder-section.refive-dark .founder-bio-text {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 15.5px !important;
+  line-height: 1.72 !important;
+  color: rgba(239, 236, 230, 0.82) !important;
+  margin-bottom: 26px !important;
+}
+
+.founder-section.refive-dark .founder-stats {
+  border-top: 1px solid var(--refive-dark-line) !important;
+  border-bottom: 1px solid var(--refive-dark-line) !important;
+  padding: 24px 0 !important;
+  background: transparent !important;
+  margin-bottom: 0 !important;
+}
+
+.founder-section.refive-dark .founder-stat-item .num {
+  color: #FFFFFF !important;
+  font-family: 'Manrope', var(--font-display) !important;
+  font-size: clamp(30px, 2.5vw, 38px) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.05 !important;
+}
+
+.founder-section.refive-dark .founder-stat-item .desc {
+  font-family: var(--font-mono) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.08em !important;
+  color: rgba(239, 236, 230, 0.68) !important;
+  margin-top: 6px !important;
+}
+
+.founder-section.refive-dark .founder-achievements {
+  background: transparent !important;
+  border: none !important;
+  padding: 26px 0 0 !important;
+  box-shadow: none !important;
+}
+
+.founder-section.refive-dark .founder-achieve-tag {
+  font-family: var(--font-mono) !important;
+  font-size: 11px !important;
+  color: #EA5B0C !important;
+  letter-spacing: 0.14em !important;
+  font-weight: 700 !important;
+  margin-bottom: 14px !important;
+}
+
+.founder-section.refive-dark .founder-achieve-grid {
+  gap: 24px !important;
+}
+
+.founder-section.refive-dark .achieve-pill {
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid var(--refive-dark-line) !important;
+  border-radius: 0 !important;
+  padding: 16px 0 0 !important;
+  position: relative;
+}
+
+.founder-section.refive-dark .achieve-pill::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 2px;
+  background: var(--gtt-orange);
+}
+
+.founder-section.refive-dark .achieve-num {
+  display: none !important;
+}
+
+.founder-section.refive-dark .achieve-details strong {
+  font-family: 'Manrope', var(--font-display) !important;
+  color: #FFFFFF !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.3 !important;
+  margin-bottom: 4px;
+}
+
+.founder-section.refive-dark .achieve-details span {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  color: rgba(239, 236, 230, 0.72) !important;
+  font-size: 14px !important;
+  line-height: 1.52 !important;
+}
+
+/* ==========================================================================
+   RECORDS SECTION (#records) — Minimalist Refive Protocol List
+   ========================================================================== */
+.records-section.refive-dark {
+  background: var(--refive-dark-bg) !important;
+  padding: 88px 4% 84px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+.records-section.refive-dark .records-editorial-single {
+  max-width: 1840px;
+  margin: 0 auto 38px;
+}
+
+.records-section.refive-dark .records-bg-backdrop {
+  opacity: 0.16 !important;
+}
+
+.records-section.refive-dark .records-showcase-stage {
+  max-width: 1840px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+
+.records-section.refive-dark .records-board-shell {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.records-section.refive-dark .records-board-layout {
+  display: grid !important;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr) !important;
+  gap: 32px !important;
+  align-items: start !important;
+}
+
+.records-section.refive-dark .records-board-list-wrap {
+  order: 1 !important;
+}
+
+.records-section.refive-dark .records-board-preview {
+  display: flex !important;
+  flex-direction: column !important;
+  order: 2 !important;
+  position: sticky !important;
+  top: 88px !important;
+  height: auto !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  background: #101116 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+.records-section.refive-dark .records-preview-img-wrap {
+  flex: none !important;
+  height: clamp(420px, 54vh, 540px) !important;
+  width: 100% !important;
+  background: #0a0b0e !important;
+}
+
+.records-section.refive-dark .records-preview-protocol {
+  flex: none !important;
+  min-height: 420px !important;
+}
+
+.records-section.refive-dark .records-preview-panel {
+  padding: 20px 24px 24px !important;
+  background: #101116 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 16px !important;
+}
+
+.records-section.refive-dark .records-preview-title {
+  font-family: var(--font-display) !important;
+  font-size: 20px !important;
+  color: #EFECE6 !important;
+}
+
+.records-section.refive-dark .records-preview-specs {
+  color: rgba(239, 236, 230, 0.6) !important;
+}
+
+.records-section.refive-dark .records-preview-actions {
+  display: flex !important;
+  gap: 10px !important;
+  flex-wrap: wrap !important;
+}
+
+.records-section.refive-dark .records-btn-passport {
+  border-radius: 999px !important;
+  background: #EA5B0C !important;
+  border-color: #EA5B0C !important;
+  color: #fff !important;
+  flex: 1 1 auto !important;
+  justify-content: center !important;
+}
+
+.records-section.refive-dark .records-btn-passport:hover {
+  background: #ff6a1a !important;
+}
+
+.records-section.refive-dark .records-btn-video {
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  background: transparent !important;
+  color: #EFECE6 !important;
+}
+
+.records-section.refive-dark .records-btn-video:hover {
+  border-color: #EA5B0C !important;
+  background: rgba(234, 91, 12, 0.14) !important;
+}
+
+.records-section.refive-dark .records-board-head {
+  display: grid !important;
+  grid-template-columns: 1fr 118px 118px !important;
+  gap: 10px !important;
+  padding: 0 12px 12px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 11px !important;
+  color: rgba(239, 236, 230, 0.45) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+}
+
+.records-section.refive-dark .records-preview-img,
+.records-section.refive-dark .records-preview-protocol,
+.records-section.refive-dark .records-preview-copy {
+  animation: gttPreviewFadeIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes gttPreviewFadeIn {
+  from {
+    opacity: 0.45;
+    transform: scale(1.015);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.records-section.refive-dark .records-board-rows {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+}
+
+.records-section.refive-dark .records-board-rows.is-expanded {
+  max-height: clamp(560px, 66vh, 660px) !important;
+}
+
+.records-section.refive-dark .records-board-rows.is-marquee {
+  position: relative !important;
+  height: clamp(590px, 68vh, 690px) !important;
+  max-height: none !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain;
+  padding-right: 0 !important;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 5%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 5%, #000 92%, transparent 100%);
+}
+
+.records-section.refive-dark .records-board-rows.is-marquee::-webkit-scrollbar {
+  display: none;
+}
+
+.records-section.refive-dark .records-board-marquee-track {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.records-section.refive-dark .records-board-row {
+  display: grid !important;
+  grid-template-columns: 1fr 118px 118px !important;
+  gap: 10px !important;
+  align-items: center !important;
+  width: 100% !important;
+  padding: 14px 12px !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 0 !important;
+  text-align: left !important;
+  transition: background 0.2s ease, padding-left 0.2s ease !important;
+}
+
+.records-section.refive-dark .records-board-row:hover,
+.records-section.refive-dark .records-board-row.is-active {
+  background: rgba(234, 91, 12, 0.08) !important;
+  border-bottom-color: rgba(234, 91, 12, 0.35) !important;
+  padding-left: 18px !important;
+}
+
+.records-section.refive-dark .records-row-title {
+  font-family: var(--font-display) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: #EFECE6 !important;
+}
+
+.records-section.refive-dark .records-row-note {
+  font-size: 12px !important;
+  color: rgba(239, 236, 230, 0.5) !important;
+}
+
+.records-section.refive-dark .records-row-time {
+  font-family: var(--font-display) !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  color: #EA5B0C !important;
+  text-align: right !important;
+}
+
+.records-section.refive-dark .records-row-speed {
+  font-family: var(--font-mono) !important;
+  font-size: 13px !important;
+  color: #EFECE6 !important;
+  text-align: right !important;
+}
+
+.records-section.refive-dark .records-board-footer {
+  justify-content: flex-start !important;
+  gap: 10px !important;
+}
+
+.records-section.refive-dark .records-board-more-btn {
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  background: transparent !important;
+  color: #EFECE6 !important;
+  padding: 11px 22px !important;
+}
+
+.records-section.refive-dark .records-board-more-btn:hover {
+  border-color: #EA5B0C !important;
+  background: rgba(234, 91, 12, 0.14) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .records-section.refive-dark .records-board-rows.is-marquee {
+    overflow-y: auto !important;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .records-section.refive-dark .records-board-marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+.moto-hero-badge {
+  display: none !important;
+}
+
+/* ==========================================================================
+   TEAM SECTION (#team) — Deep Obsidian (#070709) Clean Editorial
+   ========================================================================== */
+.team-section.refive-dark {
+  background: var(--refive-dark-bg) !important;
+  color: var(--refive-dark-ink) !important;
+  padding: 88px 4% 84px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+.team-section.refive-dark::before {
+  display: none !important;
+}
+
+.team-section.refive-dark .team-grid {
+  max-width: 1840px;
+  margin: 0 auto 36px !important;
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  grid-auto-rows: 1fr !important;
+  gap: 20px !important;
+  align-items: stretch !important;
+}
+
+.team-section.refive-dark .team-card {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 100% !important;
+  background: #101115 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: var(--refive-radius) !important;
+  box-shadow: none !important;
+}
+
+.team-section.refive-dark .team-card-photo {
+  height: clamp(205px, 16.5vw, 250px) !important;
+  flex-shrink: 0 !important;
+  border-radius: 12px 12px 0 0 !important;
+}
+
+.team-section.refive-dark .team-card-body {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.team-section.refive-dark .team-card-name,
+.team-section.refive-dark .team-name {
+  color: #EFECE6 !important;
+}
+
+.team-section.refive-dark .team-card-role,
+.team-section.refive-dark .team-role {
+  color: var(--refive-dark-muted) !important;
+}
+
+.team-section.refive-dark .team-teaser-panel {
+  max-width: 1320px;
+  margin: 0 auto !important;
+  background: #101115 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: var(--refive-radius) !important;
+  box-shadow: none !important;
+  padding: 28px 36px !important;
+}
+
+.team-section.refive-dark .team-teaser-badge,
+.team-section.refive-dark .team-teaser-title,
+.team-section.refive-dark .team-teaser-text,
+.team-section.refive-dark .team-teaser-desc {
+  color: #EFECE6 !important;
+}
+
+.team-section.refive-dark .team-teaser-desc,
+.team-section.refive-dark .team-teaser-sub {
+  color: rgba(239, 236, 230, 0.65) !important;
+}
+
+/* ==========================================================================
+   MOTO, GALLERY & PARTNERS — Unified Dark Minimalism (#070709)
+   ========================================================================== */
+.moto-section.refive-dark,
+.atelier-gallery-section.refive-dark,
+.partners-section.refive-dark {
+  background: var(--refive-dark-bg) !important;
+  color: var(--refive-dark-ink) !important;
+  padding: 88px 4% 84px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+.moto-section.refive-dark .moto-showcase,
+.moto-section.refive-dark .moto-editorial-head,
+.moto-section.refive-dark .moto-hero-banner,
+.moto-section.refive-dark .moto-fleet-header,
+.moto-section.refive-dark .moto-fleet-grid,
+.partners-section.refive-dark .partners-container {
+  max-width: 1840px;
+}
+
+.moto-section.refive-dark {
+  padding: 80px 4% 80px !important;
+}
+
+.moto-editorial-head {
+  margin: 0 auto 32px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.moto-editorial-head-left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.moto-editorial-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #EA5B0C;
+}
+
+.moto-editorial-sub {
+  margin: 0;
+  max-width: 480px;
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: rgba(239, 236, 230, 0.68);
+  text-align: right;
+}
+
+.moto-section.refive-dark .moto-showcase {
+  margin: 0 auto;
+}
+
+.moto-fleet-wrap[hidden] {
+  display: none !important;
+}
+
+.moto-stage {
+  background: #0E1015;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.25s ease;
+}
+
+.moto-stage:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.moto-stage-media {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 31vw, 460px);
+  background: #070709;
+  overflow: hidden;
+}
+
+.moto-stage-media--diptych {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+
+.moto-stage-media--single {
+  display: block;
+}
+
+.moto-stage-photo-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0b0c10;
+  cursor: zoom-in;
+}
+
+.moto-stage-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.moto-stage-photo-wrap:hover .moto-stage-img {
+  transform: scale(1.03);
+}
+
+.moto-stage-info {
+  padding: 28px 34px 30px;
+  background: linear-gradient(180deg, #101218 0%, #0B0C10 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 40px;
+  align-items: center;
+}
+
+.moto-stage-copy {
+  min-width: 0;
+}
+
+.moto-stage-copy .moto-badge {
+  margin-bottom: 10px !important;
+  font-size: 11px !important;
+  letter-spacing: 0.14em !important;
+}
+
+.moto-stage-copy .moto-hero-title {
+  font-family: 'Manrope', var(--font-display) !important;
+  font-size: clamp(24px, 2.2vw, 32px) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.12 !important;
+  margin: 0 0 12px !important;
+  color: #FFFFFF !important;
+}
+
+.moto-stage-copy .moto-hero-desc {
+  font-size: 14.5px !important;
+  line-height: 1.62 !important;
+  color: rgba(239, 236, 230, 0.76) !important;
+  max-width: 560px;
+  margin: 0 !important;
+}
+
+.moto-stage-info .moto-banner-specs.moto-stage-specs {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, 0.025) !important;
+  overflow: hidden;
+}
+
+.moto-stage-info .moto-spec-stat-card {
+  padding: 18px 22px !important;
+  border: none !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.07) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+  gap: 5px !important;
+}
+
+.moto-stage-info .moto-spec-stat-card:nth-child(2n) {
+  border-right: none !important;
+}
+
+.moto-stage-info .moto-spec-stat-card:nth-last-child(-n+2) {
+  border-bottom: none !important;
+}
+
+.moto-stage-info .moto-spec-stat-card .m-stat-val {
+  font-family: 'Manrope', var(--font-display) !important;
+  font-size: clamp(22px, 1.8vw, 27px) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em !important;
+  color: #FFFFFF !important;
+}
+
+.moto-stage-info .moto-spec-stat-card .m-stat-val small {
+  color: #EA5B0C !important;
+  font-family: var(--font-mono) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+
+.moto-stage-info .moto-spec-stat-card .m-stat-lbl {
+  font-family: var(--font-mono) !important;
+  font-size: 10.5px !important;
+  letter-spacing: 0.06em !important;
+  color: rgba(239, 236, 230, 0.56) !important;
+}
+
+/* Scalable Superbike Fleet Grid (matches Garage Car Cards) */
+.moto-fleet-wrap {
+  margin-top: 32px;
+}
+
+.moto-fleet-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.moto-fleet-bar-title {
+  font-family: 'Manrope', var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #EFECE6;
+}
+
+.moto-fleet-bar-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(234, 91, 12, 0.18);
+  border: 1px solid rgba(234, 91, 12, 0.45);
+  color: #EA5B0C;
+}
+
+.moto-fleet-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.moto-fleet-cards[data-cols="1"] {
+  grid-template-columns: minmax(0, 520px);
+}
+
+.moto-fleet-cards[data-cols="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.moto-fleet-cards[data-cols="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.moto-fleet-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #0E1015;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.moto-fleet-card.is-clickable {
+  cursor: pointer;
+}
+
+.moto-fleet-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(234, 91, 12, 0.6);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.68);
+}
+
+.moto-fleet-card-media {
+  position: relative;
+  height: 245px;
+  background: #111216;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.moto-fleet-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.moto-fleet-card:hover .moto-fleet-card-img {
+  transform: scale(1.04);
+}
+
+.moto-fleet-card-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: radial-gradient(circle at 50% 45%, #171922 0%, #0A0B0F 75%);
+  color: rgba(239, 236, 230, 0.42);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.moto-fleet-card-shield {
+  width: 44px;
+  height: 44px;
+  opacity: 0.25;
+}
+
+.moto-fleet-card-info {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1 1 auto;
+  gap: 12px;
+}
+
+.moto-fleet-card-tag {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #EA5B0C;
+  margin-bottom: 5px;
+}
+
+.moto-fleet-card-title {
+  font-family: 'Manrope', var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.moto-fleet-card-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.moto-fleet-spec-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.moto-fleet-spec-cell:last-child {
+  padding-left: 12px;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.moto-fleet-spec-lbl {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(239, 236, 230, 0.5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.moto-fleet-spec-val {
+  font-family: 'Manrope', var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.moto-fleet-spec-unit {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #EA5B0C;
+  margin-left: 4px;
+}
+
+@media (max-width: 1180px) {
+  .moto-stage-info {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .moto-fleet-cards,
+  .moto-fleet-cards[data-cols="3"],
+  .moto-fleet-cards[data-cols="4"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .moto-editorial-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .moto-editorial-sub {
+    text-align: left;
+  }
+  .moto-stage-media {
+    height: auto;
+    aspect-ratio: 16 / 10;
+    max-height: 300px;
+  }
+  .moto-stage-media--diptych {
+    grid-template-columns: 1fr;
+  }
+  .moto-stage-media--diptych .moto-stage-photo-wrap:nth-child(2) {
+    display: none;
+  }
+  .moto-stage-info {
+    padding: 20px 18px 22px;
+  }
+  .moto-stage-info .moto-spec-stat-card {
+    padding: 14px 14px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .moto-fleet-cards,
+  .moto-fleet-cards[data-cols="2"],
+  .moto-fleet-cards[data-cols="3"],
+  .moto-fleet-cards[data-cols="4"] {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moto-stage-img,
+  .moto-fleet-card-img {
+    transition: none;
+  }
+}
+
+.moto-section.refive-dark .moto-card,
+.moto-section.refive-dark .moto-hero-banner {
+  border-radius: var(--refive-radius) !important;
+}
+
+.atelier-gallery-section.refive-dark .gallery-marquee-wrapper,
+.atelier-gallery-section.refive-dark .gallery-track,
+.atelier-gallery-section.refive-dark .gallery-carousel-viewport {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.atelier-gallery-section.refive-dark .gallery-marquee-wrapper::before,
+.atelier-gallery-section.refive-dark .gallery-marquee-wrapper::after {
+  display: none !important;
+}
+
+.atelier-gallery-section.refive-dark .gallery-photo-card {
+  border-radius: var(--refive-radius) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: none !important;
+}
+
+.partners-section.refive-dark .partner-card {
+  background: #101115 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: var(--refive-radius) !important;
+}
+
+/* ==========================================================================
+   GTT-AUTHENTIC MINIMALIST CONTACT + FULL-WIDTH DARK MAP
+   ========================================================================== */
+.contact-section.refive-dark {
+  background: var(--refive-dark-bg) !important;
+  padding: 88px 0 0 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+.gtt-contact-editorial {
+  max-width: 1840px;
+  margin: 0 auto 56px;
+  padding: 0 4%;
+}
+
+.gtt-contact-top {
+  margin-bottom: 36px;
+}
+
+.gtt-contact-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: rgba(239, 236, 230, 0.54);
+  margin-bottom: 12px;
+}
+
+.gtt-contact-heading {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.6vw, 46px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: #EFECE6;
+  margin: 0;
+}
+
+.gtt-contact-columns {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr auto;
+  gap: 40px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  align-items: start;
+}
+
+.gtt-contact-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gtt-contact-col--actions {
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.gtt-contact-lbl {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(239, 236, 230, 0.45);
+}
+
+.gtt-contact-phone {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 700;
+  color: #EFECE6;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  transition: color 0.2s ease;
+}
+
+.gtt-contact-phone:hover {
+  color: #EA5B0C;
+}
+
+.gtt-contact-sublink {
+  font-size: 13.5px;
+  color: rgba(239, 236, 230, 0.6);
+  text-decoration: none;
+}
+
+.gtt-contact-sublink:hover {
+  color: #fff;
+}
+
+.gtt-contact-val {
+  font-size: 16px;
+  font-weight: 500;
+  color: #EFECE6;
+}
+
+.gtt-contact-muted {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(239, 236, 230, 0.56);
+  max-width: 360px;
+}
+
+.refive-trust-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 30px;
+  border-radius: 999px;
+  border: 1px solid rgba(234, 91, 12, 0.75);
+  color: #EA5B0C;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.refive-trust-pill:hover {
+  background: #EA5B0C;
+  border-color: #EA5B0C;
+  color: #fff;
+}
+
+.refive-trust-channels {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: rgba(239, 236, 230, 0.35);
+}
+
+.refive-trust-channels a {
+  color: rgba(239, 236, 230, 0.68);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.refive-trust-channels a:hover {
+  color: #EA5B0C;
+}
+
+.refive-dark-map-wrap,
+.refive-dark-map-wrap--full {
+  width: 100%;
+  height: 400px;
+  position: relative;
+  overflow: hidden;
+  background: #0d0e11;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.refive-dark-map-frame {
+  width: 100%;
+  height: calc(100% + 84px);
+  border: 0;
+  filter: grayscale(1) invert(92%) contrast(1.08) brightness(0.92);
+  transition: filter 0.3s ease;
+  display: block;
+}
+
+.refive-dark-map-wrap.is-light-map .refive-dark-map-frame {
+  filter: none;
+}
+
+.gtt-map-mode-switch {
+  position: absolute;
+  top: 16px;
+  left: 4%;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(10, 11, 14, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.gtt-map-mode-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(239, 236, 230, 0.68);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.gtt-map-mode-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.gtt-map-mode-btn.active {
+  background: rgba(234, 91, 12, 0.26);
+  border-color: rgba(234, 91, 12, 0.68);
+  color: #fff;
+}
+
+.refive-map-floating-card {
+  position: absolute;
+  bottom: 24px;
+  left: 4%;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.refive-map-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(14, 15, 18, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #EFECE6;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.refive-map-chip:hover {
+  border-color: #EA5B0C;
+  background: rgba(234, 91, 12, 0.18);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1180px) {
+  #garageGrid.garage-grid.is-collapsed-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .team-section.refive-dark .team-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  .refive-editorial-head {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  #garageGrid.garage-grid,
+  #garageGrid.garage-grid.is-collapsed-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .team-section.refive-dark .team-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  .records-section.refive-dark .records-board-layout {
+    grid-template-columns: 1fr !important;
+  }
+  .records-section.refive-dark .records-board-preview {
+    position: static !important;
+    order: -1 !important;
+  }
+  .records-section.refive-dark .records-preview-img-wrap {
+    height: clamp(260px, 42vw, 380px) !important;
+  }
+  .records-section.refive-dark .records-board-rows.is-marquee {
+    height: 380px !important;
+  }
+  .records-section.refive-dark .records-board-head,
+  .records-section.refive-dark .records-board-row {
+    grid-template-columns: 1fr 104px 104px !important;
+  }
+  .gtt-contact-columns {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .gtt-contact-col--actions {
+    align-items: flex-start;
+  }
+  .founder-section.refive-dark .founder-container {
+    grid-template-columns: 1fr !important;
+  }
+  .founder-section.refive-dark .founder-img-wrapper {
+    height: 440px !important;
+    min-height: 0 !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .founder-section.refive-dark .founder-img-wrapper {
+    height: 360px !important;
+    min-height: 0 !important;
+  }
+  .hangar-section .project-category-tabs {
+    flex-wrap: wrap !important;
+    border-radius: 16px !important;
+  }
+  .hangar-section .category-tab-btn {
+    padding: 9px 14px !important;
+  }
+  #garageGrid.garage-grid,
+  #garageGrid.garage-grid.is-collapsed-4 {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+  .team-section.refive-dark .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+  .team-section.refive-dark .team-card-photo {
+    height: 185px !important;
+  }
+  .records-section.refive-dark .records-board-rows.is-marquee {
+    height: 320px !important;
+  }
+  .records-section.refive-dark .records-board-head,
+  .records-section.refive-dark .records-board-row {
+    grid-template-columns: 1fr 96px !important;
+  }
+  .records-section.refive-dark .records-board-head-speed,
+  .records-section.refive-dark .records-row-speed {
+    display: none !important;
+  }
+  .refive-trust-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .refive-dark-map-wrap,
+  .refive-dark-map-wrap--full {
+    height: 340px;
+  }
+}

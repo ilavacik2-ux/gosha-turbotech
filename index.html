@@ -23,8 +23,9 @@
   <link rel="shortcut icon" href="favicon.ico?v=2025">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261202_v7">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Manrope:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261209_v7">
+  <link rel="stylesheet" href="css/refive-theme.css?v=20261209_v23">
   <style>
     html, body { background-color: #070709 !important; color: #fff; margin: 0; }
  #preloader { position: fixed; inset: 0; z-index: 999999; background: #070709; display: flex; align-items: center; justify-content: center; transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.5s ease; }
@@ -140,33 +141,18 @@
   </div>
 
   <!-- Hero Section -->
-  <section class="hero" id="hero">
+  <section class="hero refive-dark" id="hero">
     <div class="hero-bg-container">
       <div class="hero-backdrop-img" id="heroBackdropImg"></div>
       <video class="hero-video-bg" id="heroVideoBg" autoplay loop muted playsinline webkit-playsinline preload="none" poster="assets/photos/hero_atelier_backdrop_hd.webp">
+        <source src="assets/videos/gtr_kurdalagon_776_hero.mp4?v=20261209_v3" type="video/mp4">
         <source src="assets/videos/r8_rokot_action.mp4" type="video/mp4">
-        <source src="assets/videos/gtr_kurdalagon_776.mp4" type="video/mp4">
       </video>
       <div class="hero-video-overlay"></div>
     </div>
 
-    <!-- Hero Supercar HUD Media Mode Switch (Video / Photo) -->
-    <div class="hero-media-switch" id="heroMediaSwitch">
-      <button type="button" class="hero-switch-btn active" id="btnModeVideo" onclick="setHeroMediaMode('video')">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-        <span data-i18n="hero_switch_video">ВИДЕО RDRC</span>
-      </button>
-      <button type="button" class="hero-switch-btn" id="btnModePhoto" onclick="setHeroMediaMode('photo')">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-        <span data-i18n="hero_switch_photo">ФОТО АТЕЛЬЕ</span>
-      </button>
-    </div>
-
     <!-- Hero Visual Focus -->
-
     <div class="hero-content">
-
-
       <h1 class="hero-title" data-i18n="hero_title">
         Инженерия <br>
         <span class="gradient-text">запредельной</span> <br>
@@ -196,10 +182,31 @@
   </section>
 
   <!-- GTT Hangar / Garage Section -->
-  <section class="hangar-section" id="garage">
-    <div class="section-header">
-      <h2 class="section-title" data-i18n="garage_title">Легендарные проекты GTT</h2>
-      <p class="section-subtitle" data-i18n="garage_subtitle">Кастомные биллетовые двигатели, двойной турбонаддув, блоки управления MoTeC и Syvecs, подготовка к Чемпионату России RDRC и рекордным заездам.</p>
+  <section class="hangar-section refive-dark" id="garage" data-bg-mode="blueprint" data-garage-cat="race">
+    <div class="hangar-smoke-fx" aria-hidden="true">
+      <div class="hangar-bg-atelier"></div>
+      <video class="hangar-bg-video" id="hangarBgVideo" muted loop playsinline webkit-playsinline preload="none" poster="assets/photos/hangar_smoke_bg.jpg">
+        <source src="assets/videos/hero_burnout_action.mp4" type="video/mp4">
+      </video>
+      <div class="hangar-bg-beams"></div>
+      <div class="hangar-bg-blueprint">
+        <img src="assets/photos/gtt_shield_2025.svg" alt="" class="hangar-blueprint-shield">
+      </div>
+      <div class="hangar-smoke-plume hangar-smoke-plume--left"></div>
+      <div class="hangar-smoke-plume hangar-smoke-plume--right"></div>
+      <canvas class="hangar-smoke-canvas" id="hangarSmokeCanvas"></canvas>
+    </div>
+
+    <div class="hangar-bg-switcher" id="hangarBgSwitcher" aria-label="Выбор фона секции">
+      <span class="hangar-bg-switcher-lbl">Фон:</span>
+      <button type="button" class="hangar-bg-btn" data-mode="atelier" onclick="setHangarBgMode('atelier')">1. Бокс GTT</button>
+      <button type="button" class="hangar-bg-btn" data-mode="embers" onclick="setHangarBgMode('embers')">2. Искры + Свет</button>
+      <button type="button" class="hangar-bg-btn" data-mode="video" onclick="setHangarBgMode('video')">3. Видео-бернаут</button>
+      <button type="button" class="hangar-bg-btn active" data-mode="blueprint" onclick="setHangarBgMode('blueprint')">4. Сетка + Щит</button>
+    </div>
+
+    <div class="gtt-garage-head">
+      <h2 class="refive-headline" data-i18n="garage_title">Легендарные проекты GTT</h2>
     </div>
 
     <!-- High-End Category Switch Tabs: Race Builds vs Street / City Division -->
@@ -240,7 +247,7 @@
   </section>
 
   <!-- Founder & Vision Section (NEW CRISP HIGH-RES PHOTO) -->
-  <section class="founder-section" id="founder">
+  <section class="founder-section refive-dark" id="founder">
     <div class="founder-container">
       <div class="founder-visual">
         <div class="founder-img-wrapper" id="founderGalleryWrapper">
@@ -334,37 +341,27 @@
   </section>
 
   <!-- Records & Hall of Fame -->
-  <section class="records-section" id="records">
+  <section class="records-section refive-dark" id="records">
     <!-- Authentic GTT Race Atmosphere Backdrop -->
     <div class="records-bg-backdrop"></div>
 
-    <div class="section-header" style="position: relative; z-index: 5;">
-      <h2 class="section-title" data-i18n="records_title">Мировые рекорды и победы RDRC</h2>
-      <p class="section-subtitle" data-i18n="records_subtitle">Более 15 лет непрерывных побед на дистанциях 402 м, 804 м и 1000 м.</p>
+    <div class="records-editorial-single" style="position: relative; z-index: 5;">
+      <h2 class="refive-headline" data-i18n="records_title">Мировые рекорды и победы RDRC</h2>
     </div>
 
-    <!-- Animated Continuous Carousel Stage -->
-    <div class="records-carousel-stage">
-      <button class="records-carousel-btn prev" id="recordsPrevBtn" aria-label="Предыдущий рекорд" onclick="recordsCarouselPrev()">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-      </button>
-
-      <div class="records-carousel-viewport" id="recordsCarouselViewport">
-        <div class="records-carousel-track" id="recordsCarouselTrack"></div>
+    <!-- RDRC Timing Board & Live Car Preview -->
+    <div class="records-showcase-stage" id="recordsShowcaseStage">
+      <div class="records-board-shell" id="recordsShowcaseBox">
+        <!-- Populated dynamically via js/app.js -->
       </div>
-
-      <button class="records-carousel-btn next" id="recordsNextBtn" aria-label="Следующий рекорд" onclick="recordsCarouselNext()">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-      </button>
-
     </div>
   </section>
 
   <!-- DEDICATED TEAM SECTION -->
-  <section class="team-section" id="team">
+  <section class="team-section refive-dark" id="team">
     <div class="section-header">
       <h2 class="section-title" data-i18n="team_title">Команда инженеров GoshaTurboTech</h2>
-      <p class="section-subtitle" data-i18n="team_subtitle">Люди, которые куют рекорды на дрэг-стрипе RDRC и в стенах ателье: 36 специалистов команды — мотористы, инженеры, диагносты, сварщики и механики.</p>
+      <p class="section-subtitle" data-i18n="team_subtitle">Люди, которые куют рекорды на дрэг-стрипе RDRC и в стенах ателье.</p>
     </div>
 
     <div class="team-grid" id="teamGrid"><!-- 1. Гоша -->
@@ -1018,61 +1015,65 @@
     </div>
   </section>
 
-  <!-- MOTO DIVISION WITH AUTHENTIC SUPERBIKES -->
-  <section class="moto-section" id="moto">
-    <div class="section-header">
-      <h2 class="section-title" data-i18n="moto_title">GTT Moto Division</h2>
-      <p class="section-subtitle" data-i18n="moto_subtitle">Сверхмощный инжиниринг теперь на двух колесах: личные супербайки Гоши, трековые болиды и титановые выхлопные системы.</p>
+  <!-- MOTO DIVISION: EDITORIAL FLAGSHIP STAGE + SCALABLE SUPERBIKE FLEET GRID -->
+  <section class="moto-section refive-dark" id="moto">
+    <div class="moto-editorial-head">
+      <h2 class="refive-headline" data-i18n="moto_title">GTT Moto Division</h2>
     </div>
 
-    <!-- Moto Flagship Showcase Banner -->
-    <div class="moto-hero-banner">
-      <div class="moto-hero-media">
-        <div class="moto-hero-photo-wrap">
-          <img decoding="async" loading="lazy" src="assets/moto/bmw_m1000rr_cafe.jpg" alt="Личный супербайк Гоши BMW M1000RR M-Performance" class="moto-hero-img" id="motoHeroImg1">
-          <div class="moto-hero-badge" id="motoHeroBadge1">FLAGSHIP // BMW M1000RR GOSHATURBOTECH</div>
+    <div class="moto-showcase" id="motoShowcase">
+      <article class="moto-stage" id="motoStage" aria-live="polite">
+        <div class="moto-stage-media moto-stage-media--diptych" id="motoStageMedia">
+          <div class="moto-stage-photo-wrap" data-moto-zoom="1">
+            <img decoding="async" loading="lazy" src="assets/moto/bmw_m1000rr_cafe.jpg" alt="Личный супербайк Гоши BMW M1000RR M-Performance" class="moto-stage-img" id="motoHeroImg1">
+          </div>
+          <div class="moto-stage-photo-wrap" data-moto-zoom="2">
+            <img decoding="async" loading="lazy" src="assets/moto/gtt_superbikes_trio_night.jpg" alt="Yamaha R1M & Ducati Panigale & BMW GTT Moto Fleet" class="moto-stage-img" id="motoHeroImg2">
+          </div>
         </div>
-        <div class="moto-hero-photo-wrap">
-          <img decoding="async" loading="lazy" src="assets/moto/gtt_superbikes_trio_night.jpg" alt="Yamaha R1M & Ducati Panigale & BMW GTT Moto Fleet" class="moto-hero-img" id="motoHeroImg2">
-          <div class="moto-hero-badge" id="motoHeroBadge2">GTT MOTORSPORT FLEET</div>
-        </div>
-      </div>
-      <div class="moto-hero-info">
-        <div class="moto-badge" data-i18n="moto_hero_badge">GTT MOTO FLEET // 200+ HP</div>
-        <h3 class="moto-hero-title" id="motoHeroTitle">BMW M1000RR M-Performance</h3>
 
-        <p class="moto-hero-desc" id="motoHeroDesc" data-i18n="moto_hero_desc">
-          Личный боевой супербайк Гоши BMW M1000RR M-Performance. Полный цикл спортивной калибровки ECU, снятие заводских лимитов, титановые выхлопные трассы ручной сварки и сухой автоклавный карбон.
-        </p>
+        <div class="moto-stage-info" id="motoStageInfo">
+          <div class="moto-stage-copy">
+            <h3 class="moto-hero-title" id="motoHeroTitle">BMW M1000RR M-Performance</h3>
+            <p class="moto-hero-desc" id="motoHeroDesc" data-i18n="moto_hero_desc">
+              Личный боевой супербайк Гоши BMW M1000RR M-Performance. Полный цикл спортивной калибровки ECU, снятие заводских лимитов, титановые выхлопные трассы ручной сварки и сухой автоклавный карбон.
+            </p>
+          </div>
 
-        <div class="moto-banner-specs" id="motoBannerSpecs">
-          <div class="moto-spec-stat-card">
-            <span class="m-stat-val">212 <small>HP</small></span>
-            <span class="m-stat-lbl" data-i18n="moto_stat1_lbl">14 500 RPM • Двигатель ShiftCam</span>
-          </div>
-          <div class="moto-spec-stat-card">
-            <span class="m-stat-val">168 <small>KG</small></span>
-            <span class="m-stat-lbl" data-i18n="moto_stat2_lbl">Сухой вес супербайка</span>
-          </div>
-          <div class="moto-spec-stat-card">
-            <span class="m-stat-val">16.3 <small>KG</small></span>
-            <span class="m-stat-lbl" data-i18n="moto_stat3_lbl">Прижимная сила M-Winglets</span>
-          </div>
-          <div class="moto-spec-stat-card">
-            <span class="m-stat-val">AKRAPOVIČ</span>
-            <span class="m-stat-lbl" data-i18n="moto_stat4_lbl">Full Titanium Race Exhaust</span>
+          <div class="moto-banner-specs moto-stage-specs" id="motoBannerSpecs">
+            <div class="moto-spec-stat-card">
+              <span class="m-stat-val">212 <small>HP</small></span>
+              <span class="m-stat-lbl" data-i18n="moto_stat1_lbl">14 500 RPM • Двигатель ShiftCam</span>
+            </div>
+            <div class="moto-spec-stat-card">
+              <span class="m-stat-val">168 <small>KG</small></span>
+              <span class="m-stat-lbl" data-i18n="moto_stat2_lbl">Сухой вес супербайка</span>
+            </div>
+            <div class="moto-spec-stat-card">
+              <span class="m-stat-val">16.3 <small>KG</small></span>
+              <span class="m-stat-lbl" data-i18n="moto_stat3_lbl">Прижимная сила M-Winglets</span>
+            </div>
+            <div class="moto-spec-stat-card">
+              <span class="m-stat-val">AKRAPOVIČ</span>
+              <span class="m-stat-lbl" data-i18n="moto_stat4_lbl">Full Titanium Race Exhaust</span>
+            </div>
           </div>
         </div>
+      </article>
+
+      <!-- Scalable Superbike Fleet Grid (auto-revealed when bikes are added/activated in admin) -->
+      <div class="moto-fleet-wrap" id="motoFleetWrap" hidden>
+        <div class="moto-fleet-bar">
+          <span class="moto-fleet-bar-title" id="motoFleetBarTitle">Мотопарк GTT</span>
+          <span class="moto-fleet-bar-count" id="motoFleetBarCount">0</span>
+        </div>
+        <div class="moto-fleet-cards" id="motoFleetGrid"></div>
       </div>
     </div>
-
-
-
-    <div class="moto-cards-grid" id="motoCardsGrid"></div>
   </section>
 
   <!-- Atelier Life & RDRC Track Gallery (Flagship Large Marquee Stream) -->
-  <section class="atelier-gallery-section" id="gallery">
+  <section class="atelier-gallery-section refive-dark" id="gallery">
     <div class="section-header" style="text-align: center; margin-bottom: 30px;">
       <h2 class="section-title" data-i18n="gallery_title">Хроника гонок & Мастерская GTT</h2>
       <p class="section-subtitle" style="max-width: 680px; margin: 0 auto;" data-i18n="gallery_subtitle">Живые широкоформатные кадры с трассы Чемпионата России RDRC и из ателье GoshaTurboTech.</p>
@@ -1251,7 +1252,7 @@
 
 
   <!-- Technical Partners & Motorsport Alliance Section -->
-  <section class="partners-section" id="partners">
+  <section class="partners-section refive-dark" id="partners">
     <div class="partners-container">
       <div class="section-header partners-header">
         <h2 class="section-title" data-i18n="partners_title">Партнеры</h2>
@@ -1656,165 +1657,58 @@
 
 
   <!-- Contact & Atelier Headquarters Section -->
-  <section class="contact-section" id="contact">
-    <div class="atelier-hub-container">
-      
-      <!-- Section Header -->
-      <div class="atelier-hub-header">
-        <h2 class="atelier-hub-title" data-i18n="contact_hq_title">ПОСЕТИТЕ АТЕЛЬЕ GOSHATURBOTECH</h2>
-        <p class="atelier-hub-desc" data-i18n="contact_hq_desc">
-          Москва, Можайское шоссе, 168. Постройка рекордных драг-проектов, комплексный тюнинг суперкаров и супербайков.
-        </p>
+  <section class="contact-section refive-dark" id="contact">
+    <div class="gtt-contact-editorial">
+      <div class="gtt-contact-top">
+        <div class="gtt-contact-eyebrow">
+          <img decoding="async" loading="lazy" src="assets/photos/gtt_shield_2025.svg" alt="GTT" width="24" height="24">
+          <span>ШТАБ-КВАРТИРА · МОСКВА</span>
+        </div>
+        <h2 class="gtt-contact-heading" data-i18n="contact_hq_title">АТЕЛЬЕ GOSHATURBOTECH</h2>
       </div>
 
-      <!-- Main Command Grid -->
-      <div class="atelier-command-grid">
-        
-        <!-- Left: Atelier Concierge & Direct Line -->
-        <div class="atelier-concierge-card">
-          
-          <!-- Primary Hero Contact Card (Click to Call) -->
-          <a href="tel:+74959900077" class="atelier-phone-hero" title="Позвонить в GoshaTurboTech: +7 (495) 990-00-77">
-            <div class="phone-hero-header">
-              <span class="phone-hero-label" data-i18n="contact_phone_label">ПРЯМАЯ ЛИНИЯ АТЕЛЬЕ</span>
-              <span class="phone-hero-badge">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                <span data-i18n="contact_phone_badge">ВЫЗОВ</span>
-              </span>
-            </div>
-            <div class="phone-hero-number">+7 (495) 990-00-77</div>
-            <span class="phone-hero-sub" data-i18n="contact_phone_sub">Нажмите для звонка • Быстрый вызов с телефона или Mac</span>
-          </a>
-
-          <!-- Official Channels Grid -->
-          <div class="atelier-channels-grid">
-            <a href="https://t.me/goshaturbotech" target="_blank" rel="noopener" class="atelier-channel-card tg-channel">
-              <div class="channel-card-icon">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.52 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .39z"/>
-                </svg>
-              </div>
-              <div class="channel-card-info">
-                <div class="channel-card-title" data-i18n="contact_tg_title">Telegram Канал</div>
-                <div class="channel-card-handle">@goshaturbotech</div>
-                <div class="channel-card-hint" data-i18n="contact_tg_hint">Прямая связь с ателье и фотоотчеты постройки</div>
-              </div>
-            </a>
-
-            <a href="https://vk.ru/goshaturbotech" target="_blank" rel="noopener" class="atelier-channel-card vk-channel">
-              <div class="channel-card-icon">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                  <path d="M12.785 17.5c-6.19 0-9.72-4.24-9.87-11.3h3.11c.1 5.18 2.39 7.37 4.2 7.82V6.2h2.93v4.46c1.8-.19 3.69-2.22 4.33-4.46h2.93a8.88 8.88 0 0 1-3.99 5.62 9.25 9.25 0 0 1 4.67 5.68h-3.23a5.77 5.77 0 0 0-4.85-4.16v4.16h-.2z"/>
-                </svg>
-              </div>
-              <div class="channel-card-info">
-                <div class="channel-card-title" data-i18n="contact_vk_title">ВКонтакте</div>
-                <div class="channel-card-handle">vk.ru/goshaturbotech</div>
-                <div class="channel-card-hint" data-i18n="contact_vk_hint">Официальное сообщество, видео заездов и тесты</div>
-              </div>
-            </a>
-
-            <a href="mailto:info@goshaturbotech.com" class="atelier-channel-card mail-channel">
-              <div class="channel-card-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                  <polyline points="22,6 12,13 2,6"/>
-                </svg>
-              </div>
-              <div class="channel-card-info">
-                <div class="channel-card-title" data-i18n="contact_mail_title">Электронная почта</div>
-                <div class="channel-card-handle">info@goshaturbotech.com</div>
-                <div class="channel-card-hint" data-i18n="contact_mail_hint">Технические задания и коммерческие запросы</div>
-              </div>
-            </a>
-
-            <a href="mailto:media@goshaturbotech.com" class="atelier-channel-card mail-channel">
-              <div class="channel-card-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                  <polyline points="22,6 12,13 2,6"/>
-                </svg>
-              </div>
-              <div class="channel-card-info">
-                <div class="channel-card-title" data-i18n="contact_media_title">Реклама и сотрудничество</div>
-                <div class="channel-card-handle">media@goshaturbotech.com</div>
-              </div>
-            </a>
-          </div>
-
-          <!-- Atelier Specs (Hours, Parking) -->
-          <div class="atelier-specs-bar">
-            <div class="atelier-spec-item">
-              <span class="spec-label" data-i18n="contact_spec_hours_lbl">ГРАФИК РАБОТЫ</span>
-              <span class="spec-value" data-i18n="contact_spec_hours_val">Ежедневно: 09:00–20:00</span>
-            </div>
-            <div class="atelier-spec-item">
-              <span class="spec-label" data-i18n="contact_spec_park_lbl">ТЕРРИТОРИЯ И ПАРКИНГ</span>
-              <span class="spec-value" data-i18n="contact_spec_park_val">Закрытая стоянка GTT</span>
-              <span class="spec-sub" data-i18n="contact_spec_park_sub">Круглосуточная охрана</span>
-            </div>
-          </div>
-
+      <div class="gtt-contact-columns">
+        <div class="gtt-contact-col">
+          <span class="gtt-contact-lbl" data-i18n="contact_phone_label">Прямая линия</span>
+          <a href="tel:+74959900077" class="gtt-contact-phone">+7 (495) 990-00-77</a>
+          <a href="mailto:info@goshaturbotech.com" class="gtt-contact-sublink">info@goshaturbotech.com</a>
         </div>
 
-        <!-- Right: Interactive Live Map & Route Planning Hub -->
-        <div class="atelier-route-card">
-          
-          <!-- Location Badge Header -->
-          <div class="route-card-header">
-            <div class="route-header-main">
-              <div class="route-pin-badge">
-                <img decoding="async" loading="lazy" src="assets/photos/gtt_shield_2025.svg" alt="GTT" class="route-shield-img">
-                <div>
-                  <div class="route-complex-address" data-i18n="contact_center_addr">Можайское шоссе, 168</div>
-                </div>
-              </div>
-              <button type="button" class="route-copy-address-btn" onclick="copyGttAddress(this)" title="Скопировать точный адрес">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                </svg>
-                <span data-i18n="contact_btn_copy">Скопировать адрес</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Direct Navigation Actions -->
-          <div class="route-actions-hub">
-            <a href="yandexnavi://build_route_on_map?lat_to=55.708892&lon_to=37.382897" onclick="openYandexNavi(event, this)" class="route-btn-navi" title="Построить маршрут в Яндекс Навигаторе">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="3 11 22 2 13 21 11 13 3 11"/>
-              </svg>
-              <span data-i18n="contact_btn_route">Построить маршрут</span>
-            </a>
-
-            <div class="route-secondary-actions">
-              <a href="https://yandex.ru/maps/?ll=37.382897%2C55.708892&amp;z=16&amp;pt=37.382897%2C55.708892%2Cpm2orgm" target="_blank" rel="noopener" class="route-sub-btn" title="Открыть в Яндекс Картах">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
-                <span data-i18n="contact_sub_yandex">Яндекс Карты</span>
-              </a>
-
-              <a href="https://2gis.ru/moscow/search/55.708892%2C37.382897" target="_blank" rel="noopener" class="route-sub-btn" title="Открыть в 2ГИС">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"/><circle cx="12" cy="10" r="3"/></svg>
-                <span data-i18n="contact_sub_2gis">2ГИС</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Professional Driver Entrance Guidance -->
-          <div class="route-driver-guidance">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gtt-orange)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="guidance-icon">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="16" x2="12" y2="12"></line>
-              <line x1="12" y1="8" x2="12.01" y2="8"></line>
-            </svg>
-            <span data-i18n="contact_guidance_text">Заезд осуществляется с дублёра Можайского шоссе при движении из центра в область (р.п. Новоивановское). Для автовозов и прицепов с гоночной техникой открыт широкий въездной створ.</span>
-          </div>
-
+        <div class="gtt-contact-col">
+          <span class="gtt-contact-lbl" data-i18n="contact_center_addr">Локация и график</span>
+          <div class="gtt-contact-val">Можайское шоссе, 168</div>
+          <div class="gtt-contact-muted" data-i18n="contact_spec_hours_val">Ежедневно 09:00–20:00 · Заезд для автовозов с дублёра</div>
         </div>
 
+        <div class="gtt-contact-col gtt-contact-col--actions">
+          <a href="yandexnavi://build_route_on_map?lat_to=55.708892&lon_to=37.382897" onclick="openYandexNavi(event, this)" class="refive-trust-pill" data-i18n="contact_btn_route">Построить маршрут</a>
+          <div class="refive-trust-channels">
+            <a href="https://t.me/goshaturbotech" target="_blank" rel="noopener">Telegram</a>
+            <span>·</span>
+            <a href="https://vk.ru/goshaturbotech" target="_blank" rel="noopener">VK</a>
+            <span>·</span>
+            <a href="https://yandex.ru/maps/?ll=37.382897%2C55.708892&amp;z=16&amp;pt=37.382897%2C55.708892%2Cpm2orgm" target="_blank" rel="noopener" data-i18n="contact_sub_yandex">Яндекс Карты</a>
+          </div>
+        </div>
       </div>
+    </div>
 
+    <!-- Full-Width Stylized Yandex Map with Mode Switcher -->
+    <div class="refive-dark-map-wrap refive-dark-map-wrap--full" id="gttMapWrap">
+      <div class="gtt-map-mode-switch" role="group" aria-label="Режим карты">
+        <button type="button" class="gtt-map-mode-btn active" data-map-mode="dark" onclick="setGttMapMode('dark')">Тёмная</button>
+        <button type="button" class="gtt-map-mode-btn" data-map-mode="light" onclick="setGttMapMode('light')">Светлая</button>
+        <button type="button" class="gtt-map-mode-btn" data-map-mode="sat" onclick="setGttMapMode('sat')">Спутник</button>
+        <button type="button" class="gtt-map-mode-btn" data-map-mode="hybrid" onclick="setGttMapMode('hybrid')">Гибрид</button>
+      </div>
+      <iframe
+        id="gttYandexMapFrame"
+        class="refive-dark-map-frame"
+        src="https://yandex.ru/map-widget/v1/?ll=37.382897%2C55.708892&z=15&pt=37.382897%2C55.708892,pm2orgm&l=map"
+        title="Карта проезда GoshaTurboTech — Можайское шоссе, 168"
+        loading="lazy"
+        allowfullscreen>
+      </iframe>
     </div>
   </section>
 
@@ -1957,7 +1851,7 @@
   </button>
 
   <script src="js/media-db.js?v=20261107_v4"></script>
-  <script src="js/app.js?v=20261201_v3"></script>
+  <script src="js/app.js?v=20261209_v23"></script>
   <script>
     // Safeguard fallback: ensure preloader never hangs if external scripts fail
     setTimeout(function() {

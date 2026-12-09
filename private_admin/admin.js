@@ -434,6 +434,7 @@ const defaultProjects = [
   },
   {
     "id": "bmw_m7_gtt",
+    "category": "street",
     "brand": "BMW M-POWER",
     "type": "bmw",
     "nameRu": "BMW M7 GTT",
@@ -468,6 +469,7 @@ const defaultProjects = [
   },
   {
     "id": "ferrari_512tr",
+    "category": "street",
     "brand": "FERRARI & GTT",
     "type": "other",
     "nameRu": "FERRARI 512 TR GTT",
@@ -692,73 +694,75 @@ const defaultProjects = [
 const defaultTeamPhotos = {
   m_gosha: '',
   m_pertskheliya_givi: '',
-  m_pertskheliya_mikhail: '',
-  m_sarkisyan: '',
-  m_pertskheliya_zurab: '',
+  m_pertskheliya_mikhail: 'assets/team/m_pertskheliya_mikhail.webp',
+  m_sarkisyan: 'assets/team/m_sarkisyan.webp',
+  m_zolotareva: 'assets/team/m_zolotareva.webp',
+  m_barankin: 'assets/team/m_barankin.webp',
+  m_gazaryan: 'assets/team/m_gazaryan.webp',
+  m_moritz: 'assets/team/m_moritz.webp',
   m_pashchenko: '',
-  m_gurov: '',
-  m_shevtsov: '',
+  m_kopyl: 'assets/team/m_kopyl.webp',
+  m_gurov: 'assets/team/m_gurov.webp',
+  m_labkovich: 'assets/team/m_labkovich.webp',
+  m_shevtsov: 'assets/team/m_shevtsov.webp',
+  m_turdibaev: 'assets/team/m_turdibaev.webp',
+  m_yakovlev: 'assets/team/m_yakovlev.webp',
+  m_mazhorov: 'assets/team/m_mazhorov.webp',
+  m_ivanov: 'assets/team/m_ivanov.webp',
+  m_malofeev: 'assets/team/m_malofeev.webp',
+  m_pertskheliya_zurab: '',
   m_nikolaev: '',
-  m_labkovich: '',
-  m_stotsky: '',
-  m_turdibaev: '',
-  m_mazhnunov: '',
-  m_petrushin: '',
-  m_mamsurov: '',
-  m_fetkulin: '',
+  m_stotsky: 'assets/team/m_stotsky.webp',
+  m_mazhnunov: 'assets/team/m_mazhnunov.webp',
+  m_petrushin: 'assets/team/m_petrushin.webp',
+  m_mamsurov: 'assets/team/m_mamsurov.webp',
+  m_fetkulin: 'assets/team/m_fetkulin.webp',
   m_bagdasaryan: '',
-  m_burnashov: '',
-  m_ivanov: '',
-  m_mazhorov: '',
-  m_malofeev: '',
-  m_marin: '',
-  m_osipov: '',
-  m_ponomarev: '',
-  m_sergeev: '',
+  m_burnashov: 'assets/team/m_burnashov.webp',
+  m_marin: 'assets/team/m_marin.webp',
+  m_osipov: 'assets/team/m_osipov.webp',
+  m_ponomarev: 'assets/team/m_ponomarev.webp',
+  m_sergeev: 'assets/team/m_sergeev.webp',
   m_shinkarenko: '',
-  m_yakovlev: '',
-  m_barankin: '',
-  m_gazaryan: '',
   m_gusarov: '',
-  m_zolotareva: '',
-  m_kopyl: '',
-  m_babyakin: ''
+  m_babyakin: 'assets/team/m_babyakin.webp'
 };
 
 const defaultTeam = [
   { id: 'm_gosha', name: 'Гоша Перцхелия', role: 'Основатель & Главный конструктор GTT', status: 'active', photo: '', social: '@goshaturbotech', sort_order: 1 },
   { id: 'm_pertskheliya_givi', name: 'Гиви Перцхелия', role: 'Босс', status: 'active', photo: '', social: '', sort_order: 2 },
-  { id: 'm_pertskheliya_mikhail', name: 'Михаил Перцхелия', role: 'Исполнительный директор', status: 'active', photo: '', social: '', sort_order: 3 },
-  { id: 'm_sarkisyan', name: 'Эдуард Саркисян', role: 'Технический директор', status: 'active', photo: '', social: '', sort_order: 4 },
-  { id: 'm_pertskheliya_zurab', name: 'Зураб Перцхелия', role: 'Помощник руководителя', status: 'active', photo: '', social: '', sort_order: 5 },
-  { id: 'm_pashchenko', name: 'Даниил Пащенко', role: 'Руководитель Медиа отдела', status: 'active', photo: '', social: '', sort_order: 6 },
-  { id: 'm_gurov', name: 'Дмитрий Гуров', role: 'Инженер-проектировщик', status: 'atelier', photo: '', social: '', sort_order: 7 },
-  { id: 'm_shevtsov', name: 'Георгий Шевцов', role: 'Ст. Электрик', status: 'active', photo: '', social: '', sort_order: 8 },
-  { id: 'm_nikolaev', name: 'Артем Николаев', role: 'Мл. Электрик', status: 'atelier', photo: '', social: '', sort_order: 9 },
-  { id: 'm_labkovich', name: 'Евгений Лабкович', role: 'Диагност', status: 'active', photo: '', social: '', sort_order: 10 },
-  { id: 'm_stotsky', name: 'Сергей Стоцкий', role: 'Моторист-агрегатчик', status: 'active', photo: '', social: '', sort_order: 11 },
-  { id: 'm_turdibaev', name: 'Рустам Турдибаев', role: 'Моторист-агрегатчик', status: 'active', photo: '', social: '', sort_order: 12 },
-  { id: 'm_mazhnunov', name: 'Солехджон Мажнунов', role: 'Помощник моториста', status: 'atelier', photo: '', social: '', sort_order: 13 },
-  { id: 'm_petrushin', name: 'Павел Петрушин', role: 'Помощник моториста', status: 'atelier', photo: '', social: '', sort_order: 14 },
-  { id: 'm_mamsurov', name: 'Ксанти Мамсуров', role: 'Сварщик-фабрикатор', status: 'active', photo: '', social: '', sort_order: 15 },
-  { id: 'm_fetkulin', name: 'Роман Феткулин', role: 'Сварщик-фабрикатор', status: 'active', photo: '', social: '', sort_order: 16 },
-  { id: 'm_bagdasaryan', name: 'Микаел Багдасарян', role: 'Механик', status: 'paddock', photo: '', social: '', sort_order: 17 },
-  { id: 'm_burnashov', name: 'Эрик Бурнашов', role: 'Механик', status: 'paddock', photo: '', social: '', sort_order: 18 },
-  { id: 'm_ivanov', name: 'Никита Иванов', role: 'Механик', status: 'paddock', photo: '', social: '', sort_order: 19 },
-  { id: 'm_mazhorov', name: 'Иван Мажоров', role: 'Механик', status: 'paddock', photo: '', social: '', sort_order: 20 },
-  { id: 'm_malofeev', name: 'Алексей Малофеев', role: 'Механик', status: 'paddock', photo: '', social: '', sort_order: 21 },
-  { id: 'm_marin', name: 'Вадим Марин', role: 'Механик', status: 'atelier', photo: '', social: '', sort_order: 22 },
-  { id: 'm_osipov', name: 'Артем Осипов', role: 'Механик', status: 'atelier', photo: '', social: '', sort_order: 23 },
-  { id: 'm_ponomarev', name: 'Николай Пономарев', role: 'Механик', status: 'atelier', photo: '', social: '', sort_order: 24 },
-  { id: 'm_sergeev', name: 'Андрей Сергеев', role: 'Механик', status: 'atelier', photo: '', social: '', sort_order: 25 },
-  { id: 'm_shinkarenko', name: 'Степан Шинкаренко', role: 'Механик', status: 'atelier', photo: '', social: '', sort_order: 26 },
-  { id: 'm_yakovlev', name: 'Алексей Яковлев', role: 'Мото-механик', status: 'atelier', photo: '', social: '', sort_order: 27 },
-  { id: 'm_barankin', name: 'Дмитрий Баранкин', role: 'Менеджер по закупкам', status: 'atelier', photo: '', social: '', sort_order: 28 },
-  { id: 'm_gazaryan', name: 'Павел Газарьян', role: 'Менеджер по закупкам', status: 'atelier', photo: '', social: '', sort_order: 29 },
-  { id: 'm_gusarov', name: 'Илья Гусаров', role: 'Заведующий складом', status: 'atelier', photo: '', social: '', sort_order: 30 },
-  { id: 'm_zolotareva', name: 'Мария Золотарева', role: 'Делопроизводитель', status: 'atelier', photo: '', social: '', sort_order: 31 },
-  { id: 'm_kopyl', name: 'Ульяна Копыл', role: 'Контент-Мейкер', status: 'atelier', photo: '', social: '', sort_order: 32 },
-  { id: 'm_babyakin', name: 'Никита Бабякин', role: 'Специалист по хозяйственному обеспечению', status: 'atelier', photo: '', social: '', sort_order: 33 }
+  { id: 'm_pertskheliya_mikhail', name: 'Михаил Перцхелия', role: 'Исполнительный директор', status: 'active', photo: 'assets/team/m_pertskheliya_mikhail.webp', social: '', sort_order: 3 },
+  { id: 'm_sarkisyan', name: 'Эдуард Саркисян', role: 'Технический директор', status: 'active', photo: 'assets/team/m_sarkisyan.webp', social: '', sort_order: 4 },
+  { id: 'm_zolotareva', name: 'Мария Золотарева', role: 'Делопроизводитель', status: 'atelier', photo: 'assets/team/m_zolotareva.webp', social: '', sort_order: 5 },
+  { id: 'm_barankin', name: 'Дмитрий Баранкин', role: 'Менеджер по закупкам', status: 'atelier', photo: 'assets/team/m_barankin.webp', social: '', sort_order: 6 },
+  { id: 'm_gazaryan', name: 'Павел Газарьян', role: 'Менеджер по закупкам', status: 'atelier', photo: 'assets/team/m_gazaryan.webp', social: '', sort_order: 7 },
+  { id: 'm_moritz', name: 'Владислав Мориц', role: 'Менеджер по продажам', status: 'active', photo: 'assets/team/m_moritz.webp', social: '', sort_order: 8 },
+  { id: 'm_pashchenko', name: 'Даниил Пащенко', role: 'Руководитель медиа отдела', status: 'active', photo: '', social: '', sort_order: 9 },
+  { id: 'm_kopyl', name: 'Ульяна Копыл', role: 'Контент-Мейкер', status: 'atelier', photo: 'assets/team/m_kopyl.webp', social: '', sort_order: 10 },
+  { id: 'm_gurov', name: 'Дмитрий Гуров', role: 'Инженер-проектировщик', status: 'atelier', photo: 'assets/team/m_gurov.webp', social: '', sort_order: 11 },
+  { id: 'm_labkovich', name: 'Евгений Лабкович', role: 'Диагност', status: 'active', photo: 'assets/team/m_labkovich.webp', social: '', sort_order: 12 },
+  { id: 'm_shevtsov', name: 'Георгий Шевцов', role: 'Ст. Электрик', status: 'active', photo: 'assets/team/m_shevtsov.webp', social: '', sort_order: 13 },
+  { id: 'm_turdibaev', name: 'Рустам Турдибаев', role: 'Моторист-агрегатчик', status: 'active', photo: 'assets/team/m_turdibaev.webp', social: '', sort_order: 14 },
+  { id: 'm_yakovlev', name: 'Алексей Яковлев', role: 'Мото-механик', status: 'atelier', photo: 'assets/team/m_yakovlev.webp', social: '', sort_order: 15 },
+  { id: 'm_mazhorov', name: 'Иван Мажоров', role: 'Механик', status: 'paddock', photo: 'assets/team/m_mazhorov.webp', social: '', sort_order: 16 },
+  { id: 'm_ivanov', name: 'Никита Иванов', role: 'Механик', status: 'paddock', photo: 'assets/team/m_ivanov.webp', social: '', sort_order: 17 },
+  { id: 'm_malofeev', name: 'Алексей Малофеев', role: 'Механик', status: 'paddock', photo: 'assets/team/m_malofeev.webp', social: '', sort_order: 18 },
+  { id: 'm_pertskheliya_zurab', name: 'Зураб Перцхелия', role: 'Помощник руководителя', status: 'active', photo: '', social: '', sort_order: 19 },
+  { id: 'm_nikolaev', name: 'Артем Николаев', role: 'Мл. Электрик', status: 'atelier', photo: '', social: '', sort_order: 20 },
+  { id: 'm_stotsky', name: 'Сергей Стоцкий', role: 'Моторист-агрегатчик', status: 'active', photo: 'assets/team/m_stotsky.webp', social: '', sort_order: 21 },
+  { id: 'm_mazhnunov', name: 'Солехджон Мажнунов', role: 'Помощник моториста', status: 'atelier', photo: 'assets/team/m_mazhnunov.webp', social: '', sort_order: 22 },
+  { id: 'm_petrushin', name: 'Павел Петрушин', role: 'Помощник моториста', status: 'atelier', photo: 'assets/team/m_petrushin.webp', social: '', sort_order: 23 },
+  { id: 'm_mamsurov', name: 'Ксанти Мамсуров', role: 'Сварщик-фабрикатор', status: 'active', photo: 'assets/team/m_mamsurov.webp', social: '', sort_order: 24 },
+  { id: 'm_fetkulin', name: 'Роман Феткулин', role: 'Сварщик-фабрикатор', status: 'active', photo: 'assets/team/m_fetkulin.webp', social: '', sort_order: 25 },
+  { id: 'm_bagdasaryan', name: 'Микаел Багдасарян', role: 'Механик', status: 'paddock', photo: '', social: '', sort_order: 26 },
+  { id: 'm_burnashov', name: 'Эрик Бурнашов', role: 'Механик', status: 'paddock', photo: 'assets/team/m_burnashov.webp', social: '', sort_order: 27 },
+  { id: 'm_marin', name: 'Вадим Марин', role: 'Механик', status: 'atelier', photo: 'assets/team/m_marin.webp', social: '', sort_order: 28 },
+  { id: 'm_osipov', name: 'Артем Осипов', role: 'Механик', status: 'atelier', photo: 'assets/team/m_osipov.webp', social: '', sort_order: 29 },
+  { id: 'm_ponomarev', name: 'Николай Пономарев', role: 'Механик', status: 'atelier', photo: 'assets/team/m_ponomarev.webp', social: '', sort_order: 30 },
+  { id: 'm_sergeev', name: 'Андрей Сергеев', role: 'Механик', status: 'atelier', photo: 'assets/team/m_sergeev.webp', social: '', sort_order: 31 },
+  { id: 'm_shinkarenko', name: 'Степан Шинкаренко', role: 'Механик', status: 'atelier', photo: '', sort_order: 32 },
+  { id: 'm_gusarov', name: 'Илья Гусаров', role: 'Заведующий складом', status: 'atelier', photo: '', social: '', sort_order: 33 },
+  { id: 'm_babyakin', name: 'Никита Бабякин', role: 'Специалист по хозяйственному обеспечению', status: 'atelier', photo: 'assets/team/m_babyakin.webp', social: '', sort_order: 34 }
 ];
 
 const defaultRecords = [
@@ -782,31 +786,28 @@ const defaultRecords = [
   {"id": "rec_puncher", "year": "2021 • Мировой ориентир UNLIM FEST", "car": "PORSCHE 911 TURBO S (992) PUNCHER", "telemetry": "9.303 сек • 235.83 км/ч", "desc": "", "img": "assets/archive_tilda/porsche_992_puncher.jpg", "object_position": null, "sort_order": 19},
   {"id": "rec_projects_03", "year": "", "car": "Porsche 911 Turbo S (992) Инцкирвели", "telemetry": "9.355 сек • 231.73 км/ч", "desc": "", "img": "", "object_position": null, "sort_order": 20},
   {"id": "rec_projects_23", "year": "", "car": "Porsche 911 Turbo S (992) «GTT-STAGE 2»", "telemetry": "9.431 сек • 231.88 км/ч", "desc": "", "img": "", "object_position": null, "sort_order": 21},
-  {"id": "rec_projects_09", "year": "", "car": "Dodge Challenger SRT Demon", "telemetry": "9.533 сек • 257.23 км/ч", "desc": "", "img": "", "object_position": null, "sort_order": 22},
+  {"id": "rec_projects_09", "year": "", "car": "Dodge Challenger SRT Demon", "telemetry": "9.533 сек • 257.23 км/ч", "desc": "", "img": "assets/cars/challenger_srt_gtt.jpg", "object_position": null, "sort_order": 22},
   {"id": "rec_projects_28", "year": "", "car": "Lamborghini Huracán Performante Кардан", "telemetry": "9.555 сек • 235.14 км/ч", "desc": "", "img": "", "object_position": null, "sort_order": 23},
-  {"id": "rec_projects_15", "year": "", "car": "Porsche 911 RS «FELIX FERRO EDITION»", "telemetry": "9.601 сек • 232.40 км/ч", "desc": "", "img": "", "object_position": null, "sort_order": 24},
+  {"id": "rec_projects_15", "year": "", "car": "Porsche 911 RS «FELIX FERRO EDITION»", "telemetry": "9.601 сек • 232.40 км/ч", "desc": "", "img": "assets/cars/porsche_991_felix_grey.jpg", "object_position": null, "sort_order": 24},
   {"id": "rec_projects_20", "year": "", "car": "Nissan GT-R Тарэтов", "telemetry": "9.712 сек • 229.45 км/ч", "desc": "", "img": "", "object_position": null, "sort_order": 25},
   {"id": "rec_projects_14", "year": "", "car": "Mercedes-Benz E63 S", "telemetry": "9.785 сек • 237.81 км/ч", "desc": "", "img": "", "object_position": null, "sort_order": 26},
   {"id": "rec_projects_12", "year": "", "car": "Dodge Challenger SRT Demon «Demon Мегон»", "telemetry": "9.891 сек • 231.36 км/ч", "desc": "", "img": "assets/cars/dodge_burnout_sunset.jpg", "object_position": null, "sort_order": 27},
   {"id": "rec_projects_40", "year": "", "car": "Audi R8 V10 Plus «OCTO GTT800»", "telemetry": "9.952 сек • 220.25 км/ч", "desc": "", "img": "", "object_position": null, "sort_order": 28},
   {"id": "rec_projects_22", "year": "", "car": "Lamborghini Huracan Spyder «GTT-800 SPYDER»", "telemetry": "9.988 сек • 222.35 км/ч", "desc": "", "img": "assets/cars/huracan_spyder_orange.jpg", "object_position": null, "sort_order": 29},
   {"id": "rec_projects_35", "year": "", "car": "BMW M5 G90", "telemetry": "10.212 сек • 224.37 км/ч", "desc": "", "img": "assets/cars/bmw_m5_rdrc_race.jpg", "object_position": null, "sort_order": 30},
-  {"id": "rec_projects_34", "year": "", "car": "BMW M5 CS", "telemetry": "10.291 сек • 214.80 км/ч", "desc": "", "img": "", "object_position": null, "sort_order": 31},
+  {"id": "rec_projects_34", "year": "", "car": "BMW M5 CS", "telemetry": "10.291 сек • 214.80 км/ч", "desc": "", "img": "assets/cars/bmw_m5_paddock_front.jpg", "object_position": null, "sort_order": 31},
   {"id": "rec_projects_07", "year": "", "car": "BMW M3 Никитин", "telemetry": "10.410 сек • 214.54 км/ч", "desc": "", "img": "", "object_position": null, "sort_order": 32},
   {"id": "rec_projects_33", "year": "", "car": "BMW M5", "telemetry": "10.518 сек • 217.59 км/ч", "desc": "", "img": "", "object_position": null, "sort_order": 33},
-  {"id": "rec_projects_02", "year": "", "car": "Zeekr 007 Performance ZEVS", "telemetry": "10.521 сек • 205.07 км/ч", "desc": "", "img": "", "object_position": null, "sort_order": 34},
-  {"id": "rec_projects_04", "year": "", "car": "Zeekr 9X Hyper", "telemetry": "10.610 сек • 211.52 км/ч", "desc": "", "img": "", "object_position": null, "sort_order": 35},
-  {"id": "rec_projects_10", "year": "", "car": "Audi RS Q8 «DAMBIOUS GTT700»", "telemetry": "10.899 сек • 201.34 км/ч", "desc": "", "img": "", "object_position": null, "sort_order": 36},
-  {"id": "rec_projects_24", "year": "", "car": "Nissan GT-R R35 «GTT600»", "telemetry": "11.112 сек • 199.50 км/ч", "desc": "", "img": "", "object_position": null, "sort_order": 37},
-  {"id": "rec_projects_19", "year": "", "car": "Nissan GT-R Авдейко", "telemetry": "11.372 сек • 205.13 км/ч", "desc": "", "img": "", "object_position": null, "sort_order": 38},
-  {"id": "rec_projects_08", "year": "", "car": "BMW M4 Саркисян", "telemetry": "11.438 сек • 195.28 км/ч", "desc": "", "img": "", "object_position": null, "sort_order": 39},
-  {"id": "rec_projects_16", "year": "", "car": "Mercedes-Benz G63 AMG", "telemetry": "11.648 сек • 186.58 км/ч", "desc": "", "img": "", "object_position": null, "sort_order": 40},
-  {"id": "rec_projects_17", "year": "", "car": "Mercedes-Benz GLA45 AMG Перцхелия", "telemetry": "11.768 сек • 186.48 км/ч", "desc": "", "img": "", "object_position": null, "sort_order": 41},
-  {"id": "rec_projects_47", "year": "", "car": "Lamborghini Urus", "telemetry": "11.856 сек • 191.74 км/ч", "desc": "", "img": "", "object_position": null, "sort_order": 42},
-  {"id": "rec_projects_48", "year": "", "car": "Zeekr X", "telemetry": "11.886 сек • 181.22 км/ч", "desc": "", "img": "", "object_position": null, "sort_order": 43},
-  {"id": "rec_projects_36", "year": "", "car": "BMW M7", "telemetry": "11.945 сек • 190.47 км/ч", "desc": "", "img": "", "object_position": null, "sort_order": 44},
-  {"id": "rec_projects_50", "year": "", "car": "Волга КГБ", "telemetry": "13.318 сек • 189.02 км/ч", "desc": "", "img": "", "object_position": null, "sort_order": 45},
-  {"id": "rec_gallardo", "year": "Мировой рекорд • 1 миля (1609 м)", "car": "LAMBORGHINI GALLARDO NERA TWIN TURBO", "telemetry": "20.845 сек • 409.55 км/ч", "desc": "", "img": "assets/archive_tilda/lamborghini_gallardo_nera.webp", "object_position": null, "sort_order": 46},
+  {"id": "rec_projects_10", "year": "", "car": "Audi RS Q8 «DAMBIOUS GTT700»", "telemetry": "10.899 сек • 201.34 км/ч", "desc": "", "img": "", "object_position": null, "sort_order": 34},
+  {"id": "rec_projects_24", "year": "", "car": "Nissan GT-R R35 «GTT600»", "telemetry": "11.112 сек • 199.50 км/ч", "desc": "", "img": "", "object_position": null, "sort_order": 35},
+  {"id": "rec_projects_19", "year": "", "car": "Nissan GT-R Авдейко", "telemetry": "11.372 сек • 205.13 км/ч", "desc": "", "img": "", "object_position": null, "sort_order": 36},
+  {"id": "rec_projects_08", "year": "", "car": "BMW M4 Саркисян", "telemetry": "11.438 сек • 195.28 км/ч", "desc": "", "img": "assets/cars/bmw_m4_g82_gtt.jpg", "object_position": null, "sort_order": 37},
+  {"id": "rec_projects_16", "year": "", "car": "Mercedes-Benz G63 AMG", "telemetry": "11.648 сек • 186.58 км/ч", "desc": "", "img": "", "object_position": null, "sort_order": 38},
+  {"id": "rec_projects_17", "year": "", "car": "Mercedes-Benz GLA45 AMG Перцхелия", "telemetry": "11.768 сек • 186.48 км/ч", "desc": "", "img": "", "object_position": null, "sort_order": 39},
+  {"id": "rec_projects_47", "year": "", "car": "Lamborghini Urus", "telemetry": "11.856 сек • 191.74 км/ч", "desc": "", "img": "", "object_position": null, "sort_order": 40},
+  {"id": "rec_projects_36", "year": "", "car": "BMW M7", "telemetry": "11.945 сек • 190.47 км/ч", "desc": "", "img": "assets/cars/bmw_m7_gtt_blue.jpg", "object_position": null, "sort_order": 41},
+  {"id": "rec_projects_50", "year": "", "car": "Волга КГБ", "telemetry": "13.318 сек • 189.02 км/ч", "desc": "", "img": "assets/cars/volga_kgb_v8_workshop.jpg", "object_position": null, "sort_order": 42},
+  {"id": "rec_gallardo", "year": "Мировой рекорд • 1 миля (1609 м)", "car": "LAMBORGHINI GALLARDO NERA TWIN TURBO", "telemetry": "20.845 сек • 409.55 км/ч", "desc": "", "img": "assets/archive_tilda/lamborghini_gallardo_nera.webp", "object_position": null, "sort_order": 43},
 ];
 
 // 4. Initial Media Reels Seed
@@ -5382,6 +5383,127 @@ function selectTeamMemberForInspection(id) {
   });
 }
 
+let draggingTeamRowId = null;
+
+function handleTeamRowDragStart(e, memberId) {
+  if (e.target.closest('button, select, input, label, a')) {
+    e.preventDefault();
+    return;
+  }
+  draggingTeamRowId = memberId;
+  try {
+    e.dataTransfer.setData('text/plain', 'team_row:' + memberId);
+    e.dataTransfer.effectAllowed = 'move';
+  } catch (err) {}
+  const tr = e.currentTarget;
+  if (tr) tr.classList.add('is-row-dragging');
+}
+
+function handleTeamRowDragEnd() {
+  draggingTeamRowId = null;
+  document.querySelectorAll('#teamTableBody tr').forEach(tr => {
+    tr.classList.remove('is-row-dragging', 'is-drop-above', 'is-drop-below');
+  });
+}
+
+function handleTeamRowDragOver(e, targetId) {
+  if (!draggingTeamRowId || draggingTeamRowId === targetId) return;
+  e.preventDefault();
+  if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+  const tr = e.currentTarget;
+  if (tr) {
+    const rect = tr.getBoundingClientRect();
+    const relY = e.clientY - rect.top;
+    if (relY < rect.height / 2) {
+      tr.classList.add('is-drop-above');
+      tr.classList.remove('is-drop-below');
+    } else {
+      tr.classList.add('is-drop-below');
+      tr.classList.remove('is-drop-above');
+    }
+  }
+}
+
+function handleTeamRowDragLeave(e) {
+  const tr = e.currentTarget;
+  if (tr) tr.classList.remove('is-drop-above', 'is-drop-below');
+}
+
+function handleTeamRowDrop(e, targetId) {
+  e.preventDefault();
+  e.stopPropagation();
+  const tr = e.currentTarget;
+  let placeAfter = false;
+  if (tr) {
+    placeAfter = tr.classList.contains('is-drop-below');
+    tr.classList.remove('is-drop-above', 'is-drop-below');
+  }
+  if (!draggingTeamRowId || draggingTeamRowId === targetId) return;
+  reorderTeamInList(draggingTeamRowId, targetId, placeAfter);
+}
+
+async function reorderTeamInList(sourceId, targetId, placeAfter = false) {
+  const team = getDB(TEAM_STORAGE_KEY, defaultTeam);
+  const prevTeam = JSON.parse(JSON.stringify(team));
+  const nextTeam = JSON.parse(JSON.stringify(team));
+  const sourceIdx = nextTeam.findIndex(m => m.id === sourceId);
+  if (sourceIdx === -1) return false;
+
+  const [draggedMember] = nextTeam.splice(sourceIdx, 1);
+  let targetIdx = nextTeam.findIndex(m => m.id === targetId);
+  if (targetIdx === -1) {
+    nextTeam.push(draggedMember);
+  } else {
+    if (placeAfter) targetIdx++;
+    nextTeam.splice(targetIdx, 0, draggedMember);
+  }
+
+  nextTeam.forEach((m, idx) => { m.sort_order = idx + 1; });
+
+  saveDB(TEAM_STORAGE_KEY, nextTeam);
+  try { localStorage.setItem('gtt_team_v2', JSON.stringify(nextTeam)); } catch (e) {}
+  if (window.BroadcastChannel) {
+    try { new BroadcastChannel('gtt_channel').postMessage({ type: 'team_updated', team: nextTeam }); } catch (e) {}
+  }
+
+  renderTeamTable();
+
+  const sourceName = draggedMember.name || draggedMember.id;
+  const targetMember = nextTeam.find(m => m.id === targetId);
+  const targetName = targetMember ? targetMember.name : '';
+
+  try {
+    await apiFetch('/api/team/reorder', {
+      method: 'POST',
+      body: JSON.stringify({ member_ids: nextTeam.map(m => m.id) })
+    });
+    showToast('Порядок изменен', `«${sourceName}» перемещен ${placeAfter ? 'после' : 'перед'} «${targetName}»`, 'success');
+    return true;
+  } catch (err) {
+    if (isNetworkOrOfflineError(err)) {
+      showToast('Порядок изменен', `«${sourceName}» перемещен ${placeAfter ? 'после' : 'перед'} «${targetName}»`, 'success');
+      return true;
+    }
+    saveDB(TEAM_STORAGE_KEY, prevTeam);
+    try { localStorage.setItem('gtt_team_v2', JSON.stringify(prevTeam)); } catch (e) {}
+    if (window.BroadcastChannel) {
+      try { new BroadcastChannel('gtt_channel').postMessage({ type: 'team_updated', team: prevTeam }); } catch (e) {}
+    }
+    renderTeamTable();
+    showToast('Ошибка порядка', (err && err.status === 401) ? 'Войдите заново, чтобы сохранить порядок в базе' : (err.message || 'Не удалось сохранить порядок'), 'error');
+    return false;
+  }
+}
+
+function moveTeamRowByOffset(memberId, offset) {
+  const team = getDB(TEAM_STORAGE_KEY, defaultTeam);
+  const currIdx = team.findIndex(m => m.id === memberId);
+  if (currIdx === -1) return Promise.resolve(false);
+  const newIdx = currIdx + offset;
+  if (newIdx < 0 || newIdx >= team.length) return Promise.resolve(false);
+  return reorderTeamInList(memberId, team[newIdx].id, offset > 0);
+}
+
 function renderTeamTable() {
   const team = getDB(TEAM_STORAGE_KEY, defaultTeam);
   const tbody = document.getElementById('teamTableBody');
@@ -5405,8 +5527,26 @@ function renderTeamTable() {
       ? `width: 44px; height: 44px; border-radius: 6px; object-fit: cover; object-position: ${objPos}; border: 1px solid rgba(255,255,255,0.15); display: block;` 
       : 'width: 44px; height: 44px; border-radius: 6px; object-fit: contain; padding: 6px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); display: block; opacity: 0.75;';
     return `
-    <tr data-team-id="${id}" onclick="selectTeamMemberForInspection('${id}')" style="cursor: pointer;" title="Кликните для просмотра профиля сотрудника">
-      <td style="color: var(--text-dim); font-family: var(--font-mono);">${idx + 1}</td>
+    <tr class="tr-draggable"
+        data-team-id="${id}"
+        draggable="true"
+        ondragstart="handleTeamRowDragStart(event, '${id}')"
+        ondragover="handleTeamRowDragOver(event, '${id}')"
+        ondragleave="handleTeamRowDragLeave(event)"
+        ondrop="handleTeamRowDrop(event, '${id}')"
+        ondragend="handleTeamRowDragEnd(event)"
+        onclick="selectTeamMemberForInspection('${id}')"
+        style="cursor: pointer;"
+        title="Перетащите строку или используйте стрелки ▲/▼ для изменения порядка">
+      <td style="color: var(--text-dim); font-family: var(--font-mono); white-space: nowrap;">
+        <span class="car-row-drag-handle" title="Зажмите и перетащите" style="display:inline-flex; vertical-align:middle; margin-right:6px;">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="8" cy="6" r="2.2"></circle><circle cx="16" cy="6" r="2.2"></circle>
+            <circle cx="8" cy="12" r="2.2"></circle><circle cx="16" cy="12" r="2.2"></circle>
+            <circle cx="8" cy="18" r="2.2"></circle><circle cx="16" cy="18" r="2.2"></circle>
+          </svg>
+        </span>${idx + 1}
+      </td>
       <td>
         <img src="${photoUrl}" alt="${name}" class="team-member-thumb" loading="lazy" decoding="async" style="${thumbStyle}" onerror="this.src='assets/photos/gtt_shield_2025.svg'">
       </td>
@@ -5415,6 +5555,10 @@ function renderTeamTable() {
       <td>${statusHtml}</td>
       <td>
         <div class="row-actions" onclick="event.stopPropagation()">
+          <div class="row-order-btns">
+            <button type="button" class="btn-slot-arrow" onclick="moveTeamRowByOffset('${id}', -1)" title="Поднять выше" ${idx === 0 ? 'disabled style="opacity:0.25;cursor:not-allowed;"' : ''}>▲</button>
+            <button type="button" class="btn-slot-arrow" onclick="moveTeamRowByOffset('${id}', 1)" title="Опустить ниже" ${idx === team.length - 1 ? 'disabled style="opacity:0.25;cursor:not-allowed;"' : ''}>▼</button>
+          </div>
           <button class="table-btn" onclick="openTeamMemberModal('${id}')">Изменить</button>
           <button class="table-btn delete" onclick="deleteTeamMember('${id}')">Удалить</button>
         </div>
@@ -6450,6 +6594,13 @@ window.handleTeamPhotoPositionChange = handleTeamPhotoPositionChange;
 window.setTeamPhotoPreset = setTeamPhotoPreset;
 window.updateTeamLiveCardPreview = updateTeamLiveCardPreview;
 window.selectTeamMemberForInspection = selectTeamMemberForInspection;
+window.handleTeamRowDragStart = handleTeamRowDragStart;
+window.handleTeamRowDragEnd = handleTeamRowDragEnd;
+window.handleTeamRowDragOver = handleTeamRowDragOver;
+window.handleTeamRowDragLeave = handleTeamRowDragLeave;
+window.handleTeamRowDrop = handleTeamRowDrop;
+window.reorderTeamInList = reorderTeamInList;
+window.moveTeamRowByOffset = moveTeamRowByOffset;
 
 // Records modal & photo exports
 window.openRecordEditModal = openRecordEditModal;

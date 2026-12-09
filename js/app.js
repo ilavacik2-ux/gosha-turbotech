@@ -24,7 +24,7 @@ function escapeJS(str) {
 window.escapeJS = escapeJS;
 
 // Dynamic LocalStorage Invalidation Guard (Ensures fresh 31-car lineup & clears obsolete 11-car caches)
-const GTT_APP_DATA_VERSION = 'v65_kurdalagon_video_sync';
+const GTT_APP_DATA_VERSION = 'v68_specs_restored_clean_font';
 try {
   if (localStorage.getItem('gtt_data_version') !== GTT_APP_DATA_VERSION) {
     localStorage.removeItem('gtt_admin_cars_db');
@@ -194,7 +194,7 @@ let gttProjects = [
       "en": "Mythical Kurdalagon GT-R named after the ancient blacksmith deity. Set a brand new personal best of 7.766 sec at 300.00 km/h on October 26, 2026 at Bykovo Drag Track."
     },
     "specs": {
-      "engine": "4.1L Billet VR38 Race Assembly GTT Spec",
+      "engine": "4.1L Billet VR38 Race Assembly",
       "turbos": "Dual Precision 7275 Billet Gen2",
       "fuel": "VP Racing Ethanol M5",
       "ecu": "Motec M150 Standalone Drag Management",
@@ -273,7 +273,7 @@ let gttProjects = [
       "en": "Official RDRC record holder among Porsche 992 generation piloted by Maria Kutychkina. Verified time 9.167 sec at 236.92 km/h on 1/4 mile (RDRC 2025, pass 528). Custom GTT intercoolers and direct port methanol injection."
     },
     "specs": {
-      "engine": "3.8L Twin-Turbo Boxer-6 GTT Spec",
+      "engine": "3.8L Twin-Turbo Boxer-6",
       "turbos": "GTT Billet High-Flow Turbos",
       "fuel": "100 RON + Methanol Injection",
       "ecu": "Syvecs S7 Plus Standalone Porsche Kit"
@@ -312,7 +312,7 @@ let gttProjects = [
       "en": "Competition BMW M5 G90 built by GoshaTurboTech competing in RDRC. M xDrive AWD system, custom GTT hybrid billet turbos, and reinforced engine internals."
     },
     "specs": {
-      "engine": "4.4L V8 TwinPower Turbo Hybrid Powertrain GTT Spec",
+      "engine": "4.4L V8 TwinPower Turbo Hybrid Powertrain",
       "turbos": "GTT Custom Billet Hybrid Turbos",
       "fuel": "100 RON + Methanol Direct Port Injected",
       "ecu": "GTT Custom Dual ECU & 8HP Transmission Flash",
@@ -582,7 +582,7 @@ let gttProjects = [
       "en": "Iconic white Nissan GT-R R35 MOSES #712. European record holder at Unlim 500+ Greece (Crete) with 7.810 sec pass and personal best 7.526 sec at 304.36 km/h in UAE tests."
     },
     "specs": {
-      "engine": "4.1L Billet Stroker VR38DETT GTT Spec",
+      "engine": "4.1L Billet Stroker VR38DETT",
       "turbos": "Dual Precision Ball-Bearing Race Turbos",
       "fuel": "VP Racing C16 / 100 RON Dual Fuel Map",
       "ecu": "Motec M1 + Custom GTT Drag AWD Logic",
@@ -621,7 +621,7 @@ let gttProjects = [
       "en": "Competition build piloted by Nikolay Korzhov. Russian Record at Moscow Mile (1/2 mile: 13.435 sec at 334.41 km/h) and 8.602 sec 1/4 mile. Vice-champion of SMP RDRC FSL class."
     },
     "specs": {
-      "engine": "4.0L Forged VR38 GTT Spec",
+      "engine": "4.0L Forged VR38",
       "turbos": "Precision Gen2 Billet Race Turbos",
       "fuel": "VP Racing Ethanol Map",
       "transmission": "Dodson Promax Heavy Duty Clutch"
@@ -700,7 +700,7 @@ let gttProjects = [
       "en": "The renowned Midnight Blue Nissan GT-R R35 carrying race #888, competing consistently on RDRC stages. Calibrated GTT launch control algorithms and bulletproof forged 3.8L VR38."
     },
     "specs": {
-      "engine": "3.8L Forged VR38DETT GTT Spec",
+      "engine": "3.8L Forged VR38DETT",
       "turbos": "Dual Garrett G30-900 Turbochargers",
       "cooling": "ETS 4-inch Race Intercooler Kit",
       "ecu": "Syvecs S6+ ECU with GTT Drag Launch Strategy",
@@ -776,7 +776,7 @@ let gttProjects = [
       "en": "Build based on the legendary Alpha 12X package, heavily refined by GTT engineers. Upgraded GR6 transmission and bespoke engine management."
     },
     "specs": {
-      "engine": "4.0L Stroker VR38 GTT Spec",
+      "engine": "4.0L Stroker VR38",
       "turbos": "AMS Alpha 12X Turbo Kit",
       "transmission": "ShepTrans Stage 4 GR6",
       "ecu": "Syvecs S8 Dual ECU"
@@ -1040,7 +1040,7 @@ let gttProjects = [
       "en": "Iconic Porsche 992 Turbo S Puncher driven by Sergey Nikitin. World Category Record at UNLIM FEST 2021: 9.303 sec at 235.83 km/h on 1/4 mile and 14.778 sec at 276.92 km/h on 1/2 mile."
     },
     "specs": {
-      "engine": "3.8L Boxer-6 992 GTT Spec",
+      "engine": "3.8L Boxer-6 992",
       "turbos": "Billet Precision Mirror Turbos",
       "intercooling": "High-Flow Core Package",
       "fuel": "Methanol Multi-Port System"
@@ -1238,7 +1238,7 @@ let gttProjects = [
       "en": "Premium Grand Tourer Continental GT tuned by GTT skunkworks."
     },
     "specs": {
-      "engine": "Twin-Turbo W12 / V8 GTT Spec",
+      "engine": "Twin-Turbo W12 / V8",
       "tuning": "Stage 2 Performance Kit"
     },
     "sort_order": 102,
@@ -1264,23 +1264,23 @@ let gttProjects = [
     "topSpeed": "300+ км/ч",
     "badge": {
       "ru": "GT3 RS «McQueen»",
-      "en": "Track-Day Spec McQueen"
+      "en": "GT3 RS «McQueen»"
     },
-    "img": "assets/cars/porsche_911_gt3rs_mcqueen_front.webp",
-    "fallbackImg": "assets/cars/porsche_911_gt3rs_mcqueen_front_wide.webp",
+    "img": "assets/cars/porsche_911_gt3rs_mcqueen_front_wide.webp",
+    "fallbackImg": "assets/cars/porsche_911_gt3rs_mcqueen_front.webp",
     "isPhoto": true,
     "isClassified": false,
     "objectPosition": "center 55%",
     "videoSrc": "",
     "desc": {
-      "ru": "Атмосферный трековый шедевр Porsche 911 GT3 RS в эксклюзивной стилистике «Молния Маккуин». Высокоточные настройки шасси, выхлопная трасса Inconel и трековая телеметрия.",
+      "ru": "Атмосферный трековый шедевр Porsche 911 GT3 RS в эксклюзивной стилистике «McQueen». Высокоточные настройки шасси, выхлопная трасса Inconel и трековая телеметрия.",
       "en": "Naturally aspirated track weapon 911 GT3 RS in iconic McQueen livery."
     },
     "specs": {
       "engine": "4.0L Flat-6 Naturally Aspirated",
       "exhaust": "Inconel Race System"
     },
-    "sort_order": 103,
+    "sort_order": 10,
     "category": "street",
     "is_published": 1,
     "isPublished": true,
@@ -1371,6 +1371,7 @@ const i18n = {
     partners_subtitle: "Ведущие мировые бренды автоспорта, компонентов трансмиссии, турбонаддува и смазочных материалов, с которыми побеждает GoshaTurboTech.",
     // Records
     records_tag: "03 // ЗАЛ СЛАВЫ И РЕКОРДЫ",
+    records_eyebrow: "// ТЕЛЕМЕТРИЯ И РЕКОРДЫ RDRC — ХРОНИКА ПОБЕД",
     records_title: "Мировые рекорды и победы RDRC",
     records_subtitle: "Более 15 лет непрерывных побед на дистанциях 402 м, 804 м и 1000 м.",
     records_stream_label: "GTT RECORD STREAM",
@@ -1428,7 +1429,7 @@ const i18n = {
     team_badge: "ATELIER CREW // 35+ СПЕЦИАЛИСТОВ",
     team_tag: "04 // КОМАНДА И ПИЛОТЫ",
     team_title: "Команда инженеров GoshaTurboTech",
-    team_subtitle: "Команда из 36 специалистов кует рекорды на дрэг-стрипе RDRC и в ателье: мотористы, телеметристы, диагносты, мастера шасси и пилоты.",
+    team_subtitle: "Люди, которые куют рекорды на дрэг-стрипе RDRC и в стенах ателье.",
     team_pill_all: "Все специалисты (35+)",
     team_pill_mgmt: "Руководство &amp; Тюнинг",
     team_pill_eng: "Инженеры &amp; Мотористы",
@@ -1604,6 +1605,7 @@ const i18n = {
     partners_subtitle: "World-leading motorsport brands, transmission components, turbochargers and racing lubricants powering GoshaTurboTech victories.",
     // Records
     records_tag: "03 // HALL OF FAME",
+    records_eyebrow: "// RDRC TELEMETRY & RECORDS — CHRONICLE OF VICTORIES",
     records_title: "World Records & RDRC Victories",
     records_subtitle: "Over 15 years of uninterrupted victories across 1/4 mile, 1/2 mile and 1000 m.",
     records_stream_label: "GTT RECORD STREAM",
@@ -1661,7 +1663,7 @@ const i18n = {
     team_badge: "ATELIER CREW // 35+ SPECIALISTS",
     team_tag: "04 // RACING CREW & PILOTS",
     team_title: "GoshaTurboTech Engineering Crew",
-    team_subtitle: "36 specialists forge records on the RDRC drag strip and in the atelier: engine builders, telemetrists, diagnosticians, chassis fabricators and pilots.",
+    team_subtitle: "The people forging records on the RDRC drag strip and inside the atelier.",
     team_pill_all: "All Specialists (35+)",
     team_pill_mgmt: "Management &amp; Tuning",
     team_pill_eng: "Engineers &amp; Engine Builders",
@@ -1779,6 +1781,9 @@ window.setLanguage = function(lang) {
   if (typeof applyCustomHeroTelemetry === 'function') {
     applyCustomHeroTelemetry();
   }
+  if (typeof triggerHeroReveal === 'function') {
+    triggerHeroReveal();
+  }
 
   // Update founder photo caption according to new language
   if (typeof updateFounderPhoto === 'function') {
@@ -1831,6 +1836,9 @@ window.addEventListener('touchmove', function(e) {
 // Document Ready Initialization
 document.addEventListener('DOMContentLoaded', () => {
   window.scrollTo(0, 0);
+  if (typeof initHeroReveal === 'function') {
+    initHeroReveal();
+  }
   initPreloader();
   renderGarageGrid('all');
   updateFilterPillsCounts();
@@ -2127,6 +2135,9 @@ function applyCarsData(carList) {
   const activeFilter = document.querySelector('#carsFilterPills .filter-pill.active')?.getAttribute('data-filter') || 'all';
   renderGarageGrid(activeFilter);
   updateFilterPillsCounts();
+  if (cachedRecordsData && typeof renderRecordsEditorial === 'function') {
+    renderRecordsEditorial(cachedRecordsData, true);
+  }
 }
 
 function updateFilterPillsCounts() {
@@ -2176,7 +2187,7 @@ function sanitizeTeamMemberApp(m) {
   return m;
 }
 
-const TEAM_DATA_CACHE_VERSION = '20261201-team-order-v2';
+const TEAM_DATA_CACHE_VERSION = '20261209-team-order-v2';
 
 async function syncTeamFromAPI() {
   let hasValidLocal = false;
@@ -2781,19 +2792,78 @@ const motoTranslationsEn = {
   }
 };
 
-function renderMotoGrid(motoList) {
-  const container = document.getElementById('motoCardsGrid');
-  if (!container) return;
+let cachedMotoBanners = null;
+let activeMotoSlideIdx = 0;
+let activeMotoSlideId = '__flagship__';
+
+function parseMotoBulletToStat(rawBullet, idx, isEn) {
+  const text = String(rawBullet || '').trim();
+  if (!text) return null;
+
+  // Format: "212 л.с. // 14 500 об/мин" or "212 HP • 14,500 RPM"
+  const splitMatch = text.match(/^(.+?)\s*(?:\/\/|•|\|)\s*(.+)$/);
+  if (splitMatch) {
+    const left = splitMatch[1].trim();
+    const right = splitMatch[2].trim();
+    const unitMatch = left.match(/^([\d.,+\-\s()]+)\s*(л\.с\.|HP|кг|KG|см³|cc|об\/мин|RPM|нм|Nm)$/i);
+    if (unitMatch) {
+      return { val: unitMatch[1].trim(), unit: unitMatch[2].toUpperCase(), label: right, isTextOnly: false };
+    }
+    return { val: left, unit: '', label: right, isTextOnly: left.length > 14 };
+  }
+
+  // Format: "Сухой вес 170 кг"
+  const trailingMetric = text.match(/^(.+?)\s+([\d.,]+)\s*(кг|KG|л\.с\.|HP)$/i);
+  if (trailingMetric) {
+    return { val: trailingMetric[2].trim(), unit: trailingMetric[3].toUpperCase(), label: trailingMetric[1].trim(), isTextOnly: false };
+  }
+
+  // Format: "203 л.с. (213 л.с. с Ram-Air)"
+  const leadingMetric = text.match(/^([\d.,+]+)\s*(л\.с\.|HP|кг|KG|см³|cc)\s*\((.+)\)$/i);
+  if (leadingMetric) {
+    return { val: leadingMetric[1].trim(), unit: leadingMetric[2].toUpperCase(), label: leadingMetric[3].trim(), isTextOnly: false };
+  }
+
+  return {
+    val: text,
+    unit: '',
+    label: isEn ? `SPEC 0${idx + 1}` : `ПАРАМЕТР 0${idx + 1}`,
+    isTextOnly: true
+  };
+}
+
+function buildMotoSlides(motoList) {
+  const isEn = (typeof currentLang !== 'undefined' && currentLang === 'en');
+  const b1 = (cachedMotoBanners && cachedMotoBanners.banner1) || {};
+  const b2 = (cachedMotoBanners && cachedMotoBanners.banner2) || {};
+
+  const flagshipSlide = {
+    id: '__flagship__',
+    isFlagship: true,
+    code: isEn ? 'GTT MOTO FLEET // 200+ HP' : 'GTT MOTO FLEET // 200+ HP',
+    shortTag: isEn ? 'FLAGSHIP' : 'ФЛАГМАН',
+    title: 'BMW M1000RR M-Performance',
+    desc: isEn
+      ? "Gosha's personal race-prepped BMW M1000RR M-Performance superbike. Complete motorsport ECU calibrations, factory rev limiter removal, custom handcrafted titanium exhaust, and autoclave dry carbon fiber."
+      : 'Личный боевой супербайк Гоши BMW M1000RR M-Performance. Полный цикл спортивной калибровки ECU, снятие заводских лимитов, титановые выхлопные трассы ручной сварки и сухой автоклавный карбон.',
+    img: b1.img || 'assets/moto/bmw_m1000rr_cafe.jpg',
+    img2: b2.img || 'assets/moto/gtt_superbikes_trio_night.jpg',
+    objectPosition: b1.object_position || b1.objectPosition || 'center 78%',
+    objectPosition2: b2.object_position || b2.objectPosition || 'center 66%',
+    stats: [
+      { val: '212', unit: 'HP', label: isEn ? '14,500 RPM • ShiftCam Engine' : '14 500 RPM • Двигатель ShiftCam', isTextOnly: false },
+      { val: '168', unit: 'KG', label: isEn ? 'Superbike Dry Weight' : 'Сухой вес супербайка', isTextOnly: false },
+      { val: '16.3', unit: 'KG', label: isEn ? 'M-Winglets Downforce' : 'Прижимная сила M-Winglets', isTextOnly: false },
+      { val: 'AKRAPOVIČ', unit: '', label: 'Full Titanium Race Exhaust', isTextOnly: false }
+    ]
+  };
 
   const rawList = Array.isArray(motoList) ? motoList : defaultMotoList;
-  const list = rawList;
-  const activeMoto = list
+  const activeMoto = rawList
     .filter(m => m.is_active === 1 || m.is_active === true || m.is_active === '1' || m.is_active === undefined)
-    .sort((a, b) => (parseInt(a.sort_order || 0) - parseInt(b.sort_order || 0)));
+    .sort((a, b) => (parseInt(a.sort_order || 0, 10) - parseInt(b.sort_order || 0, 10)));
 
-  const isEn = (typeof currentLang !== 'undefined' && currentLang === 'en');
-
-  container.innerHTML = activeMoto.map((m, idx) => {
+  const bikeSlides = activeMoto.map((m, idx) => {
     let title = m.title || '';
     let code = m.code || 'GTT // MOTO';
     let desc = m.desc || '';
@@ -2802,7 +2872,6 @@ function renderMotoGrid(motoList) {
       .map(b => b.trim())
       .filter(Boolean);
 
-    // Apply translations if English
     if (isEn) {
       const en = motoTranslationsEn[m.id];
       if (en) {
@@ -2817,7 +2886,6 @@ function renderMotoGrid(motoList) {
       }
     }
 
-    // Clean up code badge
     let cleanCode = code;
     if (code.includes('STAGE')) {
       cleanCode = 'STAGE 1 / 2 • ECU';
@@ -2827,45 +2895,208 @@ function renderMotoGrid(motoList) {
       cleanCode = isEn ? 'BESPOKE & CARBON' : 'BESPOKE & КАРБОН';
     }
 
-    const bulletsHtml = bullets.map(b => `
-      <div class="moto-spec-item">
-        <span class="spec-bullet">—</span>
-        <span class="spec-label">${escapeHtml(b)}</span>
+    const shortTag = (cleanCode.split('//')[0] || cleanCode).trim();
+    const stats = bullets
+      .slice(0, 4)
+      .map((b, bIdx) => parseMotoBulletToStat(b, bIdx, isEn))
+      .filter(Boolean);
+
+    if (stats.length === 0) {
+      stats.push({
+        val: 'GTT MOTO',
+        unit: '',
+        label: isEn ? 'Track & Street Calibration' : 'Спортивная калибровка GTT',
+        isTextOnly: false
+      });
+    }
+
+    return {
+      id: m.id || `moto_${idx}`,
+      isFlagship: false,
+      code: cleanCode,
+      shortTag,
+      title,
+      desc,
+      img: (m.img && String(m.img).trim()) ? String(m.img).trim() : '',
+      img2: '',
+      objectPosition: m.object_position || m.objectPosition || 'center 50%',
+      objectPosition2: 'center 50%',
+      stats
+    };
+  });
+
+  return [flagshipSlide, ...bikeSlides];
+}
+
+function renderMotoStageSlide(slide, index, total, animate) {
+  const isEn = (typeof currentLang !== 'undefined' && currentLang === 'en');
+  const stageEl = document.getElementById('motoStage');
+  const mediaEl = document.getElementById('motoStageMedia');
+  const badgeEl = document.getElementById('motoStageBadge');
+  const titleEl = document.getElementById('motoHeroTitle');
+  const descEl = document.getElementById('motoHeroDesc');
+  const specsEl = document.getElementById('motoBannerSpecs');
+  const counterPill = document.getElementById('motoStageCounterPill');
+  const counterText = document.getElementById('motoStageCounterText');
+  const arrowsEl = document.getElementById('motoStageArrows');
+
+  if (!stageEl || !mediaEl) return;
+
+  if (animate) {
+    stageEl.classList.remove('moto-stage--switching');
+    void stageEl.offsetWidth;
+    stageEl.classList.add('moto-stage--switching');
+  }
+
+  const counterLabel = `${String(index + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+  if (counterPill && counterText) {
+    counterText.textContent = counterLabel;
+    counterPill.hidden = total <= 1;
+  }
+  if (arrowsEl) {
+    arrowsEl.hidden = total <= 1;
+  }
+
+  mediaEl.classList.remove('moto-stage-media--diptych', 'moto-stage-media--single', 'moto-stage-media--empty');
+
+  const counterHtml = `<div class="moto-stage-counter-pill" id="motoStageCounterPill"${total <= 1 ? ' hidden' : ''}><span id="motoStageCounterText">${counterLabel}</span></div>`;
+
+  if (slide.isFlagship && slide.img && slide.img2) {
+    mediaEl.classList.add('moto-stage-media--diptych');
+    mediaEl.innerHTML = `
+      <div class="moto-stage-photo-wrap" data-moto-lightbox-src="${escapeHtml(slide.img)}" data-moto-lightbox-title="${escapeHtml(slide.title)}">
+        <img decoding="async" src="${escapeHtml(slide.img)}" alt="${escapeHtml(slide.title)}" class="moto-stage-img" id="motoHeroImg1" style="object-position: ${escapeHtml(slide.objectPosition)} !important;">
+      </div>
+      <div class="moto-stage-photo-wrap" data-moto-lightbox-src="${escapeHtml(slide.img2)}" data-moto-lightbox-title="${escapeHtml(slide.title)} — GTT Fleet">
+        <img decoding="async" src="${escapeHtml(slide.img2)}" alt="${escapeHtml(slide.title)} Fleet" class="moto-stage-img" id="motoHeroImg2" style="object-position: ${escapeHtml(slide.objectPosition2)} !important;">
+      </div>
+      ${counterHtml}
+    `;
+  } else if (slide.img) {
+    mediaEl.classList.add('moto-stage-media--single');
+    mediaEl.innerHTML = `
+      <div class="moto-stage-photo-wrap" data-moto-lightbox-src="${escapeHtml(slide.img)}" data-moto-lightbox-title="${escapeHtml(slide.title)}">
+        <img decoding="async" src="${escapeHtml(slide.img)}" alt="${escapeHtml(slide.title)}" class="moto-stage-img" id="motoHeroImg1" style="object-position: ${escapeHtml(slide.objectPosition)} !important;">
+      </div>
+      ${counterHtml}
+    `;
+  } else {
+    mediaEl.classList.add('moto-stage-media--empty');
+    mediaEl.innerHTML = `
+      <div class="moto-stage-placeholder">
+        <span class="moto-placeholder-code">${escapeHtml(slide.code)}</span>
+        <span class="moto-placeholder-title">${escapeHtml(slide.title)}</span>
+        <span class="moto-placeholder-note">${isEn ? 'PHOTO SHOOT IN PROGRESS // MOSCOW GTT' : 'СЪЁМКА В ПРОЦЕССЕ // GTT MOTO MOSCOW'}</span>
+      </div>
+      ${counterHtml}
+    `;
+  }
+
+  mediaEl.querySelectorAll('.moto-stage-photo-wrap[data-moto-lightbox-src]').forEach(wrap => {
+    wrap.addEventListener('click', () => {
+      const src = wrap.getAttribute('data-moto-lightbox-src');
+      const cap = wrap.getAttribute('data-moto-lightbox-title') || slide.title;
+      if (src && typeof openGalleryLightbox === 'function') {
+        openGalleryLightbox(src, cap);
+      }
+    });
+  });
+
+  if (badgeEl) badgeEl.textContent = slide.code;
+  if (titleEl) titleEl.textContent = slide.title;
+  if (descEl) descEl.textContent = slide.desc;
+
+  if (specsEl) {
+    specsEl.innerHTML = slide.stats.map(st => `
+      <div class="moto-spec-stat-card">
+        <span class="m-stat-val${st.isTextOnly ? ' m-stat-val--text' : ''}">${escapeHtml(st.val)}${st.unit ? ` <small>${escapeHtml(st.unit)}</small>` : ''}</span>
+        <span class="m-stat-lbl">${escapeHtml(st.label)}</span>
       </div>
     `).join('');
+  }
+}
 
-    const objPos = m.object_position || m.objectPosition || 'center 50%';
-    const hasPhoto = Boolean(m.img && String(m.img).trim());
-    const photoHtml = hasPhoto ? `
-        <div class="moto-card-photo-media">
-          <img src="${escapeHtml(String(m.img).trim())}" alt="${escapeHtml(title)}" style="object-position: ${objPos} !important;" loading="lazy">
-        </div>
-      ` : `
-        <!-- Teaser Media Placeholder (Photos coming soon) -->
-        <div class="moto-card-teaser-media">
-          <div class="moto-teaser-glow-orbit"></div>
-          <div class="moto-teaser-icon-wrap">
-            <span class="moto-teaser-radar"></span>
-          </div>
-          <span class="moto-card-teaser-status">${isEn ? 'MOSCOW FLEET' : 'МОСКВА // GTT FLEET'}</span>
-        </div>
-      `;
+function renderMotoFleetGrid(bikeSlides) {
+  const fleetWrap = document.getElementById('motoFleetWrap');
+  const fleetGrid = document.getElementById('motoFleetGrid');
+  const barTitle = document.getElementById('motoFleetBarTitle');
+  const barCount = document.getElementById('motoFleetBarCount');
+  if (!fleetWrap || !fleetGrid) return;
+
+  const isEn = (typeof currentLang !== 'undefined' && currentLang === 'en');
+  if (barTitle) barTitle.textContent = isEn ? 'GTT Superbike Fleet' : 'Мотопарк GTT';
+
+  if (!Array.isArray(bikeSlides) || bikeSlides.length === 0) {
+    fleetWrap.hidden = true;
+    fleetGrid.innerHTML = '';
+    if (barCount) barCount.textContent = '0';
+    return;
+  }
+
+  fleetWrap.hidden = false;
+  if (barCount) barCount.textContent = String(bikeSlides.length);
+  const cols = Math.min(4, Math.max(1, bikeSlides.length));
+  fleetGrid.setAttribute('data-cols', String(cols));
+
+  fleetGrid.innerHTML = bikeSlides.map((s) => {
+    const specs = (s.stats || []).slice(0, 2);
+    const mediaHtml = s.img
+      ? `<img decoding="async" loading="lazy" src="${escapeHtml(withLocalAssetVersion(s.img))}" alt="${escapeHtml(s.title)}" class="moto-fleet-card-img" style="object-position: ${escapeHtml(s.objectPosition)} !important;">`
+      : `
+        <div class="moto-fleet-card-placeholder">
+          <img src="assets/photos/gtt_shield_2025.svg" alt="" class="moto-fleet-card-shield" aria-hidden="true">
+          <span>${isEn ? 'PHOTO COMING SOON' : 'ФОТО В ПРОЦЕССЕ'}</span>
+        </div>`;
+
+    const specsHtml = specs.length
+      ? `
+        <div class="moto-fleet-card-specs">
+          ${specs.map(st => `
+            <div class="moto-fleet-spec-cell">
+              <span class="moto-fleet-spec-lbl">${escapeHtml(st.label)}</span>
+              <span class="moto-fleet-spec-val">${escapeHtml(st.val)}${st.unit ? `<span class="moto-fleet-spec-unit">${escapeHtml(st.unit)}</span>` : ''}</span>
+            </div>
+          `).join('')}
+        </div>`
+      : '';
+
+    const safeImg = s.img ? escapeJS(withLocalAssetVersion(s.img)) : '';
+    const safeCap = escapeJS(`${s.title}${s.desc ? ' — ' + s.desc : ''}`);
+    const clickAttr = safeImg
+      ? `onclick="if(typeof openGalleryLightbox==='function') openGalleryLightbox('${safeImg}', '${safeCap}', true);"`
+      : '';
 
     return `
-      <div class="moto-card" data-moto-id="${escapeHtml(m.id || '')}">
-        ${photoHtml}
-        <div class="moto-card-header">
-          <span class="moto-card-num">0${idx + 1}</span>
-          <span class="moto-card-pill">${escapeHtml(cleanCode)}</span>
+      <article class="moto-fleet-card${safeImg ? ' is-clickable' : ''}" ${clickAttr}>
+        <div class="moto-fleet-card-media">
+          ${mediaHtml}
         </div>
-        <h3 class="moto-card-title">${escapeHtml(title)}</h3>
-        <p class="moto-card-desc">${escapeHtml(desc)}</p>
-        <div class="moto-spec-strip">
-          ${bulletsHtml}
+        <div class="moto-fleet-card-info">
+          <div class="moto-fleet-card-head">
+            <span class="moto-fleet-card-tag">${escapeHtml(s.shortTag)}</span>
+            <h3 class="moto-fleet-card-title">${escapeHtml(s.title)}</h3>
+          </div>
+          ${specsHtml}
         </div>
-      </div>
+      </article>
     `;
   }).join('');
+}
+
+window.selectMotoSlide = function() {};
+window.stepMotoSlide = function() {};
+
+function renderMotoGrid(motoList) {
+  if (Array.isArray(motoList)) {
+    cachedMotoData = motoList;
+  }
+  const slides = buildMotoSlides(cachedMotoData || defaultMotoList);
+  if (!slides.length) return;
+
+  // Flagship always occupies the main diptych stage; active bikes render in the grid below
+  renderMotoStageSlide(slides[0], 0, 1, false);
+  renderMotoFleetGrid(slides.slice(1));
+
   if (typeof refreshRevealObserver === 'function') refreshRevealObserver();
 }
 
@@ -2888,26 +3119,8 @@ async function syncMotoFromAPI() {
 
 function applyMotoBanners(data) {
   if (!data) return;
-  const b1 = data.banner1 || {};
-  const b2 = data.banner2 || {};
-  const img1 = document.getElementById('motoHeroImg1');
-  const badge1 = document.getElementById('motoHeroBadge1');
-  const img2 = document.getElementById('motoHeroImg2');
-  const badge2 = document.getElementById('motoHeroBadge2');
-
-  if (img1 && b1.img) {
-    img1.src = b1.img;
-    const pos1 = b1.object_position || b1.objectPosition || 'center 50%';
-    img1.style.setProperty('object-position', pos1, 'important');
-  }
-  if (badge1 && b1.badge) badge1.textContent = b1.badge;
-
-  if (img2 && b2.img) {
-    img2.src = b2.img;
-    const pos2 = b2.object_position || b2.objectPosition || 'center 50%';
-    img2.style.setProperty('object-position', pos2, 'important');
-  }
-  if (badge2 && b2.badge) badge2.textContent = b2.badge;
+  cachedMotoBanners = data;
+  renderMotoGrid(cachedMotoData || defaultMotoList);
 }
 
 async function syncMotoBannersFromAPI() {
@@ -3196,442 +3409,481 @@ function renderGalleryTrack(items) {
 let cachedRecordsData = null;
 
 // ============================================================================
-// GOSHA TURBOTECH: ULTRA-SMOOTH EDITORIAL RECORDS GALLERY ENGINE
-// Continuous 60fps Silk Glide, Hover Freeze, Smart Spring Step & Touch Physics
+// GOSHA TURBOTECH: RDRC TIMING BOARD + LIVE CAR STAGE
+// Ranked telemetry leaderboard with instant hover/click live preview
 // ============================================================================
 
-let recordsOffset = 0;
-let recordsIsPaused = false;
-let recordsIsDragging = false;
-let recordsIsManualSliding = false;
-let recordsRafId = null;
-let recordsResumeTimeout = null;
-let recordsHalfWidth = 0;
-const RECORDS_TICKER_SPEED = 0.72; // ~43px/sec - elegant, comfortable, readable pace
+const RECORD_TO_CAR_ID = {
+  rec_moses: 'moses',
+  rec_draco: 'draco_promod',
+  rec_kurdalagon: 'gtr_kurdalagon',
+  rec_rokot: 'r8_rokot',
+  rec_bezzubik: 'bezzubik',
+  rec_zelenka: 'zelenka',
+  rec_lucifer: 'gtr_lucifer',
+  rec_korzhik: 'gtr_korzhik',
+  rec_projects_05: 'gtr_baloo',
+  rec_tonystark: 'tonystark',
+  rec_projects_51: 'audi_zlayazaya',
+  rec_gtt1200: 'porsche_991_1200',
+  rec_imba: 'porsche_911_imba',
+  rec_puncher: 'porsche_992_puncher',
+  rec_projects_15: 'porsche_991_felix',
+  rec_projects_14: 'mercedes_e63',
+  rec_projects_12: 'dodge_demon',
+  rec_projects_22: 'lambo_spyder_800',
+  rec_projects_35: 'bmw_m5',
+  rec_projects_36: 'bmw_m7_gtt',
+  rec_projects_50: 'volga_kgb'
+};
 
-function getRecordStep(track) {
-  const cardEl = track ? track.querySelector('.record-item') : null;
-  const cardWidth = cardEl ? cardEl.offsetWidth : (window.innerWidth <= 820 ? 300 : 360);
-  const gap = window.innerWidth <= 820 ? 16 : 24;
-  return cardWidth + gap;
-}
+const recordsBoardState = {
+  boardList: [],
+  allList: [],
+  activeIdx: 0,
+  isExpanded: false
+};
 
-function updateRecordsHalfWidth() {
-  const track = document.getElementById('recordsCarouselTrack');
-  if (!track) return;
-  recordsHalfWidth = track.scrollWidth / 2;
-}
+const RECORDS_COLLAPSED_COUNT = 8;
 
-function wrapRecordsOffset() {
-  if (recordsHalfWidth <= 50) updateRecordsHalfWidth();
-  if (recordsHalfWidth <= 50) return;
-  while (recordsOffset <= -recordsHalfWidth) {
-    recordsOffset += recordsHalfWidth;
+function findCarForRecord(rec) {
+  if (!rec || !Array.isArray(gttProjects) || gttProjects.length === 0) return null;
+  const isPublishedCar = (c) => c && c.is_published !== 0 && c.is_published !== false && c.isPublished !== false;
+
+  const mappedId = RECORD_TO_CAR_ID[rec.id];
+  if (mappedId) {
+    const exact = gttProjects.find(c => c.id === mappedId && isPublishedCar(c));
+    if (exact) return exact;
   }
-  while (recordsOffset > 0) {
-    recordsOffset -= recordsHalfWidth;
-  }
-}
-
-function startRecordsContinuousMotion() {
-  const track = document.getElementById('recordsCarouselTrack');
-  if (!track) return;
-
-  if (recordsRafId) {
-    cancelAnimationFrame(recordsRafId);
-    recordsRafId = null;
-  }
-
-  updateRecordsHalfWidth();
-
-  function tick() {
-    if (!recordsIsPaused && !recordsIsDragging && !recordsIsManualSliding && recordsHalfWidth > 50) {
-      recordsOffset -= RECORDS_TICKER_SPEED;
-      wrapRecordsOffset();
-      track.style.transform = `translate3d(${recordsOffset}px, 0, 0)`;
-    }
-    recordsRafId = requestAnimationFrame(tick);
-  }
-
-  recordsRafId = requestAnimationFrame(tick);
-}
-
-window.handleRecordImgLoad = function(img) {
-  if (!img) return;
-  const wrapper = img.closest ? img.closest('.record-photo-wrapper') : img.parentElement;
-  if (wrapper) wrapper.classList.add('is-img-loaded');
-  if (!img.naturalWidth || !img.naturalHeight) return;
-  updateRecordsHalfWidth();
-  if (!img.getAttribute('data-custom-pos')) {
-    const src = (img.currentSrc || img.src || '').toLowerCase();
-    if (src.includes('lucifer')) {
-      img.style.objectPosition = '55% 65%';
-    } else if (src.includes('zelenka')) {
-      img.style.objectPosition = '32% 60%';
-    } else if (src.includes('draco')) {
-      img.style.objectPosition = 'center 65%';
-    } else if (src.includes('audi_r8') || src.includes('rokot')) {
-      img.style.objectPosition = 'center 68%';
-    } else if (img.naturalHeight > img.naturalWidth) {
-      img.style.objectPosition = 'center 68%';
+  const title = (rec.car || '').toLowerCase();
+  if (!title) return null;
+  const keywords = [
+    'moses', 'draco', 'kurdalagon', 'rokot', 'bezzubik', 'зеленка', 'zelenka',
+    'lucifer', 'korzhik', 'baloo', 'tonystark', 'tony stark', 'zlayazaya', 'злая зая',
+    'imba', 'puncher', 'demon мегон', 'demon 170', 'gtt-800 spyder', 'm5 g90', 'gtt-1200',
+    'felix ferro', 'bmw m7', 'волга', 'e63'
+  ];
+  for (const kw of keywords) {
+    if (title.includes(kw)) {
+      const match = gttProjects.find(c => {
+        if (!isPublishedCar(c)) return false;
+        const ru = (c.name && c.name.ru ? c.name.ru : (c.name || '')).toLowerCase();
+        const en = (c.name && c.name.en ? c.name.en : '').toLowerCase();
+        return ru.includes(kw) || en.includes(kw) || c.id.toLowerCase().includes(kw.replace(/\s+/g, ''));
+      });
+      if (match) return match;
     }
   }
+  return null;
+}
+
+function parseRecordTelemetry(rec) {
+  const telemetry = (rec && rec.telemetry) ? rec.telemetry : '';
+  const time = telemetry.match(/([\d.,]+)\s*(?:сек|sec|с(?=\s|$))/i)?.[1] || '';
+  const speed = telemetry.match(/([\d.,]+)\s*(?:км\/ч|km\/h)/i)?.[1] || '';
+  return { time, speed, telemetry };
+}
+
+function getRecordObjectPosition(rec) {
+  const custom = rec && (rec.object_position || rec.objectPosition);
+  if (custom) return custom;
+  const src = ((rec && rec.img) || '').toLowerCase();
+  if (src.includes('imba')) return 'center 75%';
+  if (src.includes('lucifer')) return '55% 65%';
+  if (src.includes('zelenka')) return '32% 60%';
+  if (src.includes('draco')) return 'center 65%';
+  if (src.includes('audi_r8') || src.includes('rokot')) return 'center 68%';
+  if (src.includes('dodge_burnout')) return 'center 60%';
+  if (src.includes('bmw_m5_rdrc')) return 'center 60%';
+  if (src.includes('bmw_m5_paddock')) return 'center 55%';
+  if (src.includes('bmw_m7_gtt')) return 'center 68%';
+  if (src.includes('bmw_m4_g82')) return 'center 62%';
+  if (src.includes('porsche_991_felix')) return 'center 62%';
+  return 'center center';
+}
+
+function buildRecordSpecsLine(rec, car, isEn) {
+  if (car && car.specs && typeof car.specs === 'object') {
+    const vals = Object.values(car.specs).filter(Boolean).slice(0, 3);
+    if (vals.length > 0) return vals.join(' · ');
+  }
+  if (car && car.hp) {
+    return `${car.hp} · ${isEn ? 'GTT Motorsport Setup' : 'Калибровка GTT Motorsport'}`;
+  }
+  if (rec && rec.desc) return rec.desc;
+  return isEn ? 'Built and calibrated by GoshaTurboTech' : 'Сборка и настройка GoshaTurboTech';
+}
+
+function renderRecordPreviewHtml(idx) {
+  const list = recordsBoardState.boardList;
+  const rec = list[idx];
+  if (!rec) return '';
+
+  const isEn = currentLang === 'en';
+  const car = findCarForRecord(rec);
+  const { time, speed, telemetry } = parseRecordTelemetry(rec);
+  const pos = getRecordObjectPosition(rec);
+  const hasImg = Boolean(rec.img);
+  const specsLine = buildRecordSpecsLine(rec, car, isEn);
+  const hasVideo = Boolean(car && (car.videoSrc || car.video_src || car.youtubeId));
+  const timeUnit = isEn ? 'sec' : 'сек';
+  const speedUnit = isEn ? 'km/h' : 'км/ч';
+  const rankStr = String(idx + 1).padStart(2, '0');
+  const statsSummary = [
+    time ? `${time} ${timeUnit}` : '',
+    speed ? `${speed} ${speedUnit}` : ''
+  ].filter(Boolean).join(' · ');
+  const metaLine = [
+    statsSummary || telemetry,
+    rec.year || ''
+  ].filter(Boolean).join(' · ');
+
+  const topStageHtml = hasImg
+    ? `
+    <div class="records-preview-img-wrap" onclick="openRecordShowcaseDetail(${idx})" role="button" tabindex="0" aria-label="${escapeHtml(rec.car || '')}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openRecordShowcaseDetail(${idx});}">
+      <img src="${escapeHtml(withLocalAssetVersion(rec.img))}"
+           alt="${escapeHtml(rec.car || '')}"
+           class="records-preview-img"
+           style="object-position: ${escapeHtml(pos)};"
+           onerror="this.onerror=null; this.classList.add('is-placeholder'); this.src='assets/photos/gtt_shield_2025.svg';">
+    </div>`
+    : `
+    <div class="records-preview-protocol">
+      <img src="assets/photos/gtt_shield_2025.svg" alt="" class="records-protocol-watermark" aria-hidden="true">
+      <div class="records-protocol-tag">${isEn ? 'Official RDRC Timing Log' : 'Официальный протокол RDRC'}</div>
+      <h3 class="records-protocol-name">${escapeHtml(rec.car || '')}</h3>
+      <div class="records-protocol-metrics">
+        ${time ? `
+        <div>
+          <div class="records-protocol-val is-time">${escapeHtml(time)}<span>${timeUnit}</span></div>
+          <div class="records-protocol-lbl">${isEn ? '1/4 Mile Elapsed Time' : 'Время 1/4 мили'}</div>
+        </div>` : ''}
+        ${speed ? `
+        <div>
+          <div class="records-protocol-val is-speed">${escapeHtml(speed)}<span>${speedUnit}</span></div>
+          <div class="records-protocol-lbl">${isEn ? 'Trap Speed' : 'Скорость на финише'}</div>
+        </div>` : ''}
+      </div>
+    </div>`;
+
+  return `
+    ${topStageHtml}
+    <div class="records-preview-panel">
+      <div class="records-preview-copy">
+        <div class="records-preview-meta">${escapeHtml(metaLine)}</div>
+        <h3 class="records-preview-title">${escapeHtml(rec.car || '')}</h3>
+        <div class="records-preview-specs">${escapeHtml(specsLine)}</div>
+      </div>
+      <div class="records-preview-actions">
+        ${(car || hasImg) ? `
+        <button type="button" class="records-btn-passport" onclick="openRecordShowcaseDetail(${idx})">
+          ${car ? (isEn ? 'Passport' : 'Паспорт проекта') : (isEn ? 'Enlarge' : 'Открыть фото')}
+        </button>` : ''}
+        ${hasVideo ? `
+        <button type="button" class="records-btn-video" onclick="openRecordShowcaseVideo(${idx})">
+          <span>▶</span> ${isEn ? 'Video' : 'Видео'}
+        </button>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+let recordsAutoRafId = null;
+let recordsLastFrameTs = 0;
+let recordsSubpixelAcc = 0;
+let recordsScrollResumeAt = 0;
+let recordsProgrammaticScroll = false;
+
+function stopRecordsAutoSync() {
+  if (recordsAutoRafId) {
+    cancelAnimationFrame(recordsAutoRafId);
+    recordsAutoRafId = null;
+  }
+  recordsLastFrameTs = 0;
+  recordsSubpixelAcc = 0;
+}
+
+function wrapRecordsMarqueeScroll(rowsEl) {
+  const trackEl = rowsEl ? rowsEl.querySelector('.records-board-marquee-track') : null;
+  if (!trackEl) return 0;
+  const halfHeight = trackEl.scrollHeight / 2;
+  if (halfHeight <= 0) return 0;
+
+  if (rowsEl.scrollTop >= halfHeight) {
+    recordsProgrammaticScroll = true;
+    rowsEl.scrollTop -= halfHeight;
+    recordsProgrammaticScroll = false;
+  } else if (rowsEl.scrollTop <= 0) {
+    recordsProgrammaticScroll = true;
+    rowsEl.scrollTop += halfHeight;
+    recordsProgrammaticScroll = false;
+  }
+  return halfHeight;
+}
+
+function syncActiveRecordToSpotlight(rowsEl) {
+  if (!rowsEl) return;
+  const rowsRect = rowsEl.getBoundingClientRect();
+  if (rowsRect.height <= 0) return;
+
+  const focusY = rowsRect.top + Math.min(125, rowsRect.height * 0.22);
+  const rowNodes = rowsEl.querySelectorAll('.records-board-row');
+  let bestIdx = null;
+  let bestDist = Infinity;
+
+  for (let i = 0; i < rowNodes.length; i++) {
+    const rRect = rowNodes[i].getBoundingClientRect();
+    if (rRect.bottom < rowsRect.top || rRect.top > rowsRect.bottom) continue;
+    const center = (rRect.top + rRect.bottom) / 2;
+    const dist = Math.abs(center - focusY);
+    if (dist < bestDist) {
+      bestDist = dist;
+      bestIdx = Number(rowNodes[i].getAttribute('data-idx'));
+    }
+  }
+
+  if (bestIdx !== null && !Number.isNaN(bestIdx) && bestIdx !== recordsBoardState.activeIdx) {
+    updateActiveBoardRow(bestIdx);
+  }
+}
+
+function bindRecordsMarqueeScroll(rowsEl) {
+  if (!rowsEl) return;
+  // Start just past 0 so upward wheel scrolling wraps smoothly right away
+  requestAnimationFrame(() => {
+    if (rowsEl.scrollTop < 2) {
+      recordsProgrammaticScroll = true;
+      rowsEl.scrollTop = 2;
+      recordsProgrammaticScroll = false;
+    }
+  });
+
+  const pauseForManualScroll = () => {
+    recordsScrollResumeAt = performance.now() + 1800;
+    recordsSubpixelAcc = 0;
+  };
+
+  rowsEl.addEventListener('wheel', pauseForManualScroll, { passive: true });
+  rowsEl.addEventListener('touchstart', pauseForManualScroll, { passive: true });
+  rowsEl.addEventListener('touchmove', pauseForManualScroll, { passive: true });
+
+  rowsEl.addEventListener('scroll', () => {
+    wrapRecordsMarqueeScroll(rowsEl);
+    if (recordsProgrammaticScroll) return;
+    pauseForManualScroll();
+    syncActiveRecordToSpotlight(rowsEl);
+  }, { passive: true });
+}
+
+function startRecordsAutoSync() {
+  stopRecordsAutoSync();
+  if (recordsBoardState.isExpanded) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const step = (ts) => {
+    if (recordsBoardState.isExpanded) {
+      recordsAutoRafId = null;
+      return;
+    }
+    const dt = recordsLastFrameTs ? Math.min(0.05, (ts - recordsLastFrameTs) / 1000) : 0;
+    recordsLastFrameTs = ts;
+
+    const rowsEl = document.getElementById('recordsBoardRows');
+    const previewEl = document.getElementById('recordsBoardPreview');
+    if (rowsEl && rowsEl.classList.contains('is-marquee') && !document.hidden) {
+      const isUserBusy =
+        rowsEl.matches(':hover') ||
+        (previewEl && previewEl.matches(':hover')) ||
+        ts < recordsScrollResumeAt;
+
+      const rowsRect = rowsEl.getBoundingClientRect();
+      const isVisible = rowsRect.height > 0 && rowsRect.bottom >= 0 && rowsRect.top <= window.innerHeight;
+
+      if (!isUserBusy && isVisible && dt > 0) {
+        recordsSubpixelAcc += 26 * dt;
+        const px = Math.trunc(recordsSubpixelAcc);
+        if (px >= 1) {
+          recordsSubpixelAcc -= px;
+          recordsProgrammaticScroll = true;
+          rowsEl.scrollTop += px;
+          wrapRecordsMarqueeScroll(rowsEl);
+          recordsProgrammaticScroll = false;
+          syncActiveRecordToSpotlight(rowsEl);
+        }
+      }
+    }
+
+    recordsAutoRafId = requestAnimationFrame(step);
+  };
+
+  recordsAutoRafId = requestAnimationFrame(step);
+}
+
+function updateActiveBoardRow(idx) {
+  const list = recordsBoardState.boardList;
+  if (!list.length) return;
+  const normalized = ((idx % list.length) + list.length) % list.length;
+  if (normalized === recordsBoardState.activeIdx && document.querySelector('.records-board-preview')?.innerHTML.trim()) {
+    return;
+  }
+  recordsBoardState.activeIdx = normalized;
+
+  const rows = document.querySelectorAll('#recordsBoardRows .records-board-row');
+  rows.forEach((row) => {
+    const rIdx = Number(row.getAttribute('data-idx'));
+    row.classList.toggle('is-active', rIdx === normalized);
+  });
+
+  const previewEl = document.getElementById('recordsBoardPreview');
+  if (previewEl) {
+    previewEl.innerHTML = renderRecordPreviewHtml(normalized);
+  }
+}
+
+function renderRecordRowHtml(rec, i, isActive, timeUnit, speedUnit, isEn, isClone = false) {
+  const parsed = parseRecordTelemetry(rec);
+  const noteText = rec.year || (isEn ? 'Official RDRC result' : 'Официальный результат RDRC');
+
+  return `
+    <button type="button"
+            class="records-board-row${isActive ? ' is-active' : ''}"
+            data-idx="${i}"
+            ${isClone ? 'tabindex="-1" aria-hidden="true"' : ''}
+            onmouseenter="onBoardRowHover(${i})"
+            onclick="onBoardRowClick(${i})">
+      <span class="records-row-car">
+        <span class="records-row-title">${escapeHtml(rec.car || '')}</span>
+        <span class="records-row-note">${escapeHtml(noteText)}</span>
+      </span>
+      <span class="records-row-time">${parsed.time ? `${escapeHtml(parsed.time)}<span>${timeUnit}</span>` : '—'}</span>
+      <span class="records-row-speed">${parsed.speed ? `${escapeHtml(parsed.speed)}<span>${speedUnit}</span>` : '—'}</span>
+    </button>
+  `;
+}
+
+function renderRecordsBoardMarkup() {
+  const box = document.getElementById('recordsShowcaseBox');
+  if (!box) return;
+  const list = recordsBoardState.boardList;
+  if (!list.length) return;
+
+  const isEn = currentLang === 'en';
+  const timeUnit = isEn ? 'sec' : 'сек';
+  const speedUnit = isEn ? 'km/h' : 'км/ч';
+  const activeIdx = Math.min(recordsBoardState.activeIdx, list.length - 1);
+  recordsBoardState.activeIdx = activeIdx;
+
+  const rowsInnerHtml = `
+    <div class="records-board-marquee-track">
+      ${list.map((rec, i) => renderRecordRowHtml(rec, i, i === activeIdx, timeUnit, speedUnit, isEn, false)).join('')}
+      ${list.map((rec, i) => renderRecordRowHtml(rec, i, i === activeIdx, timeUnit, speedUnit, isEn, true)).join('')}
+    </div>
+  `;
+
+  box.innerHTML = `
+    <div class="records-board-layout">
+      <div class="records-board-list-wrap">
+        <div class="records-board-head">
+          <span>${isEn ? 'Car / Record' : 'Автомобиль'}</span>
+          <span class="records-board-head-right">${isEn ? '1/4 Mile' : '1/4 мили'}</span>
+          <span class="records-board-head-right records-board-head-speed">${isEn ? 'Trap Speed' : 'Скорость'}</span>
+        </div>
+
+        <div class="records-board-rows is-marquee" id="recordsBoardRows">
+          ${rowsInnerHtml}
+        </div>
+      </div>
+
+      <div class="records-board-preview" id="recordsBoardPreview">
+        ${renderRecordPreviewHtml(activeIdx)}
+      </div>
+    </div>
+  `;
+
+  bindRecordsMarqueeScroll(document.getElementById('recordsBoardRows'));
+  startRecordsAutoSync();
+}
+
+window.onBoardRowHover = function(idx) {
+  if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    updateActiveBoardRow(idx);
+  }
+};
+
+window.onBoardRowClick = function(idx) {
+  const hasHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const wasActive = idx === recordsBoardState.activeIdx;
+  updateActiveBoardRow(idx);
+  if (hasHover || wasActive) {
+    window.openRecordShowcaseDetail(idx);
+  }
+};
+
+window.openRecordShowcaseDetail = function(idx) {
+  const rec = recordsBoardState.boardList[idx ?? recordsBoardState.activeIdx];
+  if (!rec) return;
+  const car = findCarForRecord(rec);
+  if (car && typeof window.openCarModal === 'function') {
+    window.openCarModal(car.id);
+  } else if (rec.img && typeof window.openGalleryLightbox === 'function') {
+    window.openGalleryLightbox(rec.img, `${rec.car || ''}${rec.telemetry ? ' — ' + rec.telemetry : ''}`, true);
+  }
+};
+
+window.openRecordShowcaseVideo = function(idx) {
+  const rec = recordsBoardState.boardList[idx ?? recordsBoardState.activeIdx];
+  if (!rec) return;
+  const car = findCarForRecord(rec);
+  if (car && typeof window.openCarVideo === 'function') {
+    window.openCarVideo(car.id);
+  }
+};
+
+window.toggleRecordsExpand = function() {
+  recordsBoardState.isExpanded = !recordsBoardState.isExpanded;
+  renderRecordsBoardMarkup();
 };
 
 window.recordsCarouselNext = function() {
-  const track = document.getElementById('recordsCarouselTrack');
-  if (!track) return;
-  recordsIsManualSliding = true;
-  clearTimeout(recordsResumeTimeout);
-
-  updateRecordsHalfWidth();
-  const step = getRecordStep(track);
-
-  let currentSlot = Math.round(recordsOffset / step);
-  let targetOffset = (currentSlot - 1) * step;
-
-  track.style.transition = 'transform 0.65s cubic-bezier(0.2, 0.85, 0.25, 1)';
-  track.style.transform = `translate3d(${targetOffset}px, 0, 0)`;
-  recordsOffset = targetOffset;
-
-  setTimeout(() => {
-    wrapRecordsOffset();
-    if (track) {
-      track.style.transition = 'none';
-      track.style.transform = `translate3d(${recordsOffset}px, 0, 0)`;
-    }
-  }, 650);
-
-  recordsResumeTimeout = setTimeout(() => {
-    recordsIsManualSliding = false;
-  }, 3500);
+  if (!recordsBoardState.boardList.length) return;
+  updateActiveBoardRow(recordsBoardState.activeIdx + 1);
 };
 
 window.recordsCarouselPrev = function() {
-  const track = document.getElementById('recordsCarouselTrack');
-  if (!track) return;
-  recordsIsManualSliding = true;
-  clearTimeout(recordsResumeTimeout);
-
-  updateRecordsHalfWidth();
-  const step = getRecordStep(track);
-
-  let currentSlot = Math.round(recordsOffset / step);
-  let targetOffset = (currentSlot + 1) * step;
-
-  track.style.transition = 'transform 0.65s cubic-bezier(0.2, 0.85, 0.25, 1)';
-  track.style.transform = `translate3d(${targetOffset}px, 0, 0)`;
-  recordsOffset = targetOffset;
-
-  setTimeout(() => {
-    wrapRecordsOffset();
-    if (track) {
-      track.style.transition = 'none';
-      track.style.transform = `translate3d(${recordsOffset}px, 0, 0)`;
-    }
-  }, 650);
-
-  recordsResumeTimeout = setTimeout(() => {
-    recordsIsManualSliding = false;
-  }, 3500);
+  if (!recordsBoardState.boardList.length) return;
+  updateActiveBoardRow(recordsBoardState.activeIdx - 1);
 };
 
 window.goToRecordSlide = function(idx) {
-  const track = document.getElementById('recordsCarouselTrack');
-  if (!track) return;
-  recordsIsManualSliding = true;
-  clearTimeout(recordsResumeTimeout);
-
-  updateRecordsHalfWidth();
-  const step = getRecordStep(track);
-
-  recordsOffset = -(idx * step);
-  track.style.transition = 'transform 0.65s cubic-bezier(0.2, 0.85, 0.25, 1)';
-  track.style.transform = `translate3d(${recordsOffset}px, 0, 0)`;
-
-  setTimeout(() => {
-    wrapRecordsOffset();
-    if (track) {
-      track.style.transition = 'none';
-      track.style.transform = `translate3d(${recordsOffset}px, 0, 0)`;
-    }
-  }, 650);
-
-  recordsResumeTimeout = setTimeout(() => {
-    recordsIsManualSliding = false;
-  }, 3500);
+  if (!recordsBoardState.boardList.length) return;
+  updateActiveBoardRow(idx);
 };
 
-function renderRecordsEditorial(recordsList) {
-  const track = document.getElementById('recordsCarouselTrack');
-  if (!track || !Array.isArray(recordsList)) return;
+function renderRecordsEditorial(recordsList, isCarSyncRefresh = false) {
+  if (!Array.isArray(recordsList) || !recordsList.length) return;
   cachedRecordsData = recordsList;
 
-  const renderSingle = (rec, idx, isDup) => {
-    const photo = rec.img || 'assets/photos/gtt_shield_2025.svg';
-    const carName = rec.car || '';
-    const dupAttr = isDup ? '_dup' : '';
-    const telemetry = rec.telemetry || '';
-    const time = telemetry.match(/([\d.,]+)\s*(?:сек|sec|с(?=\s|$))/i)?.[1];
-    const speed = telemetry.match(/([\d.,]+)\s*(?:км\/ч|km\/h)/i)?.[1];
-    const english = currentLang === 'en';
-    const timeUnit = english ? 'SEC' : 'СЕК';
-    const speedUnit = english ? 'KM/H' : 'КМ/Ч';
-
-    const customPos = escapeHtml(rec.object_position || rec.objectPosition || '');
-    const posAttr = customPos ? ` style="object-position: ${customPos};" data-custom-pos="true"` : '';
-
-    return `
-      <div class="record-item" data-id="${escapeHtml(rec.id || idx)}${dupAttr}">
-        <div class="record-photo-wrapper">
-          <img src="${escapeHtml(photo)}"
-               alt="${rec.img ? escapeHtml(carName) : ''}"
-               class="record-photo-img${rec.img ? '' : ' record-photo-placeholder'}"${posAttr}
-               loading="lazy"
-               decoding="async"
-               onload="handleRecordImgLoad(this)"
-               onerror="this.onerror=null; this.alt=''; this.classList.add('record-photo-placeholder'); this.src='assets/photos/gtt_shield_2025.svg'">
-          <div class="record-photo-overlay"></div>
-        </div>
-        <div class="record-content-box">
-          <div class="record-stat-row">
-            ${time ? `<span class="record-hero-time">${escapeHtml(time)} <span class="record-hero-unit">${timeUnit}</span></span>` : ''}
-            ${speed ? `<span class="record-hero-speed">${escapeHtml(speed)} ${speedUnit}</span>` : ''}
-          </div>
-          <h3 class="record-car-title">${escapeHtml(carName)}</h3>
-        </div>
-      </div>
-    `;
-  };
-
-  const photoRecords = recordsList.filter(r => r && r.img);
-  const renderList = photoRecords.length > 0 ? photoRecords : recordsList;
-  const primaryCards = renderList.map((r, i) => renderSingle(r, i, false)).join('');
-  const duplicateCards = renderList.map((r, i) => renderSingle(r, i, true)).join('');
-  track.innerHTML = primaryCards + duplicateCards;
-
-  // Synchronously reveal any cached record images
-  track.querySelectorAll('.record-photo-img').forEach(img => {
-    if (img.complete && img.naturalWidth > 0) {
-      window.handleRecordImgLoad(img);
-    }
-  });
-  setTimeout(() => {
-    track.querySelectorAll('.record-photo-wrapper:not(.is-img-loaded)').forEach(w => w.classList.add('is-img-loaded'));
-  }, 2000);
-
-  initRecordsCarousel();
-}
-
-function initRecordsCarousel() {
-  const stage = document.querySelector('.records-carousel-stage');
-  const viewport = document.getElementById('recordsCarouselViewport');
-  const track = document.getElementById('recordsCarouselTrack');
-  if (!track) return;
-
-  // Ensure native wrapper scrollLeft remains 0 forever to prevent runaway displacement
-  if (viewport) viewport.scrollLeft = 0;
-
-  updateRecordsHalfWidth();
-  startRecordsContinuousMotion();
-
-  // Recalculate halfWidth when window resizes
-  if (!window._recordsResizeAttached) {
-    window._recordsResizeAttached = true;
-    window.addEventListener('resize', () => {
-      updateRecordsHalfWidth();
-    }, { passive: true });
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        recordsIsPaused = true;
-      } else {
-        recordsIsPaused = false;
-        updateRecordsHalfWidth();
-      }
-    });
+  // Keep only records belonging to cars in our general garage list (gttProjects), 1 entry per car
+  const seenCarIds = new Set();
+  const matchedRecords = [];
+  for (const rec of recordsList) {
+    if (!rec) continue;
+    const car = findCarForRecord(rec);
+    if (!car || seenCarIds.has(car.id)) continue;
+    seenCarIds.add(car.id);
+    matchedRecords.push(rec);
   }
 
-  if (stage && !stage._recordsListenersAttached) {
-    stage._recordsListenersAttached = true;
+  const withImg = matchedRecords.filter(r => r.img);
+  const withoutImg = matchedRecords.filter(r => !r.img);
+  recordsBoardState.boardList = withImg.concat(withoutImg);
+  recordsBoardState.allList = matchedRecords;
 
-    // 1. Smooth pause on hover (desktop cursor only)
-    stage.addEventListener('mouseenter', () => { 
-      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        recordsIsPaused = true; 
-      }
-    });
-    stage.addEventListener('mouseleave', () => { 
-      recordsIsPaused = false; 
-    });
-
-    // 2. Multi-Device Swipe & Drag Engine (Mouse, Touch, Tablet Stylus, Trackpad)
-    let isPointerDown = false;
-    let pointerStartX = 0;
-    let pointerStartY = 0;
-    let pointerInitialPos = 0;
-    let lastPointerX = 0;
-    let lastPointerTime = 0;
-    let pointerVelocityX = 0;
-    let isHorizontalGesture = false;
-    let hasMovedSignificantly = false;
-
-    const onPointerDown = (clientX, clientY) => {
-      isPointerDown = true;
-      recordsIsPaused = true;
-      recordsIsDragging = false;
-      hasMovedSignificantly = false;
-      isHorizontalGesture = false;
-      pointerStartX = clientX;
-      pointerStartY = clientY;
-      lastPointerX = clientX;
-      lastPointerTime = performance.now();
-      pointerVelocityX = 0;
-      pointerInitialPos = recordsOffset;
-    };
-
-    const onPointerMove = (clientX, clientY, e) => {
-      if (!isPointerDown) return;
-
-      const deltaX = clientX - pointerStartX;
-      const deltaY = clientY - pointerStartY;
-
-      if (!hasMovedSignificantly) {
-        if (Math.abs(deltaX) > 8 || Math.abs(deltaY) > 8) {
-          hasMovedSignificantly = true;
-          isHorizontalGesture = Math.abs(deltaX) > Math.abs(deltaY);
-          if (isHorizontalGesture) {
-            recordsIsDragging = true;
-            recordsIsManualSliding = true;
-            clearTimeout(recordsResumeTimeout);
-            if (track) track.style.transition = 'none';
-            if (viewport) viewport.classList.add('is-dragging');
-          }
-        }
-      }
-
-      if (hasMovedSignificantly && isHorizontalGesture) {
-        if (e && e.cancelable) e.preventDefault();
-
-        const now = performance.now();
-        const dt = now - lastPointerTime;
-        if (dt > 10) {
-          pointerVelocityX = (clientX - lastPointerX) / dt;
-          lastPointerX = clientX;
-          lastPointerTime = now;
-        }
-
-        recordsOffset = pointerInitialPos + deltaX;
-        wrapRecordsOffset();
-        if (track) track.style.transform = `translate3d(${recordsOffset}px, 0, 0)`;
-      }
-    };
-
-    const onPointerUp = () => {
-      if (!isPointerDown) return;
-      isPointerDown = false;
-      recordsIsDragging = false;
-      if (viewport) viewport.classList.remove('is-dragging');
-
-      if (hasMovedSignificantly && isHorizontalGesture) {
-        const step = getRecordStep(track);
-
-        // Calculate smooth target with slight inertia flick
-        let projected = recordsOffset + (pointerVelocityX * 120);
-        let targetSlot = Math.round(projected / step);
-        recordsOffset = targetSlot * step;
-        wrapRecordsOffset();
-
-        if (track) {
-          track.style.transition = 'transform 0.5s cubic-bezier(0.2, 0.85, 0.25, 1)';
-          track.style.transform = `translate3d(${recordsOffset}px, 0, 0)`;
-        }
-
-        setTimeout(() => {
-          wrapRecordsOffset();
-          if (track) {
-            track.style.transition = 'none';
-            track.style.transform = `translate3d(${recordsOffset}px, 0, 0)`;
-          }
-        }, 500);
-
-        clearTimeout(recordsResumeTimeout);
-        recordsResumeTimeout = setTimeout(() => {
-          recordsIsManualSliding = false;
-          recordsIsPaused = false;
-        }, 3200);
-      } else {
-        recordsIsManualSliding = false;
-        recordsIsPaused = false;
-      }
-    };
-
-    // --- Touch Listeners (Mobile & Tablet) ---
-    const targetElement = viewport || stage;
-
-    targetElement.addEventListener('touchstart', (e) => {
-      if (e.touches.length === 1) {
-        onPointerDown(e.touches[0].clientX, e.touches[0].clientY);
-      }
-    }, { passive: true });
-
-    targetElement.addEventListener('touchmove', (e) => {
-      if (e.touches.length === 1) {
-        onPointerMove(e.touches[0].clientX, e.touches[0].clientY, e);
-      }
-    }, { passive: false });
-
-    targetElement.addEventListener('touchend', onPointerUp, { passive: true });
-    targetElement.addEventListener('touchcancel', onPointerUp, { passive: true });
-
-    // --- Mouse Drag Listeners (Laptop & Desktop) ---
-    targetElement.addEventListener('mousedown', (e) => {
-      if (e.button !== 0) return; // Primary left button only
-      onPointerDown(e.clientX, e.clientY);
-      e.preventDefault();
-    });
-
-    window.addEventListener('mousemove', (e) => {
-      if (isPointerDown) {
-        onPointerMove(e.clientX, e.clientY, e);
-      }
-    });
-
-    window.addEventListener('mouseup', () => {
-      if (isPointerDown) {
-        onPointerUp();
-      }
-    });
-
-    // Prevent accidental clicks on cards during drag
-    targetElement.addEventListener('click', (e) => {
-      if (hasMovedSignificantly) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
-    }, true);
-
-    // --- Trackpad Horizontal Swipe & Shift+Wheel (Laptop & Desktop) ---
-    targetElement.addEventListener('wheel', (e) => {
-      const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
-      if (Math.abs(dx) > 3) {
-        e.preventDefault();
-        recordsIsManualSliding = true;
-        clearTimeout(recordsResumeTimeout);
-
-        recordsOffset -= dx * 1.15;
-        wrapRecordsOffset();
-        if (track) {
-          track.style.transition = 'none';
-          track.style.transform = `translate3d(${recordsOffset}px, 0, 0)`;
-        }
-
-        recordsResumeTimeout = setTimeout(() => {
-          recordsIsManualSliding = false;
-        }, 1500);
-      }
-    }, { passive: false });
+  if (!isCarSyncRefresh && recordsBoardState.activeIdx >= recordsBoardState.boardList.length) {
+    recordsBoardState.activeIdx = 0;
   }
+
+  renderRecordsBoardMarkup();
 }
 
 async function syncRecordsFromAPI() {
@@ -3780,7 +4032,8 @@ const teamMemberTranslations = {
   m_gusarov: { name: 'Ilya Gusarov', role: 'Warehouse & Parts Supervisor', dept: 'logistics' },
   m_zolotareva: { name: 'Maria Zolotareva', role: 'Office & Operations Coordinator', dept: 'management' },
   m_kopyl: { name: 'Ulyana Kopyl', role: 'Content Creator & Media', dept: 'media' },
-  m_babyakin: { name: 'Nikita Babyakin', role: 'Facilities & Operations Specialist', dept: 'logistics' }
+  m_babyakin: { name: 'Nikita Babyakin', role: 'Facilities & Operations Specialist', dept: 'logistics' },
+  m_moritz: { name: 'Vladislav Moritz', role: 'Sales Manager', dept: 'management' }
 };
 
 const teamRoleDict = {
@@ -3791,6 +4044,8 @@ const teamRoleDict = {
   'Технический директор': 'Technical Director',
   'Помощник руководителя': 'Executive Assistant',
   'Руководитель Медиа отдела': 'Head of Media Production',
+  'Руководитель медиа отдела': 'Head of Media Production',
+  'Менеджер по продажам': 'Sales Manager',
   'Инженер-проектировщик': 'CAD & Design Engineer',
   'Ст. Электрик': 'Lead Electrical Engineer',
   'Мл. Электрик': 'Electrical Specialist',
@@ -3897,14 +4152,14 @@ function renderTeamGrid(teamList) {
   const visibleTeam = teamList.filter(m => {
     const photo = (m.photo && typeof m.photo === 'string') ? m.photo.trim() : '';
     const hasPhoto = Boolean(photo && !photo.includes('tildacdn.com') && !photo.includes('team_pilot_paddock') && !photo.includes('rdrc_team_huddle') && !photo.includes('team_female_pilot'));
-    return hasPhoto || m.id === 'm_gosha';
+    return hasPhoto || m.id === 'm_gosha' || m.id === 'm_pashchenko';
   });
   grid.innerHTML = visibleTeam.map((m, idx) => {
     const rawPhoto = (m.photo && typeof m.photo === 'string') ? m.photo.trim() : '';
     const hasPhoto = Boolean(rawPhoto && !rawPhoto.includes('tildacdn.com') && !rawPhoto.includes('team_pilot_paddock') && !rawPhoto.includes('rdrc_team_huddle') && !rawPhoto.includes('team_female_pilot'));
     const social = m.social ? String(m.social) : '';
     const rawId = m.id || '';
-    const num = String(m.sort_order || idx + 1).padStart(2, '0');
+    const num = String(idx + 1).padStart(2, '0');
     const dept = m.dept || getDeptByRole(m.role || m.role_en);
     const deptLabel = getDeptLabel(dept, currentLang);
     let displayRole = m.role || '';
@@ -3932,6 +4187,8 @@ function renderTeamGrid(teamList) {
       if (m.name) displayName = m.name;
       if (m.role) displayRole = m.role;
     }
+
+    displayName = String(displayName || '').trim().split(/\s+/)[0] || '';
 
     const objPos = escapeHtml(m.object_position || m.objectPosition || 'center 20%');
     const safePhoto = escapeHtml(rawPhoto);
@@ -4192,6 +4449,98 @@ window.openYandexNavi = function(event, link) {
   }, 1200);
 };
 
+// Editorial Word-by-Word Reveal for Hero Headline & Dock
+function prepareHeroTitleWords() {
+  const titleEl = document.querySelector('#hero .hero-title');
+  if (!titleEl) return;
+  if (titleEl.querySelector('.hero-word')) return;
+
+  let wordIndex = 0;
+
+  function processNode(node) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      const text = node.textContent;
+      if (!text || !text.trim()) return document.createTextNode(text || '');
+
+      const frag = document.createDocumentFragment();
+      const tokens = text.split(/(\s+)/);
+      tokens.forEach(token => {
+        if (!token) return;
+        if (/^\s+$/.test(token)) {
+          frag.appendChild(document.createTextNode(token));
+        } else {
+          const mask = document.createElement('span');
+          mask.className = 'hero-word-mask';
+          const word = document.createElement('span');
+          word.className = 'hero-word';
+          word.style.setProperty('--word-i', String(wordIndex++));
+          word.textContent = token;
+          mask.appendChild(word);
+          frag.appendChild(mask);
+        }
+      });
+      return frag;
+    }
+
+    if (node.nodeType === Node.ELEMENT_NODE) {
+      if (node.tagName === 'BR') {
+        return node.cloneNode(false);
+      }
+      const clone = node.cloneNode(false);
+      Array.from(node.childNodes).forEach(child => {
+        const processed = processNode(child);
+        if (processed) clone.appendChild(processed);
+      });
+      return clone;
+    }
+
+    return node.cloneNode(true);
+  }
+
+  const nextFrag = document.createDocumentFragment();
+  Array.from(titleEl.childNodes).forEach(child => {
+    const processed = processNode(child);
+    if (processed) nextFrag.appendChild(processed);
+  });
+
+  titleEl.innerHTML = '';
+  titleEl.appendChild(nextFrag);
+}
+
+function triggerHeroReveal() {
+  const hero = document.getElementById('hero');
+  if (!hero) return;
+
+  hero.classList.add('hero--anim-ready');
+  hero.classList.remove('hero--revealed');
+  prepareHeroTitleWords();
+  void hero.offsetWidth;
+  requestAnimationFrame(() => {
+    hero.classList.add('hero--revealed');
+  });
+}
+
+function initHeroReveal() {
+  const hero = document.getElementById('hero');
+  if (!hero) return;
+
+  hero.classList.add('hero--anim-ready');
+  prepareHeroTitleWords();
+
+  const preloader = document.getElementById('preloader');
+  if (!preloader || preloader.style.display === 'none' || preloader.classList.contains('fade-out')) {
+    triggerHeroReveal();
+    return;
+  }
+
+  // Safety fallback so hero content is never stuck hidden
+  setTimeout(() => {
+    if (!hero.classList.contains('hero--revealed')) {
+      triggerHeroReveal();
+    }
+  }, 4800);
+}
+
 // Clean Premium Motorsport Preloader (Cinematic, Seamless & Silky Smooth)
 function initPreloader() {
   const preloader = document.getElementById('preloader');
@@ -4224,9 +4573,12 @@ function initPreloader() {
       preloader.classList.add('fade-out');
       document.body.classList.remove('is-loading');
       window.scrollTo(0, 0);
+      setTimeout(triggerHeroReveal, 90);
       setTimeout(() => {
         preloader.style.display = 'none';
       }, 500);
+    } else {
+      triggerHeroReveal();
     }
   }
 
@@ -4506,6 +4858,8 @@ let currentProjectCategory = 'race'; // 'race' or 'street'
 window.setProjectCategory = function(cat) {
   if (currentProjectCategory === cat) return;
   currentProjectCategory = cat;
+  const garageEl = document.getElementById('garage');
+  if (garageEl) garageEl.setAttribute('data-garage-cat', cat);
   
   // Update category tab buttons
   document.querySelectorAll('#projectCategoryTabs .category-tab-btn').forEach(btn => {
@@ -4565,7 +4919,7 @@ function renderGarageGrid(filterType) {
 
       let displayList = filtered;
       if (filterType === 'all') {
-        if (!isGarageExpanded && filtered.length > featuredCount) {
+        if (!isGarageExpanded && filtered.length > featuredCount && categoryPool.length > 6) {
           displayList = filtered.slice(0, featuredCount);
           container.classList.add('is-collapsed-4');
           if (filterPills) {
@@ -4578,10 +4932,11 @@ function renderGarageGrid(filterType) {
         } else {
           container.classList.remove('is-collapsed-4');
           if (filterPills) {
-            filterPills.style.display = (categoryPool.length > 4) ? 'flex' : 'none';
-            if (categoryPool.length > 4) filterPills.classList.add('is-revealed');
+            const shouldShowPills = isGarageExpanded && categoryPool.length > 6;
+            filterPills.style.display = shouldShowPills ? 'flex' : 'none';
+            filterPills.classList.toggle('is-revealed', shouldShowPills);
           }
-          if (expandWrap) expandWrap.style.display = (categoryPool.length > featuredCount) ? 'flex' : 'none';
+          if (expandWrap) expandWrap.style.display = (categoryPool.length > featuredCount && categoryPool.length > 6) ? 'flex' : 'none';
           if (expandBtn) expandBtn.classList.add('is-expanded');
           if (expandText) expandText.textContent = formatGarageExpandText(0, true, currentLang);
         }
@@ -4941,12 +5296,8 @@ window.openCarModal = function(carId) {
 
   const specRows = Object.entries(car.specs || {});
   modalBody.innerHTML = `
-    <!-- Top Header & Badges -->
+    <!-- Top Header -->
     <div class="carmodal-header">
-      <div class="carmodal-badges">
-        <span class="carmodal-passport-tag">GTT MOTORSPORT PASSPORT</span>
-        <span class="carmodal-car-badge">${escapeHtml(badge)}</span>
-      </div>
       <h2 class="carmodal-title">${escapeHtml(name)}</h2>
     </div>
 
@@ -5561,6 +5912,7 @@ function refreshRevealObserver() {
     '.founder-achievements',
     '.achieve-pill',
     '.records-carousel-stage',
+    '.records-showcase-stage',
     '.record-item',
     '#teamGrid .team-card',
     '#motoGrid .moto-card',
@@ -6407,6 +6759,318 @@ function initTelemetryCounters() {
     }
   };
 })();
+
+// Garage Section Volumetric Smoke / Fog Animation (GPU-friendly, viewport-aware)
+(function initHangarSmokeFx() {
+  document.addEventListener('DOMContentLoaded', () => {
+    const section = document.getElementById('garage');
+    const canvas = document.getElementById('hangarSmokeCanvas');
+    if (!section || !canvas) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const ctx = canvas.getContext('2d', { alpha: true });
+    if (!ctx) return;
+
+    // Build 3 soft multi-lobed organic fog sprites once at startup
+    const createSmokeSprite = (rgbInner, rgbOuter) => {
+      const size = 256;
+      const sprite = document.createElement('canvas');
+      sprite.width = size;
+      sprite.height = size;
+      const sctx = sprite.getContext('2d');
+      const lobes = [
+        { x: 128, y: 128, r: 108, a: 0.34 },
+        { x: 96, y: 112, r: 78, a: 0.24 },
+        { x: 158, y: 118, r: 74, a: 0.22 },
+        { x: 118, y: 154, r: 82, a: 0.2 },
+        { x: 148, y: 150, r: 68, a: 0.18 }
+      ];
+      lobes.forEach((l) => {
+        const g = sctx.createRadialGradient(l.x, l.y, 4, l.x, l.y, l.r);
+        g.addColorStop(0, `rgba(${rgbInner}, ${l.a})`);
+        g.addColorStop(0.45, `rgba(${rgbOuter}, ${l.a * 0.55})`);
+        g.addColorStop(1, `rgba(${rgbOuter}, 0)`);
+        sctx.fillStyle = g;
+        sctx.beginPath();
+        sctx.arc(l.x, l.y, l.r, 0, Math.PI * 2);
+        sctx.fill();
+      });
+      return sprite;
+    };
+
+    const sprites = [
+      createSmokeSprite('232, 132, 54', '145, 72, 24'),
+      createSmokeSprite('205, 118, 52', '118, 60, 22'),
+      createSmokeSprite('168, 108, 64', '88, 52, 28')
+    ];
+
+    let width = 0;
+    let height = 0;
+    const resize = () => {
+      const rect = section.getBoundingClientRect();
+      // Half-resolution offscreen buffer looks ultra-soft for fog and keeps Retina GPU usage minimal
+      width = Math.max(320, Math.floor(rect.width * 0.5));
+      height = Math.max(240, Math.floor(rect.height * 0.5));
+      canvas.width = width;
+      canvas.height = height;
+    };
+    resize();
+
+    const makePuff = (seedProgress) => {
+      const zoneRoll = Math.random();
+      let zone = 'left';
+      if (zoneRoll > 0.62) zone = 'right';
+      else if (zoneRoll > 0.34) zone = 'floor';
+
+      let startX, startY, vx, vy, baseSize, maxAlpha;
+      if (zone === 'left') {
+        startX = width * (0.02 + Math.random() * 0.2);
+        startY = height * (0.45 + Math.random() * 0.5);
+        vx = (6 + Math.random() * 10);
+        vy = -(8 + Math.random() * 12);
+        baseSize = Math.min(width, height) * (0.42 + Math.random() * 0.28);
+        maxAlpha = 0.28 + Math.random() * 0.16;
+      } else if (zone === 'right') {
+        startX = width * (0.78 + Math.random() * 0.2);
+        startY = height * (0.28 + Math.random() * 0.62);
+        vx = -(6 + Math.random() * 10);
+        vy = -(7 + Math.random() * 11);
+        baseSize = Math.min(width, height) * (0.44 + Math.random() * 0.28);
+        maxAlpha = 0.28 + Math.random() * 0.16;
+      } else {
+        startX = width * (0.18 + Math.random() * 0.64);
+        startY = height * (0.68 + Math.random() * 0.28);
+        vx = (Math.random() - 0.5) * 14;
+        vy = -(4 + Math.random() * 7);
+        baseSize = Math.min(width, height) * (0.48 + Math.random() * 0.3);
+        maxAlpha = 0.16 + Math.random() * 0.12;
+      }
+
+      const life = 9 + Math.random() * 7;
+      return {
+        sprite: sprites[Math.floor(Math.random() * sprites.length)],
+        x: startX,
+        y: startY,
+        vx,
+        vy,
+        size: baseSize,
+        growth: 1 + Math.random() * 0.38,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.14,
+        wobbleFreq: 0.4 + Math.random() * 0.6,
+        wobbleAmp: 4 + Math.random() * 8,
+        maxAlpha,
+        life,
+        age: seedProgress ? Math.random() * life : 0
+      };
+    };
+
+    const puffCount = window.innerWidth < 768 ? 14 : 22;
+    const puffs = Array.from({ length: puffCount }, () => makePuff(true));
+
+    // Glowing embers for 'embers' background mode
+    const makeEmber = (seed) => {
+      const life = 4 + Math.random() * 5;
+      return {
+        x: width * (0.05 + Math.random() * 0.9),
+        y: seed ? height * Math.random() : height * (0.85 + Math.random() * 0.2),
+        vx: (Math.random() - 0.5) * 18,
+        vy: -(18 + Math.random() * 28),
+        r: 1.1 + Math.random() * 1.9,
+        wobbleFreq: 1.2 + Math.random() * 2.2,
+        wobbleAmp: 8 + Math.random() * 14,
+        hot: Math.random() > 0.45,
+        life,
+        age: seed ? Math.random() * life : 0
+      };
+    };
+    const emberCount = window.innerWidth < 768 ? 18 : 34;
+    const embers = Array.from({ length: emberCount }, () => makeEmber(true));
+
+    let isVisible = true;
+    let rafId = null;
+    let lastTime = performance.now();
+
+    const drawFrame = (now) => {
+      if (!isVisible || document.hidden) {
+        rafId = null;
+        return;
+      }
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < puffs.length; i++) {
+        const p = puffs[i];
+        p.age += dt;
+        if (p.age >= p.life) {
+          puffs[i] = makePuff(false);
+          continue;
+        }
+        const t = p.age / p.life;
+        const alpha = Math.sin(t * Math.PI) * p.maxAlpha;
+        if (alpha <= 0.005) continue;
+
+        p.x += (p.vx + Math.sin(p.age * p.wobbleFreq) * p.wobbleAmp) * dt;
+        p.y += p.vy * dt;
+        p.angle += p.spin * dt;
+
+        const currentSize = p.size * (1 + (p.growth - 1) * t);
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.drawImage(p.sprite, -currentSize * 0.5, -currentSize * 0.5, currentSize, currentSize);
+        ctx.restore();
+      }
+
+      if (section.getAttribute('data-bg-mode') === 'embers') {
+        for (let i = 0; i < embers.length; i++) {
+          const e = embers[i];
+          e.age += dt;
+          if (e.age >= e.life || e.y < -10) {
+            embers[i] = makeEmber(false);
+            continue;
+          }
+          const t = e.age / e.life;
+          const flicker = 0.65 + 0.35 * Math.sin(e.age * 9 + i);
+          const alpha = Math.sin(t * Math.PI) * flicker * 0.92;
+          if (alpha <= 0.02) continue;
+
+          e.x += (e.vx + Math.sin(e.age * e.wobbleFreq) * e.wobbleAmp) * dt;
+          e.y += e.vy * dt;
+
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = e.hot ? '#ffcf87' : '#ff6f1a';
+          ctx.shadowColor = '#ea5b0c';
+          ctx.shadowBlur = 8;
+          ctx.beginPath();
+          ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      rafId = requestAnimationFrame(drawFrame);
+    };
+
+    const startLoop = () => {
+      if (rafId !== null || !isVisible || document.hidden) return;
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(drawFrame);
+    };
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        isVisible = entries[0].isIntersecting;
+        const vid = document.getElementById('hangarBgVideo');
+        if (isVisible) {
+          startLoop();
+          if (vid && section.getAttribute('data-bg-mode') === 'video') {
+            vid.play().catch(() => {});
+          }
+        } else if (vid && !vid.paused) {
+          vid.pause();
+        }
+      }, { rootMargin: '120px 0px' });
+      observer.observe(section);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && isVisible) startLoop();
+    });
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(resize, 200);
+    }, { passive: true });
+
+    startLoop();
+  });
+})();
+
+window.setHangarBgMode = function(mode) {
+  const valid = ['atelier', 'embers', 'video', 'blueprint'];
+  const target = valid.includes(mode) ? mode : 'blueprint';
+  const section = document.getElementById('garage');
+  if (section) {
+    section.setAttribute('data-bg-mode', target);
+  }
+  document.querySelectorAll('#hangarBgSwitcher .hangar-bg-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-mode') === target);
+  });
+  const vid = document.getElementById('hangarBgVideo');
+  if (vid) {
+    if (target === 'video') {
+      vid.play().catch(() => {});
+    } else if (!vid.paused) {
+      vid.pause();
+    }
+  }
+  try {
+    localStorage.setItem('gtt_garage_bg_mode_v2', target);
+  } catch (e) {}
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    const saved = localStorage.getItem('gtt_garage_bg_mode_v2');
+    window.setHangarBgMode(saved || 'blueprint');
+  } catch (e) {}
+
+  // Adaptive Navbar Light/Dark Theme Detector (Refive Rhythm)
+  const navbar = document.querySelector('.navbar');
+  const lightSections = Array.from(document.querySelectorAll('.refive-light'));
+  if (navbar && lightSections.length) {
+    let ticking = false;
+    const updateNavbarTheme = () => {
+      ticking = false;
+      const probeY = Math.min(40, navbar.offsetHeight / 2 || 36);
+      const isOverLight = lightSections.some(sec => {
+        const rect = sec.getBoundingClientRect();
+        return rect.top <= probeY && rect.bottom > probeY;
+      });
+      navbar.classList.toggle('navbar--light', isOverLight);
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateNavbarTheme);
+      }
+    }, { passive: true });
+    updateNavbarTheme();
+  }
+});
+
+window.setGttMapMode = function(mode) {
+  const wrap = document.getElementById('gttMapWrap');
+  const frame = document.getElementById('gttYandexMapFrame');
+  if (!wrap || !frame) return;
+
+  document.querySelectorAll('.gtt-map-mode-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-map-mode') === mode);
+  });
+
+  const isDark = mode === 'dark';
+  wrap.classList.toggle('is-light-map', !isDark);
+
+  const layerMap = {
+    dark: 'map',
+    light: 'map',
+    sat: 'sat',
+    hybrid: 'sat,skl'
+  };
+  const targetLayer = layerMap[mode] || 'map';
+  const baseUrl = 'https://yandex.ru/map-widget/v1/?ll=37.382897%2C55.708892&z=15&pt=37.382897%2C55.708892,pm2orgm&l=' + targetLayer;
+  if (frame.getAttribute('data-current-layer') !== targetLayer) {
+    frame.setAttribute('data-current-layer', targetLayer);
+    frame.src = baseUrl;
+  }
+};
 
 
 
