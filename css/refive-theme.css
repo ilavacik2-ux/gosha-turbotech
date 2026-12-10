@@ -1936,13 +1936,7 @@
   width: 100%;
   height: calc(100% + 84px);
   border: 0;
-  filter: grayscale(1) invert(92%) contrast(1.08) brightness(0.92);
-  transition: filter 0.3s ease;
   display: block;
-}
-
-.refive-dark-map-wrap.is-light-map .refive-dark-map-frame {
-  filter: none;
 }
 
 .gtt-map-mode-switch {

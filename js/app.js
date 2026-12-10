@@ -7058,16 +7058,16 @@ window.setGttMapMode = function(mode) {
   const isDark = mode === 'dark';
   wrap.classList.toggle('is-light-map', !isDark);
 
-  const layerMap = {
-    dark: 'map',
-    light: 'map',
+  const modeParams = {
+    dark: 'map&theme=dark',
+    light: 'map&theme=light',
     sat: 'sat',
     hybrid: 'sat,skl'
   };
-  const targetLayer = layerMap[mode] || 'map';
-  const baseUrl = 'https://yandex.ru/map-widget/v1/?ll=37.382897%2C55.708892&z=15&pt=37.382897%2C55.708892,pm2orgm&l=' + targetLayer;
-  if (frame.getAttribute('data-current-layer') !== targetLayer) {
-    frame.setAttribute('data-current-layer', targetLayer);
+  const targetQuery = modeParams[mode] || 'map&theme=dark';
+  const baseUrl = 'https://yandex.ru/map-widget/v1/?ll=37.382897%2C55.708892&z=15&pt=37.382897%2C55.708892,pm2orgm&l=' + targetQuery;
+  if ((frame.getAttribute('data-current-mode') || 'dark') !== mode) {
+    frame.setAttribute('data-current-mode', mode);
     frame.src = baseUrl;
   }
 };
