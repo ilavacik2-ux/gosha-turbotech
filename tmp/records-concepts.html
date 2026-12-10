@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GoshaTurboTech — 5 концепций секции «Мировые рекорды»</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/photos/gtt_shield_2025.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      --obs: #070709;
+      --obs-2: #0E0F13;
+      --obs-3: #14151B;
+      --stone: #EAE3DD;
+      --stone-2: #F4EFEA;
+      --ink-dark: #17171A;
+      --ink-light: #EFECE6;
+      --muted-light: rgba(239, 236, 230, 0.58);
+      --muted-dark: rgba(23, 23, 26, 0.60);
+      --orange: #EA5B0C;
+      --line-light: rgba(255, 255, 255, 0.11);
+      --line-dark: rgba(23, 23, 26, 0.14);
+      --font-display: 'Chakra Petch', 'Space Grotesk', sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #070709;
+      color: var(--ink-light);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Concept Switcher Studio Bar */
+    .studio-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 7, 9, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 12px 4%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .studio-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .studio-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: rgba(239, 236, 230, 0.7);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: all 0.2s;
+    }
+    .studio-back:hover {
+      border-color: var(--orange);
+      color: #fff;
+    }
+    .studio-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .studio-tab {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(239, 236, 230, 0.74);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-sans);
+    }
+    .studio-tab:hover {
+      border-color: rgba(234, 91, 12, 0.65);
+      color: #fff;
+    }
+    .studio-tab.is-active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #fff;
+      font-weight: 600;
+    }
+    .studio-tab-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.78;
+    }
+
+    /* Variant Rationale Strip */
+    .concept-brief-wrap {
+      padding: 18px 5% 8px;
+      background: #070709;
+    }
+    .concept-brief {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .concept-brief strong {
+      color: #fff;
+      font-size: 14px;
+      display: block;
+      margin-bottom: 3px;
+    }
+    .concept-brief p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted-light);
+      line-height: 1.45;
+      max-width: 780px;
+    }
+    .concept-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .concept-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(234, 91, 12, 0.14);
+      color: #FF8A47;
+      border: 1px solid rgba(234, 91, 12, 0.25);
+      white-space: nowrap;
+    }
+
+    .variant-panel { display: none; }
+    .variant-panel.is-active { display: block; }
+
+    /* Shared Editorial Header (Matches site's Refive style) */
+    .sec-shell { padding: 56px 5% 88px; }
+    .sec-inner { max-width: 1320px; margin: 0 auto; }
+    .ed-head {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 48px;
+      align-items: start;
+      margin-bottom: 44px;
+    }
+    .ed-eyebrow {
+      border-top: 1px solid var(--line-light);
+      padding-top: 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--muted-light);
+      position: relative;
+    }
+    .ed-eyebrow::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 22px;
+      height: 2px;
+      background: var(--orange);
+    }
+    .ed-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.4vw, 46px);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+    }
+    .ed-sub {
+      margin: 12px 0 0;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--muted-light);
+      max-width: 640px;
+    }
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: transparent;
+      color: #fff;
+      font-family: var(--font-sans);
+      transition: all 0.2s ease;
+    }
+    .btn-pill:hover { border-color: var(--orange); background: rgba(234, 91, 12, 0.14); }
+    .btn-pill.is-primary {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #fff;
+    }
+    .btn-pill.is-primary:hover { background: #ff6a1a; }
+
+    /* =========================================================================
+       VARIANT 1: PODIUM HERO + LIVE TELEMETRY SPLIT
+       ========================================================================= */
+    .v1-podium {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 40px;
+    }
+    .v1-podium-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      min-height: 340px;
+      background: #101116;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      transition: transform 0.28s ease, border-color 0.28s ease;
+    }
+    .v1-podium-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(234, 91, 12, 0.65);
+    }
+    .v1-podium-card.is-hero { border-color: rgba(234, 91, 12, 0.42); }
+    .v1-podium-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .v1-podium-card:hover img { transform: scale(1.04); }
+    .v1-podium-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7,7,9,0.12) 0%, rgba(7,7,9,0.45) 45%, rgba(7,7,9,0.95) 100%);
+    }
+    .v1-podium-top {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 2;
+    }
+    .v1-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(7, 7, 9, 0.75);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+    .v1-podium-card.is-hero .v1-badge {
+      background: var(--orange);
+      border-color: var(--orange);
+    }
+    .v1-podium-body {
+      position: relative;
+      z-index: 2;
+      padding: 22px;
+    }
+    .v1-metric-row {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 6px;
+    }
+    .v1-big-val {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 3vw, 44px);
+      font-weight: 700;
+      color: var(--orange);
+      letter-spacing: -0.02em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .v1-big-val span {
+      font-size: 13px;
+      font-family: var(--font-mono);
+      color: rgba(255, 255, 255, 0.7);
+      margin-left: 4px;
+      font-weight: 600;
+    }
+    .v1-speed-sub {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+    .v1-car-name {
+      font-family: var(--font-display);
+      font-size: 17.5px;
+      font-weight: 700;
+      color: #fff;
+      margin: 0 0 4px;
+    }
+    .v1-car-loc { font-size: 12.5px; color: rgba(239, 236, 230, 0.65); }
+
+    .v1-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--line-light);
+      padding-bottom: 14px;
+    }
+    .v1-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .v1-pill {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--muted-light);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: all 0.2s;
+    }
+    .v1-pill.is-active, .v1-pill:hover {
+      border-color: var(--orange);
+      color: #fff;
+      background: rgba(234, 91, 12, 0.14);
+    }
+
+    .v1-split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 32px;
+      align-items: start;
+    }
+    .v1-row {
+      display: grid;
+      grid-template-columns: 38px 1fr 98px 98px;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 13px 12px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: background 0.18s, padding-left 0.18s;
+    }
+    .v1-row:hover, .v1-row.is-active {
+      background: rgba(234, 91, 12, 0.08);
+      border-bottom-color: rgba(234, 91, 12, 0.35);
+      padding-left: 18px;
+    }
+    .v1-row-rank { font-family: var(--font-mono); font-size: 12px; color: var(--muted-light); }
+    .v1-row.is-active .v1-row-rank { color: var(--orange); font-weight: 700; }
+    .v1-row-name { font-family: var(--font-display); font-weight: 700; font-size: 15px; color: #fff; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .v1-row-meta { font-size: 12px; color: var(--muted-light); display: block; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .v1-row-et { font-family: var(--font-display); font-size: 18.5px; font-weight: 700; color: var(--orange); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .v1-row-spd { font-family: var(--font-mono); font-size: 12.5px; color: #EFECE6; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    .v1-preview {
+      position: sticky;
+      top: 84px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #101116;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .v1-preview-media {
+      position: relative;
+      height: clamp(420px, 54vh, 540px);
+      overflow: hidden;
+      background: #0a0b0e;
+    }
+    .v1-preview-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .v1-preview-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 48%, rgba(16,17,22,0.92) 100%);
+    }
+    .v1-preview-tag {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: rgba(7, 7, 9, 0.8);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #fff;
+    }
+    .v1-preview-body { padding: 20px 24px 24px; }
+    .v1-preview-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 12px 0;
+      margin: 12px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .v1-stat-lbl { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted-light); text-transform: uppercase; }
+    .v1-stat-val { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: #fff; margin-top: 2px; }
+    .v1-stat-val.is-orange { color: var(--orange); }
+
+    /* =========================================================================
+       VARIANT 2: WARM STONE EDITORIAL (#EAE3DD) — Refive Museum Spread
+       ========================================================================= */
+    .v2-section {
+      background: var(--stone);
+      color: var(--ink-dark);
+    }
+    .v2-section .ed-eyebrow {
+      border-top-color: var(--line-dark);
+      color: var(--muted-dark);
+    }
+    .v2-section .ed-title { color: var(--ink-dark); }
+    .v2-section .ed-sub { color: var(--muted-dark); }
+
+    .v2-spread {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: stretch;
+      background: var(--stone-2);
+      border: 1px solid rgba(23, 23, 26, 0.12);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+    .v2-spread-photo {
+      border-radius: 14px;
+      overflow: hidden;
+      min-height: 360px;
+      position: relative;
+      background: #17171A;
+    }
+    .v2-spread-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .v2-spread-stamp {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      background: rgba(23, 23, 26, 0.86);
+      color: #EFECE6;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .v2-spread-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .v2-kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--orange);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .v2-giant-stat {
+      display: flex;
+      align-items: baseline;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin: 6px 0 14px;
+    }
+    .v2-giant-num {
+      font-family: var(--font-display);
+      font-size: clamp(46px, 5vw, 68px);
+      font-weight: 700;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: var(--ink-dark);
+      font-variant-numeric: tabular-nums;
+    }
+    .v2-giant-unit {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--muted-dark);
+      line-height: 1.45;
+    }
+    .v2-spread-car {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      color: var(--ink-dark);
+    }
+    .v2-spread-desc {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: rgba(23, 23, 26, 0.74);
+      margin: 0 0 20px;
+    }
+    .v2-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      border-top: 1px solid var(--line-dark);
+      padding-top: 16px;
+      margin-bottom: 18px;
+    }
+    .v2-meta-lbl { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted-dark); text-transform: uppercase; }
+    .v2-meta-val { font-weight: 700; font-size: 14px; color: var(--ink-dark); margin-top: 3px; }
+
+    .v2-selector-strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .v2-thumb-btn {
+      background: transparent;
+      border: 1px solid rgba(23, 23, 26, 0.14);
+      border-radius: 12px;
+      padding: 8px;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: all 0.2s;
+    }
+    .v2-thumb-btn:hover, .v2-thumb-btn.is-active {
+      background: #fff;
+      border-color: var(--orange);
+      box-shadow: 0 10px 24px rgba(23, 23, 26, 0.08);
+    }
+    .v2-thumb-btn img {
+      width: 100%;
+      height: 76px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .v2-thumb-time { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--orange); }
+    .v2-thumb-title { font-size: 12px; font-weight: 700; color: var(--ink-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+
+    .v2-table-row { border-bottom: 1px solid var(--line-dark); }
+    .v2-table-head {
+      display: grid;
+      grid-template-columns: 44px 1fr 160px 115px 115px 32px;
+      gap: 12px;
+      padding: 0 10px 10px;
+      border-bottom: 1px solid rgba(23, 23, 26, 0.22);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted-dark);
+    }
+    .v2-table-trigger {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 44px 1fr 160px 115px 115px 32px;
+      gap: 12px;
+      align-items: center;
+      padding: 15px 10px;
+      background: transparent;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink-dark);
+      font-family: var(--font-sans);
+      transition: background 0.18s;
+    }
+    .v2-table-trigger:hover { background: rgba(23, 23, 26, 0.04); }
+    .v2-accordion-body {
+      display: none;
+      padding: 0 10px 18px 66px;
+      color: rgba(23, 23, 26, 0.78);
+      font-size: 13.5px;
+    }
+    .v2-table-row.is-open .v2-accordion-body {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+    .v2-accordion-body img {
+      width: 160px;
+      height: 96px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    /* =========================================================================
+       VARIANT 3: DRAG STRIP TIMING LADDER
+       ========================================================================= */
+    .v3-pillars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+    .v3-pillar {
+      background: var(--obs-2);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 18px 20px;
+      text-align: left;
+      cursor: pointer;
+      color: #fff;
+      font-family: var(--font-sans);
+      transition: all 0.2s ease;
+    }
+    .v3-pillar:hover { border-color: rgba(234, 91, 12, 0.5); }
+    .v3-pillar.is-active {
+      background: linear-gradient(160deg, rgba(234, 91, 12, 0.18) 0%, rgba(14, 15, 19, 1) 80%);
+      border-color: var(--orange);
+    }
+    .v3-pillar-dist { font-family: var(--font-mono); font-size: 11px; color: var(--muted-light); text-transform: uppercase; letter-spacing: 0.05em; }
+    .v3-pillar-val { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: var(--orange); margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+    .v3-pillar-car { font-family: var(--font-display); font-size: 13.5px; font-weight: 700; color: #EFECE6; }
+    .v3-pillar-sub { font-size: 11.5px; color: var(--muted-light); margin-top: 2px; }
+
+    .v3-ladder { display: flex; flex-direction: column; gap: 10px; }
+    .v3-bar-item {
+      background: var(--obs-2);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .v3-bar-item.is-open { border-color: rgba(234, 91, 12, 0.55); }
+    .v3-bar-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: inherit;
+      padding: 12px 18px;
+      display: grid;
+      grid-template-columns: 36px 80px 260px 1fr 110px 110px;
+      gap: 16px;
+      align-items: center;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+    .v3-bar-thumb {
+      width: 80px;
+      height: 48px;
+      border-radius: 7px;
+      object-fit: cover;
+    }
+    .v3-track {
+      height: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .v3-track-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #EA5B0C 0%, #FF8A47 100%);
+    }
+    .v3-bar-detail {
+      display: none;
+      padding: 16px 18px 18px 148px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      gap: 20px;
+    }
+    .v3-bar-item.is-open .v3-bar-detail {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      align-items: center;
+    }
+    .v3-bar-detail img {
+      width: 100%;
+      height: 132px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    /* =========================================================================
+       VARIANT 4: CINEMA WIDESCREEN SHOWCASE + FILMSTRIP
+       ========================================================================= */
+    .v4-stage {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      min-height: 500px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #0B0C10;
+      display: flex;
+      align-items: flex-end;
+      margin-bottom: 16px;
+    }
+    .v4-stage-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .v4-stage-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(7,7,9,0.92) 0%, rgba(7,7,9,0.62) 48%, rgba(7,7,9,0.22) 100%),
+                  linear-gradient(180deg, rgba(7,7,9,0.15) 0%, rgba(7,7,9,0.88) 100%);
+    }
+    .v4-stage-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: end;
+    }
+    .v4-telemetry-box {
+      justify-self: end;
+      background: rgba(7, 7, 9, 0.72);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      min-width: 310px;
+    }
+    .v4-t-num {
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--orange);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .v4-t-num.is-white { color: #fff; }
+    .v4-t-lbl {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--muted-light);
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+    .v4-filmstrip {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .v4-strip-card {
+      background: var(--obs-2);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 6px;
+      cursor: pointer;
+      text-align: left;
+      color: #fff;
+      font-family: var(--font-sans);
+      transition: all 0.2s;
+    }
+    .v4-strip-card.is-active, .v4-strip-card:hover {
+      border-color: var(--orange);
+      transform: translateY(-2px);
+    }
+    .v4-strip-card img {
+      width: 100%;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    /* =========================================================================
+       VARIANT 5: BENTO HALL OF FAME
+       ========================================================================= */
+    .v5-bento {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 215px;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .v5-tile {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #101116;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      cursor: pointer;
+      text-align: left;
+      color: #fff;
+      font-family: var(--font-sans);
+      transition: border-color 0.22s, transform 0.22s;
+    }
+    .v5-tile:hover {
+      border-color: var(--orange);
+      transform: translateY(-2px);
+    }
+    .v5-tile.span-2x2 { grid-column: span 2; grid-row: span 2; }
+    .v5-tile.span-2x1 { grid-column: span 2; }
+    .v5-tile img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease;
+    }
+    .v5-tile:hover img { transform: scale(1.04); }
+    .v5-tile-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7,7,9,0.15) 0%, rgba(7,7,9,0.5) 45%, rgba(7,7,9,0.94) 100%);
+    }
+    .v5-tile-inner { position: relative; z-index: 2; }
+    .v5-tile-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 2;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(7, 7, 9, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #EFECE6;
+    }
+    .v5-tile.span-2x2 .v5-tile-tag {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #fff;
+    }
+    .v5-tile-metric {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--orange);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .v5-tile.span-2x2 .v5-tile-metric { font-size: 54px; margin-bottom: 8px; }
+    .v5-tile.span-2x1 .v5-tile-metric { font-size: 36px; margin-bottom: 6px; }
+    .v5-tile:not(.span-2x2):not(.span-2x1) .v5-tile-metric { font-size: 26px; margin-bottom: 4px; }
+
+    .v5-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(4, 4, 6, 0.82);
+      backdrop-filter: blur(10px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .v5-modal.is-open { display: flex; }
+    .v5-modal-card {
+      max-width: 720px;
+      width: 100%;
+      background: #101116;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    @media (max-width: 980px) {
+      .ed-head { grid-template-columns: 1fr; gap: 16px; }
+      .v1-podium { grid-template-columns: 1fr; }
+      .v1-split { grid-template-columns: 1fr; }
+      .v2-spread { grid-template-columns: 1fr; }
+      .v2-selector-strip { grid-template-columns: repeat(3, 1fr); }
+      .v3-pillars { grid-template-columns: 1fr 1fr; }
+      .v3-bar-btn { grid-template-columns: 32px 60px 1fr 80px; }
+      .v3-bar-btn .v3-track, .v3-bar-btn .v3-bar-spd { display: none; }
+      .v4-stage-content { grid-template-columns: 1fr; }
+      .v4-telemetry-box { justify-self: start; }
+      .v4-filmstrip { grid-template-columns: repeat(4, 1fr); }
+      .v5-bento { grid-template-columns: 1fr 1fr; }
+      .v5-tile.span-2x2, .v5-tile.span-2x1 { grid-column: span 2; grid-row: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="studio-bar">
+    <div class="studio-brand">
+      <img src="/assets/photos/gtt_logo_2025_compact.svg" alt="GoshaTurboTech" width="118" height="42">
+      <a href="/" class="studio-back">← Вернуться на сайт</a>
+    </div>
+    <div class="studio-tabs" id="studioTabs">
+      <button class="studio-tab is-active" data-tab="v1"><span class="studio-tab-num">01</span> Сплит + Большое фото</button>
+      <button class="studio-tab" data-tab="v2"><span class="studio-tab-num">02</span> Светлый Журнал Refive</button>
+      <button class="studio-tab" data-tab="v3"><span class="studio-tab-num">03</span> Шкала отрыва (Drag Strip)</button>
+      <button class="studio-tab" data-tab="v4"><span class="studio-tab-num">04</span> Кино-сцена + Пленка</button>
+      <button class="studio-tab" data-tab="v5"><span class="studio-tab-num">05</span> Bento Зал славы</button>
+    </div>
+  </header>
+
+  <!-- ==================== VARIANT 1 ==================== -->
+  <section class="variant-panel is-active" id="panel-v1">
+    <div class="concept-brief-wrap">
+      <div class="concept-brief">
+        <div>
+          <strong>Концепция 01 — «Сплит-протокол + Широкое фото болида» (Без верхнего подиума)</strong>
+          <p>Убрали верхние 3 карточки — сразу заголовок, фильтры по дистанциям и таблица рекордов, где правая карточка болида расширена по ширине (55% экрана) и вытянута по высоте, чтобы уравновесить список.</p>
+        </div>
+        <div class="concept-tags">
+          <span class="concept-tag">Без верхнего подиума</span>
+          <span class="concept-tag">Большое фото 55% ширины</span>
+          <span class="concept-tag">Фильтр по дистанциям</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-shell">
+      <div class="sec-inner" style="max-width: 1420px;">
+        <div class="ed-head">
+          <div class="ed-eyebrow">Более 15 лет непрерывных побед на дистанциях 402 м, 804 м, 1609 м и ледовых трассах.</div>
+          <div>
+            <h2 class="ed-title">Мировые рекорды и победы RDRC</h2>
+          </div>
+        </div>
+
+        <div class="v1-filter-bar">
+          <div class="v1-pills" id="v1Filters">
+            <button class="v1-pill is-active" data-dist="all">Все ключевые (12)</button>
+            <button class="v1-pill" data-dist="402m">402 м (1/4 мили)</button>
+            <button class="v1-pill" data-dist="804m">804 м (1/2 мили)</button>
+            <button class="v1-pill" data-dist="1mile">1000 м & 1 миля (400+ км/ч)</button>
+            <button class="v1-pill" data-dist="ice">Лед Байкала</button>
+          </div>
+          <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--muted-light);">Наводите на строку для смены болида</span>
+        </div>
+
+        <div class="v1-split">
+          <div id="v1Rows"></div>
+          <div class="v1-preview" id="v1Preview"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VARIANT 2 ==================== -->
+  <section class="variant-panel" id="panel-v2">
+    <div class="concept-brief-wrap">
+      <div class="concept-brief">
+        <div>
+          <strong>Концепция 02 — «Журнальный Зал Славы» (Светлая секция Warm Stone #EAE3DD)</strong>
+          <p>Возвращает чередование ритма Refive (темный #founder → <b>светлый #records</b> → темный #team). Огромный журнальный разворот с фото + лента-переключатель + раскрывающиеся строки протокола.</p>
+        </div>
+        <div class="concept-tags">
+          <span class="concept-tag">Разбивает сплошной черный</span>
+          <span class="concept-tag">Editorial разворот</span>
+          <span class="concept-tag">Аккордеон в таблице</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-shell v2-section">
+      <div class="sec-inner">
+        <div class="ed-head">
+          <div class="ed-eyebrow">Официальные протоколы DragDB, RDRC, Unlim 500+, Race 1000 и Дней скорости на Байкале.</div>
+          <div>
+            <h2 class="ed-title">Мировые рекорды GoshaTurboTech</h2>
+            <p class="ed-sub">Выберите веху из галереи чемпионов или раскройте любую строку протокола для просмотра деталей и фото болида.</p>
+          </div>
+        </div>
+
+        <div class="v2-spread" id="v2Spread"></div>
+        <div class="v2-selector-strip" id="v2Strip"></div>
+
+        <div class="v2-table-head">
+          <span>#</span>
+          <span>Автомобиль / Титул</span>
+          <span>Локация / Год</span>
+          <span style="text-align:right">Время</span>
+          <span style="text-align:right">Скорость</span>
+          <span></span>
+        </div>
+        <div id="v2Table"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VARIANT 3 ==================== -->
+  <section class="variant-panel" id="panel-v3">
+    <div class="concept-brief-wrap">
+      <div class="concept-brief">
+        <div>
+          <strong>Концепция 03 — «Шкала отрыва» (Drag Strip Timing Ladder)</strong>
+          <p>4 карточки-дисциплины сверху (402 м, 804 м, 1 миля, Лед), а ниже — визуальные полосы разгона с мини-фото, где глазами сразу видна разница между 7.526 сек и 9+ сек.</p>
+        </div>
+        <div class="concept-tags">
+          <span class="concept-tag">ДНК автоспорта</span>
+          <span class="concept-tag">Шкала отрыва</span>
+          <span class="concept-tag">Раскрытие по клику</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-shell">
+      <div class="sec-inner">
+        <div class="ed-head">
+          <div class="ed-eyebrow">Хронометраж по дисциплинам · Кликните по любой дисциплине или строке</div>
+          <div>
+            <h2 class="ed-title">Абсолютный хронометраж и рекорды</h2>
+          </div>
+        </div>
+
+        <div class="v3-pillars" id="v3Pillars"></div>
+        <div class="v3-ladder" id="v3Ladder"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VARIANT 4 ==================== -->
+  <section class="variant-panel" id="panel-v4">
+    <div class="concept-brief-wrap">
+      <div class="concept-brief">
+        <div>
+          <strong>Концепция 04 — «Кино-сцена + Пленка болидов» (Widescreen Spotlight)</strong>
+          <p>Одна мощная широкоформатная сцена болида со стеклянной панелью телеметрии и пленочной лентой миниатюр снизу. Остальные результаты базы (42+) убраны под аккуратную кнопку.</p>
+        </div>
+        <div class="concept-tags">
+          <span class="concept-tag">Максимум эмоций</span>
+          <span class="concept-tag">Компактная высота</span>
+          <span class="concept-tag">Живая база /api/records</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-shell">
+      <div class="sec-inner">
+        <div class="ed-head">
+          <div class="ed-eyebrow">Зал славы GTT · Листайте ленту болидов</div>
+          <div>
+            <h2 class="ed-title">Болиды-рекордсмены на дрэг-стрипе</h2>
+          </div>
+        </div>
+
+        <div class="v4-stage" id="v4Stage"></div>
+        <div class="v4-filmstrip" id="v4Strip"></div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line-light);padding-top:20px;">
+          <div style="font-size:13.5px;color:var(--muted-light);">Показаны 8 ключевых рекордов мира, Европы и России. Все заезды доступны в общем протоколе.</div>
+          <button class="btn-pill" id="v4ToggleArchive" onclick="toggleV4Archive()">Открыть весь протокол заездов (<span class="js-total-count">42</span>)</button>
+        </div>
+        <div id="v4ArchiveBox" style="display:none;margin-top:18px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VARIANT 5 ==================== -->
+  <section class="variant-panel" id="panel-v5">
+    <div class="concept-brief-wrap">
+      <div class="concept-brief">
+        <div>
+          <strong>Концепция 05 — «Bento Зал славы» (Масштаб карточки = масштаб рекорда)</strong>
+          <p>Асимметричная мозаика: абсолютный рекорд <b>Moses 7.526</b> и <b>Gallardo 409.55 км/ч</b> занимают главную площадь, а остальные рекорды мира и России образуют плотную витрину с модалкой-паспортом по клику.</p>
+        </div>
+        <div class="concept-tags">
+          <span class="concept-tag">Иерархия по значимости</span>
+          <span class="concept-tag">Витрина элиты</span>
+          <span class="concept-tag">Паспорт по клику</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-shell">
+      <div class="sec-inner">
+        <div class="ed-head">
+          <div class="ed-eyebrow">8 главных рекордов GTT · Кликните по любой карточке для деталей</div>
+          <div>
+            <h2 class="ed-title">Мировые рекорды и победы RDRC</h2>
+          </div>
+        </div>
+
+        <div class="v5-bento" id="v5Bento"></div>
+        <div style="display:flex;justify-content:center;">
+          <button class="btn-pill" onclick="toggleV5List()" id="v5MoreBtn">Показать полный список результатов (<span class="js-total-count">42</span>) ↓</button>
+        </div>
+        <div id="v5ListBox" style="display:none;margin-top:22px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal for Bento click -->
+  <div class="v5-modal" id="v5Modal" onclick="if(event.target===this)this.classList.remove('is-open')">
+    <div class="v5-modal-card" id="v5ModalBody"></div>
+  </div>
+
+<script>
+const RECORDS = [
+  {
+    id: 'moses', rank: '01',
+    car: 'NISSAN GT-R R35 GTT-1800 «MOSES»', short: 'GT-R R35 «MOSES»', brand: 'Nissan',
+    badge: 'Абсолютный рекорд GTT • 402 м', discipline: '402m', disciplineLabel: '1/4 мили (402 м)',
+    time: '7.526', timeNum: 7.526, speed: '304.36', speedNum: 304.36, hp: '1,800+ HP',
+    year: '2016', location: 'ОАЭ & UNLIM 500+ Греция', pilot: 'Команда GTT',
+    desc: 'Легендарные тесты в ОАЭ и UNLIM 500+ Greece. 7.526 сек со скоростью 304.36 км/ч — быстрейший результат на 402 м за всю историю ателье GoshaTurboTech.',
+    extraMetric: '1,800+ л.с. · Абсолютный ориентир 402 м',
+    img: '/assets/archive_tilda/gtr_moses.png'
+  },
+  {
+    id: 'draco', rank: '02',
+    car: 'NISSAN GT-R R35 «DRACO» #300', short: 'GT-R R35 «DRACO» #300', brand: 'Nissan',
+    badge: 'Рекорд RDRC • ProMod', discipline: '402m', disciplineLabel: '1/4 мили (402 м)',
+    time: '7.694', timeNum: 7.694, speed: '304.44', speedNum: 304.44, hp: '3,000+ HP',
+    year: '2024', location: 'RDRC • Заезд №537', pilot: 'Руслан Арефьев',
+    desc: 'Пилот Руслан Арефьев на этапе RDRC 2024 (заезд №537). Подтвержденный протокол DragDB. Скорость на выходе 1/2 мили превысила 323.88 км/ч.',
+    extraMetric: '3,000+ л.с. · 323.88 км/ч на 1/2 мили',
+    img: '/assets/cars/gtr_draco_promod_front.jpg'
+  },
+  {
+    id: 'kurdalagon', rank: '03',
+    car: 'NISSAN GT-R R35 «KURDALAGON»', short: 'GT-R R35 «KURDALAGON»', brand: 'Nissan',
+    badge: 'Рекорд Быково • RDRC', discipline: '402m', disciplineLabel: '1/4 мили (402 м)',
+    time: '7.766', timeNum: 7.766, speed: '300.00', speedNum: 300.00, hp: '1,650+ HP',
+    year: '26.10.2026', location: 'Трек-день RDRC Быково', pilot: 'Команда GTT',
+    desc: 'Свежайший подтвержденный рекорд команды GoshaTurboTech, зафиксированный на трек-дне в Быково в конце октября 2026 года.',
+    extraMetric: '1,650+ л.с. · Ровно 300.00 км/ч на финише',
+    img: '/assets/cars/gtr_kurdalagon_white.jpg'
+  },
+  {
+    id: 'rokot', rank: '04',
+    car: 'AUDI R8 V10 PLUS TT «ROKOT»', short: 'AUDI R8 TT «ROKOT»', brand: 'Audi',
+    badge: 'Рекорд России для Audi', discipline: '402m', disciplineLabel: '1/4 мили (402 м)',
+    time: '7.877', timeNum: 7.877, speed: '288.35', speedNum: 288.35, hp: '1,600+ HP',
+    year: '2026', location: 'RDRC RacePark', pilot: 'Э. Саркисян / Р. Арефьев',
+    desc: 'Эдуард Саркисян и Руслан Арефьев на болиде ателье GoshaTurboTech впервые в истории России вывели Audi из рубежа 8 секунд.',
+    extraMetric: '1,600+ л.с. · Первый Audi в РФ быстрее 8.0 сек',
+    img: '/assets/cars/audi_r8_tsmr_launch.jpg'
+  },
+  {
+    id: 'bezzubik', rank: '05',
+    car: 'LAMBORGHINI HURACAN TT «BEZZUBIK»', short: 'HURACÁN TT «BEZZUBIK»', brand: 'Lamborghini',
+    badge: 'Рекорд Европы • 804 м', discipline: '804m', disciplineLabel: '1/2 мили (804 м)',
+    time: '8.054', timeNum: 8.054, speed: '353.02', speedNum: 353.02, hp: '1,500+ HP',
+    year: 'Race 1000', location: 'Германия • Race 1000', pilot: 'Команда GTT',
+    desc: 'Официальный рекорд Европы на дистанции 804 м среди полноприводных суперкаров в Германии (353.02 км/ч) и 8.054 сек (283.46 км/ч) на 402 м.',
+    extraMetric: '353.02 км/ч на 804 м · 8.054 сек (402 м)',
+    img: '/assets/archive_tilda/huracan_bezzubik.webp'
+  },
+  {
+    id: 'gallardo', rank: '06',
+    car: 'LAMBORGHINI GALLARDO NERA TT', short: 'GALLARDO NERA TT', brand: 'Lamborghini',
+    badge: 'Мировой рекорд • 1 миля (1609 м)', discipline: '1mile', disciplineLabel: '1 миля (1609 м)',
+    time: '20.845', timeNum: 20.845, speed: '409.55', speedNum: 409.55, hp: '1,700+ HP',
+    year: 'Крит', location: 'Аэродром Крит, Греция', pilot: 'Гоша Перцхелия',
+    desc: 'Легендарная Черная Галлардо Гоши Перцхелии — первый болид из России, официально покоривший планку 400+ км/ч на дистанции 1 миля.',
+    extraMetric: '409.55 км/ч · Первый 400+ км/ч болид из РФ',
+    img: '/assets/archive_tilda/lamborghini_gallardo_nera.webp'
+  },
+  {
+    id: 'zelenka', rank: '07',
+    car: 'LAMBORGHINI HURACAN TT «ЗЕЛЕНКА»', short: 'HURACÁN TT «ЗЕЛЕНКА»', brand: 'Lamborghini',
+    badge: 'ОАЭ & Германия • 1000 м', discipline: '1mile', disciplineLabel: '1000 м / 402 м',
+    time: '8.373', timeNum: 8.373, speed: '344.60', speedNum: 344.60, hp: '1,500+ HP',
+    year: 'Rolling 50', location: 'ОАЭ & Германия (1000 м)', pilot: 'Команда GTT',
+    desc: '8.373 сек со скоростью 275.26 км/ч на 1/4 мили в ОАЭ и 344.60 км/ч на 1000 м в Германии (Rolling 50 1000). Культовый проект GoshaTurboTech.',
+    extraMetric: '344.60 км/ч на 1000 м · 8.373 сек (402 м)',
+    img: '/assets/photos/huracan_zelenka_gtt.jpg'
+  },
+  {
+    id: 'lucifer', rank: '08',
+    car: 'NISSAN GT-R R35 «LUCIFER» GTT #71', short: 'GT-R R35 «LUCIFER» #71', brand: 'Nissan',
+    badge: 'RDRC 2026 • 1-е место в классе', discipline: '804m', disciplineLabel: '402 м & Unlim 500+',
+    time: '8.400', timeNum: 8.400, speed: '343.67', speedNum: 343.67, hp: '1,850+ HP',
+    year: '2026', location: 'ОАЭ / RDRC / Unlim 500+', pilot: 'Гоша Перцхелия',
+    desc: 'Флагманский болид Гоши Перцхелии. 8.400 сек на 402 м в ОАЭ, победный заезд 8.551 сек на RDRC 2026 и 343.67 км/ч на Unlim 500+.',
+    extraMetric: '1,850+ л.с. · 343.67 км/ч на Unlim 500+',
+    img: '/assets/cars/gtr_lucifer_solo.jpg'
+  },
+  {
+    id: 'korzhik', rank: '09',
+    car: 'NISSAN GT-R R35 GTT «KORZHIK» #712', short: 'GT-R «KORZHIK» #712', brand: 'Nissan',
+    badge: 'Рекорд России • 1/2 мили', discipline: '804m', disciplineLabel: '1/2 мили (804 м)',
+    time: '8.602', timeNum: 8.602, speed: '334.41', speedNum: 334.41, hp: '1,600+ HP',
+    year: 'Московская миля', location: 'Московская миля / Быково', pilot: 'Николай Коржов',
+    desc: 'Пилот Николай Коржов. 8.602 сек (275.43 км/ч) на 402 м и официальный рекорд России на 1/2 мили — 13.435 сек со скоростью 334.41 км/ч.',
+    extraMetric: '13.435 сек (804 м) · 334.41 км/ч',
+    img: '/assets/cars/gtr_korzhik_712.jpg'
+  },
+  {
+    id: 'gyurza', rank: '10',
+    car: 'AUDI R8 V10 PLUS TT «GYURZA»', short: 'AUDI R8 TT «GYURZA»', brand: 'Audi',
+    badge: 'Абсолютный рекорд льда', discipline: 'ice', disciplineLabel: 'Лед озера Байкал',
+    time: '8.948', timeNum: 8.948, speed: '247.68', speedNum: 247.68, hp: '1,400+ HP',
+    year: '2022', location: 'Озеро Байкал • Дни скорости', pilot: 'Kiwamaru & GTT',
+    desc: 'Дни скорости на льду озера Байкал совместно с Kiwamaru. Абсолютный триумфатор ледовых заездов с места в истории России.',
+    extraMetric: 'Абсолютный рекорд льда · 247.68 км/ч по льду',
+    img: '/assets/archive_tilda/audi_r8_gyurza_ice.jpg'
+  },
+  {
+    id: 'gtt1200', rank: '11',
+    car: 'PORSCHE 911 TURBO (991.1) GTT-1200', short: 'PORSCHE 991.1 GTT-1200', brand: 'Porsche',
+    badge: 'Рекорд России и Европы', discipline: '804m', disciplineLabel: '402 м & 804 м',
+    time: '9.086', timeNum: 9.086, speed: '312.77', speedNum: 312.77, hp: '1,200+ HP',
+    year: 'RDRC', location: 'RDRC RacePark', pilot: 'Алексей Сагал',
+    desc: 'Пилот Алексей Сагал. Рекорд России и Европы для кузова 991.1 (9.086 с / 259.64 км/ч на 402 м), скорость на выходе 1/2 мили — 312.77 км/ч.',
+    extraMetric: '312.77 км/ч (804 м) · 9.086 сек (402 м)',
+    img: '/assets/cars/porsche_991_1200_white.jpg'
+  },
+  {
+    id: 'imba', rank: '12',
+    car: 'PORSCHE 911 TURBO S (992) GTT-IMBA', short: 'PORSCHE 992 GTT-IMBA', brand: 'Porsche',
+    badge: 'Мировой рекорд (сток турбо)', discipline: '402m', disciplineLabel: '1/4 мили (402 м)',
+    time: '9.167', timeNum: 9.167, speed: '236.92', speedNum: 236.92, hp: '1,050+ HP',
+    year: '2022–2025', location: 'RDRC', pilot: 'Мария Кутычкина',
+    desc: 'Пилот Мария Кутычкина. Мировой рекорд 9.252 сек на заводских турбинах, улучшенный на RDRC 2025 до 9.167 сек при скорости 236.92 км/ч.',
+    extraMetric: 'Мировой рекорд на штатных турбинах Porsche 992',
+    img: '/assets/cars/porsche_992_imba_silver.jpg'
+  }
+];
+
+let ALL_API_RECORDS = [];
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// Top Studio Switcher
+document.querySelectorAll('#studioTabs .studio-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#studioTabs .studio-tab').forEach(b => b.classList.remove('is-active'));
+    document.querySelectorAll('.variant-panel').forEach(p => p.classList.remove('is-active'));
+    btn.classList.add('is-active');
+    document.getElementById('panel-' + btn.dataset.tab).classList.add('is-active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+// ================= VARIANT 1 =================
+let v1Filter = 'all';
+let v1ActiveId = 'moses';
+
+function renderV1() {
+  renderV1Board();
+}
+
+function renderV1Board() {
+  const list = v1Filter === 'all' ? RECORDS : RECORDS.filter(r => r.discipline === v1Filter);
+  if (!list.find(r => r.id === v1ActiveId) && list.length) v1ActiveId = list[0].id;
+
+  document.getElementById('v1Rows').innerHTML = list.map((r, idx) => `
+    <button class="v1-row ${r.id === v1ActiveId ? 'is-active' : ''}"
+            onmouseenter="selectV1('${r.id}')" onclick="selectV1('${r.id}')">
+      <span class="v1-row-rank">${String(idx + 1).padStart(2, '0')}</span>
+      <span>
+        <span class="v1-row-name">${r.car}</span>
+        <span class="v1-row-meta">${r.badge} · ${r.location}</span>
+      </span>
+      <span class="v1-row-et">${r.time} <small style="font-size:11px;font-weight:500;opacity:.7">сек</small></span>
+      <span class="v1-row-spd">${r.speed} км/ч</span>
+    </button>
+  `).join('');
+
+  const cur = RECORDS.find(r => r.id === v1ActiveId) || list[0];
+  document.getElementById('v1Preview').innerHTML = `
+    <div class="v1-preview-media">
+      <img src="${cur.img}" alt="${escapeHtml(cur.car)}">
+      <div class="v1-preview-overlay"></div>
+      <span class="v1-preview-tag">${cur.badge}</span>
+    </div>
+    <div class="v1-preview-body">
+      <div style="font-family:var(--font-mono);font-size:11px;color:var(--orange);margin-bottom:4px;">${cur.disciplineLabel} · ${cur.year}</div>
+      <h3 style="margin:0 0 8px;font-family:var(--font-display);font-size:20px;font-weight:700;">${cur.car}</h3>
+      <p style="margin:0;font-size:13.5px;line-height:1.55;color:var(--muted-light);">${cur.desc}</p>
+      <div class="v1-preview-stats">
+        <div><div class="v1-stat-lbl">Время</div><div class="v1-stat-val is-orange">${cur.time} с</div></div>
+        <div><div class="v1-stat-lbl">Скорость</div><div class="v1-stat-val">${cur.speed} км/ч</div></div>
+        <div><div class="v1-stat-lbl">Мощность</div><div class="v1-stat-val">${cur.hp}</div></div>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button class="btn-pill is-primary" style="flex:1;justify-content:center;">Паспорт болида →</button>
+        <button class="btn-pill">▶ Видео</button>
+      </div>
+    </div>
+  `;
+}
+
+window.selectV1 = function(id) { v1ActiveId = id; renderV1Board(); };
+document.querySelectorAll('#v1Filters .v1-pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#v1Filters .v1-pill').forEach(b => b.classList.remove('is-active'));
+    btn.classList.add('is-active');
+    v1Filter = btn.dataset.dist;
+    renderV1Board();
+  });
+});
+
+// ================= VARIANT 2 =================
+let v2ActiveId = 'moses';
+const v2FeaturedIds = ['moses', 'draco', 'rokot', 'bezzubik', 'gallardo', 'gyurza'];
+
+function renderV2() {
+  const cur = RECORDS.find(r => r.id === v2ActiveId) || RECORDS[0];
+  const isSpeedLead = cur.id === 'gallardo' || cur.id === 'bezzubik';
+  document.getElementById('v2Spread').innerHTML = `
+    <div class="v2-spread-photo">
+      <img src="${cur.img}" alt="${escapeHtml(cur.car)}">
+      <span class="v2-spread-stamp">${cur.location} · ${cur.year}</span>
+    </div>
+    <div class="v2-spread-copy">
+      <div>
+        <div class="v2-kicker">${cur.badge}</div>
+        <div class="v2-giant-stat">
+          <div class="v2-giant-num">${isSpeedLead ? cur.speed : cur.time}</div>
+          <div class="v2-giant-unit">${isSpeedLead ? 'км/ч на выходе<br>дистанция ' + cur.disciplineLabel : 'секунды на финише<br>' + cur.speed + ' км/ч · ' + cur.disciplineLabel}</div>
+        </div>
+        <h3 class="v2-spread-car">${cur.car}</h3>
+        <p class="v2-spread-desc">${cur.desc}</p>
+      </div>
+      <div>
+        <div class="v2-meta-grid">
+          <div><div class="v2-meta-lbl">Пилот</div><div class="v2-meta-val">${cur.pilot}</div></div>
+          <div><div class="v2-meta-lbl">Мощность</div><div class="v2-meta-val">${cur.hp}</div></div>
+          <div><div class="v2-meta-lbl">Ориентир</div><div class="v2-meta-val">${cur.time} с / ${cur.speed} км/ч</div></div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn-pill is-primary">Открыть паспорт болида →</button>
+          <button class="btn-pill" style="color:#17171A;border-color:rgba(23,23,26,0.22);">Смотреть видео заезда</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('v2Strip').innerHTML = v2FeaturedIds.map(id => {
+    const r = RECORDS.find(x => x.id === id);
+    return `
+      <button class="v2-thumb-btn ${r.id === v2ActiveId ? 'is-active' : ''}" onclick="selectV2('${r.id}')">
+        <img src="${r.img}" alt="${escapeHtml(r.short)}">
+        <div class="v2-thumb-time">${r.id === 'gallardo' ? r.speed + ' км/ч' : r.time + ' сек'}</div>
+        <div class="v2-thumb-title">${r.short}</div>
+      </button>
+    `;
+  }).join('');
+
+  document.getElementById('v2Table').innerHTML = RECORDS.map((r, i) => `
+    <div class="v2-table-row ${i === 0 ? 'is-open' : ''}">
+      <button class="v2-table-trigger" onclick="this.parentElement.classList.toggle('is-open')">
+        <span style="font-family:var(--font-mono);font-size:12px;color:${i < 3 ? 'var(--orange)' : 'var(--muted-dark)'};font-weight:700;">${String(i + 1).padStart(2, '0')}</span>
+        <span>
+          <strong style="font-family:var(--font-display);font-size:15.5px;display:block;">${r.car}</strong>
+          <span style="font-size:12px;color:var(--muted-dark);">${r.badge}</span>
+        </span>
+        <span style="font-size:12.5px;color:var(--muted-dark);">${r.location}</span>
+        <span style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--orange);text-align:right;font-variant-numeric:tabular-nums;">${r.time} с</span>
+        <span style="font-family:var(--font-mono);font-size:13px;text-align:right;font-variant-numeric:tabular-nums;">${r.speed} км/ч</span>
+        <span style="text-align:right;font-family:var(--font-mono);color:var(--muted-dark);">+</span>
+      </button>
+      <div class="v2-accordion-body">
+        <img src="${r.img}" alt="${escapeHtml(r.car)}">
+        <div>
+          <div style="font-weight:700;color:var(--ink-dark);margin-bottom:4px;">${r.extraMetric} · Пилот: ${r.pilot}</div>
+          <p style="margin:0;line-height:1.5;">${r.desc}</p>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+window.selectV2 = function(id) { v2ActiveId = id; renderV2(); };
+
+// ================= VARIANT 3 =================
+let v3Discipline = 'all';
+const v3PillarDefs = [
+  { key: 'all', dist: '402 м (1/4 мили) · Абсолют', val: '7.526 сек', car: 'GT-R R35 «MOSES»', sub: '304.36 км/ч · Все заезды' },
+  { key: '804m', dist: '804 м (1/2 мили) · Европа', val: '353.02 км/ч', car: 'HURACÁN «BEZZUBIK»', sub: 'Рекорд Европы AWD · Race 1000' },
+  { key: '1mile', dist: '1 Миля (1609 м) · Крит', val: '409.55 км/ч', car: 'GALLARDO NERA TT', sub: 'Первый болид из РФ за 400+ км/ч' },
+  { key: 'ice', dist: 'Лед Байкала · С места', val: '8.948 сек', car: 'AUDI R8 «GYURZA»', sub: 'Абсолютный рекорд России на льду' }
+];
+
+function renderV3() {
+  document.getElementById('v3Pillars').innerHTML = v3PillarDefs.map(p => `
+    <button class="v3-pillar ${v3Discipline === p.key ? 'is-active' : ''}" onclick="setV3Disc('${p.key}')">
+      <div class="v3-pillar-dist">${p.dist}</div>
+      <div class="v3-pillar-val">${p.val}</div>
+      <div class="v3-pillar-car">${p.car}</div>
+      <div class="v3-pillar-sub">${p.sub}</div>
+    </button>
+  `).join('');
+
+  const items = v3Discipline === 'all' ? RECORDS.filter(r => r.id !== 'gallardo') : RECORDS.filter(r => r.discipline === v3Discipline);
+  document.getElementById('v3Ladder').innerHTML = items.map((r, i) => {
+    const pct = r.id === 'gallardo' ? 100 : Math.max(38, Math.min(98, Math.round(100 - (r.timeNum - 7.526) * 24)));
+    return `
+      <div class="v3-bar-item ${i === 0 ? 'is-open' : ''}">
+        <button class="v3-bar-btn" onclick="this.parentElement.classList.toggle('is-open')">
+          <span style="font-family:var(--font-mono);font-size:12px;color:${i < 3 ? 'var(--orange)' : 'var(--muted-light)'};font-weight:700;">${String(i + 1).padStart(2, '0')}</span>
+          <img class="v3-bar-thumb" src="${r.img}" alt="${escapeHtml(r.short)}">
+          <div>
+            <div style="font-family:var(--font-display);font-weight:700;font-size:15px;color:#fff;">${r.short}</div>
+            <div style="font-size:11.5px;color:var(--muted-light);">${r.badge}</div>
+          </div>
+          <div class="v3-track"><div class="v3-track-fill" style="width:${pct}%;"></div></div>
+          <div style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--orange);text-align:right;font-variant-numeric:tabular-nums;">${r.time} <small style="font-size:11px;opacity:.7">с</small></div>
+          <div class="v3-bar-spd" style="font-family:var(--font-mono);font-size:13px;text-align:right;color:#EFECE6;">${r.speed} км/ч</div>
+        </button>
+        <div class="v3-bar-detail">
+          <img src="${r.img}" alt="${escapeHtml(r.car)}">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:11px;color:var(--orange);margin-bottom:4px;">${r.location} · ${r.year} · ${r.hp}</div>
+            <h4 style="margin:0 0 6px;font-family:var(--font-display);font-size:18px;">${r.car}</h4>
+            <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted-light);line-height:1.5;">${r.desc}</p>
+            <span style="font-family:var(--font-mono);font-size:11.5px;color:#fff;background:rgba(255,255,255,0.08);padding:5px 10px;border-radius:6px;">${r.extraMetric}</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+window.setV3Disc = function(k) { v3Discipline = k; renderV3(); };
+
+// ================= VARIANT 4 =================
+let v4Idx = 0;
+const v4Showcase = RECORDS.slice(0, 8);
+
+function renderV4() {
+  const r = v4Showcase[v4Idx];
+  document.getElementById('v4Stage').innerHTML = `
+    <img class="v4-stage-bg" src="${r.img}" alt="${escapeHtml(r.car)}">
+    <div class="v4-stage-scrim"></div>
+    <div class="v4-stage-content">
+      <div>
+        <span class="v1-badge" style="background:var(--orange);border-color:var(--orange);margin-bottom:14px;display:inline-block;">${r.badge}</span>
+        <h3 style="margin:0 0 10px;font-family:var(--font-display);font-size:clamp(24px,3vw,38px);font-weight:700;line-height:1.08;">${r.car}</h3>
+        <p style="margin:0 0 18px;font-size:14.5px;line-height:1.6;color:rgba(239,236,230,0.82);max-width:540px;">${r.desc}</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn-pill is-primary">Паспорт болида →</button>
+          <button class="btn-pill">▶ Смотреть заезд</button>
+          <button class="btn-pill" onclick="v4Idx=(v4Idx+1)%${v4Showcase.length};renderV4();">Следующий рекорд →</button>
+        </div>
+      </div>
+      <div class="v4-telemetry-box">
+        <div>
+          <div class="v4-t-num">${r.id === 'gallardo' ? r.speed : r.time}</div>
+          <div class="v4-t-lbl">${r.id === 'gallardo' ? 'км/ч (1 миля)' : 'сек · 1/4 мили'}</div>
+        </div>
+        <div>
+          <div class="v4-t-num is-white">${r.id === 'gallardo' ? r.time : r.speed}</div>
+          <div class="v4-t-lbl">${r.id === 'gallardo' ? 'сек (1609 м)' : 'км/ч на выходе'}</div>
+        </div>
+        <div style="grid-column:span 2;border-top:1px solid rgba(255,255,255,0.1);padding-top:12px;display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11.5px;color:rgba(239,236,230,0.75);">
+          <span>${r.hp}</span>
+          <span>${r.location}</span>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('v4Strip').innerHTML = v4Showcase.map((item, i) => `
+    <button class="v4-strip-card ${i === v4Idx ? 'is-active' : ''}" onclick="v4Idx=${i};renderV4();">
+      <img src="${item.img}" alt="${escapeHtml(item.short)}">
+      <div style="font-family:var(--font-mono);font-size:11px;color:var(--orange);font-weight:700;">${item.id === 'gallardo' ? item.speed + ' км/ч' : item.time + ' с'}</div>
+      <div style="font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.short}</div>
+    </button>
+  `).join('');
+
+  renderFullProtocolBox('v4ArchiveBox');
+}
+
+window.toggleV4Archive = function() {
+  const box = document.getElementById('v4ArchiveBox');
+  const open = box.style.display === 'none';
+  box.style.display = open ? 'block' : 'none';
+  const count = ALL_API_RECORDS.length || RECORDS.length;
+  document.getElementById('v4ToggleArchive').innerHTML = open
+    ? 'Скрыть полный протокол ↑'
+    : `Открыть весь протокол заездов (${count})`;
+};
+
+// ================= VARIANT 5 =================
+const v5Layout = [
+  { id: 'moses', cls: 'span-2x2' },
+  { id: 'gallardo', cls: 'span-2x1' },
+  { id: 'draco', cls: '' },
+  { id: 'rokot', cls: '' },
+  { id: 'bezzubik', cls: '' },
+  { id: 'kurdalagon', cls: '' },
+  { id: 'gyurza', cls: '' },
+  { id: 'imba', cls: '' }
+];
+
+function renderV5() {
+  document.getElementById('v5Bento').innerHTML = v5Layout.map(slot => {
+    const r = RECORDS.find(x => x.id === slot.id);
+    const isSpd = r.id === 'gallardo' || r.id === 'bezzubik';
+    return `
+      <button class="v5-tile ${slot.cls}" onclick="openV5Modal('${r.id}')">
+        <img src="${r.img}" alt="${escapeHtml(r.car)}">
+        <div class="v5-tile-scrim"></div>
+        <span class="v5-tile-tag">${r.badge}</span>
+        <div class="v5-tile-inner">
+          <div class="v5-tile-metric">${isSpd ? r.speed : r.time} <span style="font-size:13px;font-family:var(--font-mono);color:rgba(255,255,255,0.75);font-weight:600;">${isSpd ? 'км/ч' : 'сек'}</span></div>
+          <div style="font-family:var(--font-display);font-size:${slot.cls === 'span-2x2' ? '22px' : '15.5px'};font-weight:700;margin-bottom:3px;">${r.short}</div>
+          <div style="font-size:12px;color:rgba(239,236,230,0.68);">${r.extraMetric}</div>
+        </div>
+      </button>
+    `;
+  }).join('');
+
+  renderFullProtocolBox('v5ListBox');
+}
+
+window.openV5Modal = function(id) {
+  const r = RECORDS.find(x => x.id === id);
+  document.getElementById('v5ModalBody').innerHTML = `
+    <img src="${r.img}" style="width:100%;height:320px;object-fit:cover;display:block;">
+    <div style="padding:24px;">
+      <div style="font-family:var(--font-mono);font-size:11.5px;color:var(--orange);margin-bottom:6px;">${r.badge} · ${r.location}</div>
+      <h3 style="margin:0 0 10px;font-family:var(--font-display);font-size:24px;font-weight:700;">${r.car}</h3>
+      <p style="margin:0 0 18px;font-size:14px;line-height:1.6;color:var(--muted-light);">${r.desc}</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,0.1);padding-top:16px;gap:12px;flex-wrap:wrap;">
+        <div style="font-family:var(--font-mono);font-size:13px;"><b style="color:var(--orange);font-size:18px;">${r.time} с</b> · ${r.speed} км/ч · ${r.hp}</div>
+        <button class="btn-pill" onclick="document.getElementById('v5Modal').classList.remove('is-open')">Закрыть</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('v5Modal').classList.add('is-open');
+};
+
+window.toggleV5List = function() {
+  const box = document.getElementById('v5ListBox');
+  const open = box.style.display === 'none';
+  box.style.display = open ? 'block' : 'none';
+  const count = ALL_API_RECORDS.length || RECORDS.length;
+  document.getElementById('v5MoreBtn').textContent = open
+    ? 'Скрыть полный список ↑'
+    : `Показать полный список результатов (${count}) ↓`;
+};
+
+function renderFullProtocolBox(targetId) {
+  const el = document.getElementById(targetId);
+  if (!el) return;
+  const rows = ALL_API_RECORDS.length ? ALL_API_RECORDS : RECORDS;
+  el.innerHTML = rows.map((item, i) => {
+    const title = item.car || '';
+    const note = item.year || item.location || 'Официальный протокол RDRC';
+    const tel = item.telemetry || `${item.time} сек • ${item.speed} км/ч`;
+    const parts = tel.split('•').map(s => s.trim());
+    return `
+      <div style="display:grid;grid-template-columns:40px 1fr 125px 120px;gap:12px;padding:12px 10px;border-bottom:1px solid rgba(255,255,255,0.08);align-items:center;">
+        <span style="font-family:var(--font-mono);font-size:12px;color:var(--muted-light);">${String(i + 1).padStart(2, '0')}</span>
+        <span><strong style="font-family:var(--font-display);font-size:14.5px;">${escapeHtml(title)}</strong> <span style="font-size:12px;color:var(--muted-light);margin-left:8px;">${escapeHtml(note)}</span></span>
+        <span style="font-family:var(--font-display);font-weight:700;color:var(--orange);text-align:right;">${escapeHtml(parts[0] || '—')}</span>
+        <span style="font-family:var(--font-mono);font-size:12.5px;text-align:right;">${escapeHtml(parts[1] || '—')}</span>
+      </div>
+    `;
+  }).join('');
+}
+
+async function hydrateFromLiveAPI() {
+  try {
+    const res = await fetch('/api/records');
+    if (!res.ok) return;
+    const data = await res.json();
+    if (Array.isArray(data) && data.length) {
+      ALL_API_RECORDS = data;
+      document.querySelectorAll('.js-total-count').forEach(el => {
+        el.textContent = data.length;
+      });
+      renderFullProtocolBox('v4ArchiveBox');
+      renderFullProtocolBox('v5ListBox');
+    }
+  } catch (e) {}
+}
+
+renderV1();
+renderV2();
+renderV3();
+renderV4();
+renderV5();
+hydrateFromLiveAPI();
+</script>
+</body>
+</html>
