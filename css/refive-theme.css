@@ -2416,4 +2416,108 @@ section.refive-dark:not(.hero) > :not(.hangar-smoke-fx) {
   }
 }
 
+/* ==========================================================================
+   MOBILE UX & RESPONSIVE POLISH (<= 768px / <= 640px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .hero .hero-content {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+    padding: 0 18px 28px !important;
+  }
+  .hero .hero-title {
+    font-size: clamp(32px, 9.2vw, 44px) !important;
+    line-height: 0.98 !important;
+    padding-bottom: 16px !important;
+    margin-bottom: 0 !important;
+    width: 100% !important;
+  }
+  .hero .hero-description {
+    max-width: 100% !important;
+    width: 100% !important;
+    font-size: 14px !important;
+    line-height: 1.52 !important;
+    margin: 0 !important;
+  }
+  .hero .hero-telemetry-bar {
+    width: 100% !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    padding: 14px 0 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+  }
+  .hero .telemetry-item .value {
+    font-size: 22px !important;
+  }
+  .hero .telemetry-item .label {
+    font-size: 10.5px !important;
+    line-height: 1.3 !important;
+  }
+  .hangar-bg-switcher {
+    display: none !important;
+  }
+  .gtt-contact-heading {
+    font-size: clamp(22px, 6.2vw, 32px) !important;
+    line-height: 1.12 !important;
+    word-break: break-word;
+  }
+  .official-footer {
+    padding-bottom: 92px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .hangar-section .project-category-tabs {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 999px !important;
+    gap: 4px !important;
+    padding: 4px !important;
+  }
+  .hangar-section .category-tab-btn {
+    padding: 10px 8px !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+  }
+  .hangar-section .cat-title {
+    font-size: 11px !important;
+    letter-spacing: 0.02em !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .hangar-section .cat-count {
+    font-size: 10px !important;
+    padding: 2px 7px !important;
+    flex-shrink: 0 !important;
+  }
+  .marquee-card {
+    width: 82vw !important;
+    max-width: 340px !important;
+    height: 220px !important;
+  }
+  .gtt-map-mode-switch {
+    top: 10px !important;
+    left: 10px !important;
+    gap: 4px !important;
+    padding: 4px !important;
+  }
+  .gtt-map-mode-btn {
+    padding: 6px 10px !important;
+    font-size: 11px !important;
+  }
+  section.refive-dark:not(.hero)::before {
+    width: calc(100% - 24px) !important;
+  }
+}
+
+
 
