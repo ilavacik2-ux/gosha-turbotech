@@ -102,13 +102,5 @@
     "img": "assets/gallery/rdrc_paddock_bmw_m5_gtr.jpg",
     "sort_order": 13,
     "object_position": null
-  },
-  {
-    "id": "gal_19",
-    "tag": "RDRC",
-    "title": "Пара Lamborghini Huracan TT GTT",
-    "img": "assets/gallery/rdrc_lamborghinis_pair_paddock.jpg",
-    "sort_order": 14,
-    "object_position": null
   }
 ]

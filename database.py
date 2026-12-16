@@ -1313,8 +1313,7 @@ def seed_initial_data(cursor):
         {"id": "gal_13", "tag": "RDRC // LUCIFER", "title": "Гоша Перцхелия в GT-R R35 «Lucifer»", "img": "assets/photos/pilot_draco_sarkisyan.jpg"},
         {"id": "gal_15", "tag": "RDRC", "title": "Dodge Challenger SRT на прогреве", "img": "assets/gallery/rdrc_challenger_burnout.jpg"},
         {"id": "gal_17", "tag": "RDRC", "title": "Nissan GT-R R35", "img": "assets/gallery/rdrc_gtr_rear_exhaust.jpg"},
-        {"id": "gal_18", "tag": "RDRC БЫКОВО", "title": "Паддок RDRC Быково: боксы GTT", "img": "assets/gallery/rdrc_paddock_bmw_m5_gtr.jpg"},
-        {"id": "gal_19", "tag": "RDRC", "title": "Пара Lamborghini Huracan TT GTT", "img": "assets/gallery/rdrc_lamborghinis_pair_paddock.jpg"}
+        {"id": "gal_18", "tag": "RDRC БЫКОВО", "title": "Паддок RDRC Быково: боксы GTT", "img": "assets/gallery/rdrc_paddock_bmw_m5_gtr.jpg"}
     ]
     for idx, gal in enumerate(default_gallery):
         cursor.execute("INSERT OR REPLACE INTO gallery (id, tag, title, img, sort_order) VALUES (?, ?, ?, ?, ?)",

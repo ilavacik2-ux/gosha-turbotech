@@ -4415,11 +4415,11 @@ window.openYandexNavi = function(event, link) {
   const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   if (!isMobile) {
     if (event) event.preventDefault();
-    window.open('https://yandex.ru/maps/?rtext=~55.7088,37.3849&rtt=auto', '_blank', 'noopener,noreferrer');
+    window.open('https://yandex.ru/maps/?rtext=~55.70845,37.38530&rtt=auto', '_blank', 'noopener,noreferrer');
     return;
   }
   // On mobile devices, try deep link into app with timer fallback to web
-  const webFallback = 'https://yandex.ru/maps/?rtext=~55.7088,37.3849&rtt=auto';
+  const webFallback = 'https://yandex.ru/maps/?rtext=~55.70845,37.38530&rtt=auto';
   const start = Date.now();
   setTimeout(() => {
     // If user is still on page after 1.2s, app wasn't launched -> open web maps
@@ -7055,7 +7055,7 @@ window.setGttMapMode = function(mode) {
     hybrid: 'sat,skl'
   };
   const targetQuery = modeParams[mode] || 'map&theme=dark';
-  const baseUrl = 'https://yandex.ru/map-widget/v1/?ll=37.3849%2C55.7088&z=16&pt=37.3849%2C55.7088,pm2orgm&l=' + targetQuery;
+  const baseUrl = 'https://yandex.ru/map-widget/v1/?ll=37.38530%2C55.70845&z=16&pt=37.38530%2C55.70845,pm2orgm&l=' + targetQuery;
   if ((frame.getAttribute('data-current-mode') || 'dark') !== mode) {
     frame.setAttribute('data-current-mode', mode);
     frame.src = baseUrl;

@@ -2398,6 +2398,10 @@ section.refive-dark:not(.hero)::before {
   z-index: 1 !important;
 }
 
+.marquee-card-tag {
+  display: none !important;
+}
+
 section.refive-dark:not(.hero) > :not(.hangar-smoke-fx) {
   position: relative;
   z-index: 3;
