@@ -1,0 +1,22 @@
+sheet(6,'Размеры на чёрно-белом виде','СХЕМА   /   мм','≈  Требует проверки по месту.   *  Размер из образца.   Фотографическая реконструкция без масштаба.')
+c.drawImage('02 Фасад ЧБ.png',45,35,330,220)
+def pd(a,b,p,q,t,v=False):
+ def ll(x,y,u,z,w=.19):
+  pts=(y,x,z,u) if v else (x,y,u,z)
+  seg(*pts,w+.42,'#ffffff');seg(*pts,w)
+ d=1 if q>p else -1
+ for x in (a,b):ll(x,p,x,q+d*1.6,.12)
+ ll(a-1.6,q,b+1.6,q)
+ for x in (a,b):ll(x-1,q-1,x+1,q+1,.32)
+ mid=(a+b)/2
+ c.saveState();c.translate(*((q-3,mid) if v else (mid,q+3)));c.rotate(90 if v else 0)
+ w=pdfmetrics.stringWidth(t,'A',3.65)
+ c.setFillColorRGB(1,1,1);c.rect(-w/2-1,-2.35,w+2,4.7,stroke=0,fill=1)
+ txt(0,-1.2,t,3.65,'center',False,black);c.restoreState()
+for a,b,t in [(109,190,'2 000'),(190,231,'920'),(231,311,'≈1 980')]:pd(a,b,62,81,t)
+pd(109,311,170,181,'≈4 900');pd(103,317,203,217,'5 172*')
+pd(81,340,41,26,'≈6 000');pd(60,360,41,15,'7 055*')
+pd(41,217,60,27,'≈5 000',True);pd(62,139,190,216,'≈2 170',True)
+for a,b,t in [(41,62,'≈450'),(62,139,'≈2 170'),(139,142,'100'),(142,170,'1 000'),(176,203,'700')]:pd(a,b,311 if b<175 else 317,391,t,True)
+pd(62,170,330,404,'≈3 270',True)
+end()

@@ -9,7 +9,7 @@
   },
   {
     "id": "gal_2",
-    "tag": "BURNOUT SMOKE",
+    "tag": "RDRC",
     "title": "Dodge Demon",
     "img": "assets/cars/dodge_burnout_sunset.jpg",
     "sort_order": 2,
@@ -17,7 +17,7 @@
   },
   {
     "id": "gal_3",
-    "tag": "3000+ HP RDRC",
+    "tag": "3000+ HP",
     "title": "Nissan GT-R R35 «Draco»",
     "img": "assets/cars/gtr_draco_promod_front.jpg",
     "sort_order": 3,
@@ -33,106 +33,82 @@
   },
   {
     "id": "gal_5",
-    "tag": "CHAMPIONSHIP WINNER",
-    "title": "Nissan GT-R R35 Lucifer",
+    "tag": "RDRC",
+    "title": "Nissan GT-R R35 «Lucifer»",
     "img": "assets/cars/gtr_lucifer_solo.jpg",
     "sort_order": 5,
     "object_position": null
   },
   {
     "id": "gal_7",
-    "tag": "MIDNIGHT BLUE",
-    "title": "Nissan GT-R R35 #888 Sunset Pass",
+    "tag": "RDRC",
+    "title": "Nissan GT-R R35 #888",
     "img": "assets/photos/gtr_blue_888_rdrc.jpg",
-    "sort_order": 7,
+    "sort_order": 6,
     "object_position": null
   },
   {
     "id": "gal_8",
-    "tag": "CHIEF MOTORSPORT ENGINEER",
+    "tag": "GTT",
     "title": "Гоша Перцхелия на стрипе RDRC",
     "img": "assets/photos/gosha_on_track.jpg",
-    "sort_order": 8,
+    "sort_order": 7,
     "object_position": null
   },
   {
     "id": "gal_9",
-    "tag": "ATELIER GARAGE",
-    "title": "Бокс GTT: Паддок команды & Nissan GT-R",
+    "tag": "RDRC БЫКОВО",
+    "title": "Боксы GTT в паддоке RDRC",
     "img": "assets/cars/bmw_m5_paddock_front.jpg",
-    "sort_order": 9,
+    "sort_order": 8,
     "object_position": null
   },
   {
     "id": "gal_10",
-    "tag": "TWIN TURBO V8",
-    "title": "BMW M5 G90 GTT",
+    "tag": "RDRC",
+    "title": "BMW M5 GTT",
     "img": "assets/cars/bmw_m5_rdrc_race.jpg",
-    "sort_order": 10,
-    "object_position": null
-  },
-  {
-    "id": "gal_11",
-    "tag": "TWIN TURBO V10",
-    "title": "Huracan Twin Turbo «Зеленка» GTT",
-    "img": "assets/cars/huracan_green_bezzubik_track.jpg",
-    "sort_order": 11,
-    "object_position": null
-  },
-  {
-    "id": "gal_12",
-    "tag": "BILLET MOTORSPORT",
-    "title": "VR38 Billet & Дрэг-подвеска",
-    "img": "assets/cars/gtr_draco_connections.jpg",
-    "sort_order": 12,
+    "sort_order": 9,
     "object_position": null
   },
   {
     "id": "gal_13",
-    "tag": "PARC FERMÉ",
-    "title": "Пилот Саркисян & Draco GTT",
+    "tag": "RDRC // LUCIFER",
+    "title": "Гоша Перцхелия в GT-R R35 «Lucifer»",
     "img": "assets/photos/pilot_draco_sarkisyan.jpg",
-    "sort_order": 13,
+    "sort_order": 10,
     "object_position": null
   },
   {
     "id": "gal_15",
-    "tag": "RDRC BURNOUT",
-    "title": "Challenger SRT // Облако дыма",
+    "tag": "RDRC",
+    "title": "Dodge Challenger SRT на прогреве",
     "img": "assets/gallery/rdrc_challenger_burnout.jpg",
-    "sort_order": 15,
-    "object_position": null
-  },
-  {
-    "id": "gal_16",
-    "tag": "1500+ HP V10 TT",
-    "title": "Huracan TT на стартовом створе",
-    "img": "assets/gallery/rdrc_lamborghini_green_front.jpg",
-    "sort_order": 16,
+    "sort_order": 11,
     "object_position": null
   },
   {
     "id": "gal_17",
-    "tag": "TITANIUM CRAFT",
-    "title": "GT-R R35 // GTT Titanium Exhaust",
+    "tag": "RDRC",
+    "title": "Nissan GT-R R35",
     "img": "assets/gallery/rdrc_gtr_rear_exhaust.jpg",
-    "sort_order": 17,
+    "sort_order": 12,
     "object_position": null
   },
   {
     "id": "gal_18",
-    "tag": "GTT MOTORSPORT BOX",
-    "title": "Паддок GTT: BMW M5 G90 & GT-R",
+    "tag": "RDRC БЫКОВО",
+    "title": "Паддок RDRC Быково: боксы GTT",
     "img": "assets/gallery/rdrc_paddock_bmw_m5_gtr.jpg",
-    "sort_order": 18,
+    "sort_order": 13,
     "object_position": null
   },
   {
     "id": "gal_19",
-    "tag": "TWIN V10 ARSENAL",
+    "tag": "RDRC",
     "title": "Пара Lamborghini Huracan TT GTT",
     "img": "assets/gallery/rdrc_lamborghinis_pair_paddock.jpg",
-    "sort_order": 19,
+    "sort_order": 14,
     "object_position": null
   }
 ]

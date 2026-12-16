@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Manrope:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=20261209_v7">
-  <link rel="stylesheet" href="css/refive-theme.css?v=20261210_v24">
+  <link rel="stylesheet" href="css/refive-theme.css?v=20261216_v33">
   <style>
     html, body { background-color: #070709 !important; color: #fff; margin: 0; }
  #preloader { position: fixed; inset: 0; z-index: 999999; background: #070709; display: flex; align-items: center; justify-content: center; transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.5s ease; }
@@ -35,6 +35,8 @@
   </style>
 </head>
 <body class="is-loading">
+
+  <div class="gtt-scroll-progress" id="gttScrollProgress" aria-hidden="true"></div>
 
   <!-- Original Cinematic Preloader -->
   <div id="preloader">
@@ -73,13 +75,8 @@
         <button class="lang-btn" id="langEn" onclick="setLanguage('en')">EN</button>
       </div>
 
-      <!-- Social Media Icons (Telegram, VK, YouTube) -->
+      <!-- Social Media Icons (VK, YouTube) -->
       <div class="header-social-links">
-        <a href="https://t.me/goshaturbotech" target="_blank" rel="noopener" class="nav-social-btn tg-btn" title="Telegram канал GoshaTurboTech" aria-label="Telegram">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor">
-            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.52 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .39z"/>
-          </svg>
-        </a>
         <a href="https://vk.ru/goshaturbotech" target="_blank" rel="noopener" class="nav-social-btn vk-btn" title="ВКонтакте GoshaTurboTech" aria-label="VK">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor">
             <path d="M12.785 17.5c-6.19 0-9.72-4.24-9.87-11.3h3.11c.1 5.18 2.39 7.37 4.2 7.82V6.2h2.93v4.46c1.8-.19 3.69-2.22 4.33-4.46h2.93a8.88 8.88 0 0 1-3.99 5.62 9.25 9.25 0 0 1 4.67 5.68h-3.23a5.77 5.77 0 0 0-4.85-4.16v4.16h-.2z"/>
@@ -175,9 +172,6 @@
         </div>
       </div>
 
-      <div class="hero-cta">
-        <a href="#garage" class="btn-primary" data-i18n="hero_btn_explore">Исследовать проекты GTT</a>
-      </div>
     </div>
   </section>
 
@@ -206,7 +200,7 @@
     </div>
 
     <div class="gtt-garage-head">
-      <h2 class="refive-headline" data-i18n="garage_title">Легендарные проекты GTT</h2>
+      <h2 class="refive-headline" data-i18n="garage_title">Проекты GTT</h2>
     </div>
 
     <!-- High-End Category Switch Tabs: Race Builds vs Street / City Division -->
@@ -280,9 +274,6 @@
 
       <div class="founder-content">
         <h2 class="founder-title" data-i18n="founder_name">Гоша Перцхелия</h2>
-        <div class="founder-quote" data-i18n="founder_quote">
- «Настоящий тюнинг — это не просто прикрутить турбину большего размера. Это искусство собрать сложнейший механизм так, чтобы он разгонялся до 350 км/ч на треке, а затем с абсолютным комфортом вез вас домой по вечернему городу».
-        </div>
         <p class="founder-bio-text" data-i18n="founder_bio">
           За 15+ лет увлечения предельной скоростью Гоша Перцхелия прошел путь от первых кастомных турбо-проектов до постройки сложнейших гиперкаров и дрэгстеров, признанных мировым сообществом энтузиастов. Он лично курирует инженерные разработки, калибрует электронные блоки управления и тестирует болиды на главных треках и дрэг-стрипах RDRC.
         </p>
@@ -360,7 +351,7 @@
   <!-- DEDICATED TEAM SECTION -->
   <section class="team-section refive-dark" id="team">
     <div class="section-header">
-      <h2 class="section-title" data-i18n="team_title">Команда инженеров GoshaTurboTech</h2>
+      <h2 class="section-title" data-i18n="team_title">Команда GoshaTurboTech</h2>
       <p class="section-subtitle" data-i18n="team_subtitle">Люди, которые куют рекорды на дрэг-стрипе RDRC и в стенах ателье.</p>
     </div>
 
@@ -1064,15 +1055,15 @@
   <!-- Atelier Life & RDRC Track Gallery (Flagship Large Marquee Stream) -->
   <section class="atelier-gallery-section refive-dark" id="gallery">
     <div class="section-header" style="text-align: center; margin-bottom: 30px;">
-      <h2 class="section-title" data-i18n="gallery_title">Хроника гонок & Мастерская GTT</h2>
-      <p class="section-subtitle" style="max-width: 680px; margin: 0 auto;" data-i18n="gallery_subtitle">Живые широкоформатные кадры с трассы Чемпионата России RDRC и из ателье GoshaTurboTech.</p>
+      <h2 class="section-title" data-i18n="gallery_title">Фотогалерея RDRC</h2>
+      <p class="section-subtitle" style="max-width: 680px; margin: 0 auto;" data-i18n="gallery_subtitle">Кадры с этапов Чемпионата России RDRC и паддока команды GoshaTurboTech.</p>
     </div>
 
     <!-- Track Stream Carousel Wrapper -->
     <div class="marquee-stream-wrapper">
       <div class="marquee-track" id="marqueeTrackMain">
-<!-- 1. Huracan Zelenka -->
-        <div class="marquee-card" data-raw-title="Huracan TT «Зеленка» GTT" data-raw-tag="RDRC CHAMPION" onclick="openGalleryLightbox('assets/photos/huracan_zelenka_gtt.jpg', 'Легендарная Lamborghini Huracan TT «Зеленка» RDRC')">
+        <!-- 1. Huracan Zelenka -->
+        <div class="marquee-card" data-raw-title="Huracan TT «Зеленка» GTT" data-raw-tag="RDRC CHAMPION" onclick="openGalleryLightbox('assets/photos/huracan_zelenka_gtt.jpg', 'Lamborghini Huracan TT «Зеленка» на треке RDRC')">
           <img loading="lazy" src="assets/photos/huracan_zelenka_gtt.jpg" alt="Huracan Зеленка" decoding="async">
           <div class="marquee-card-meta">
             <span class="marquee-card-tag">RDRC CHAMPION</span>
@@ -1081,10 +1072,10 @@
         </div>
 
         <!-- 2. Dodge Demon Burnout -->
-        <div class="marquee-card" data-raw-title="Dodge Demon" data-raw-tag="BURNOUT SMOKE" onclick="openGalleryLightbox('assets/cars/dodge_burnout_sunset.jpg', 'Dodge Demon: дымный прогрев сликов на закате RDRC')">
+        <div class="marquee-card" data-raw-title="Dodge Demon" data-raw-tag="RDRC" onclick="openGalleryLightbox('assets/cars/dodge_burnout_sunset.jpg', 'Dodge Demon на прогреве сликов RDRC')">
           <img loading="lazy" src="assets/cars/dodge_burnout_sunset.jpg" alt="Dodge Demon Burnout" decoding="async">
           <div class="marquee-card-meta">
-            <span class="marquee-card-tag">BURNOUT SMOKE</span>
+            <span class="marquee-card-tag">RDRC</span>
             <div class="marquee-card-title">Dodge Demon</div>
           </div>
         </div>
@@ -1108,120 +1099,91 @@
         </div>
 
         <!-- 5. GT-R Lucifer Solo -->
-        <div class="marquee-card" data-raw-title="Nissan GT-R R35 Lucifer" data-raw-tag="CHAMPIONSHIP WINNER" onclick="openGalleryLightbox('assets/cars/gtr_lucifer_solo.jpg', 'Nissan GT-R R35 Lucifer: чемпионский победный болид RDRC')">
+        <div class="marquee-card" data-raw-title="Nissan GT-R R35 «Lucifer»" data-raw-tag="RDRC" onclick="openGalleryLightbox('assets/cars/gtr_lucifer_solo.jpg', 'Nissan GT-R R35 «Lucifer» на треке RDRC')">
           <img loading="lazy" src="assets/cars/gtr_lucifer_solo.jpg" alt="Nissan GT-R R35 Lucifer" decoding="async">
           <div class="marquee-card-meta">
-            <span class="marquee-card-tag">CHAMPIONSHIP WINNER</span>
-            <div class="marquee-card-title">Nissan GT-R R35 Lucifer</div>
+            <span class="marquee-card-tag">RDRC</span>
+            <div class="marquee-card-title">Nissan GT-R R35 «Lucifer»</div>
           </div>
         </div>
 
-        <!-- 7. GT-R Blue 888 -->
-        <div class="marquee-card" data-raw-title="Nissan GT-R R35 #888 Sunset Pass" data-raw-tag="MIDNIGHT BLUE" onclick="openGalleryLightbox('assets/photos/gtr_blue_888_rdrc.jpg', 'Боевой синий Nissan GT-R R35 #888 на закате RDRC')">
+        <!-- 6. GT-R Blue 888 -->
+        <div class="marquee-card" data-raw-title="Nissan GT-R R35 #888" data-raw-tag="RDRC" onclick="openGalleryLightbox('assets/photos/gtr_blue_888_rdrc.jpg', 'Nissan GT-R R35 #888 на RDRC')">
           <img loading="lazy" src="assets/photos/gtr_blue_888_rdrc.jpg" alt="GT-R Blue #888" decoding="async">
           <div class="marquee-card-meta">
-            <span class="marquee-card-tag">MIDNIGHT BLUE</span>
-            <div class="marquee-card-title">Nissan GT-R R35 #888 Sunset Pass</div>
+            <span class="marquee-card-tag">RDRC</span>
+            <div class="marquee-card-title">Nissan GT-R R35 #888</div>
           </div>
         </div>
 
-        <!-- 8. Gosha on Track -->
-        <div class="marquee-card" data-raw-title="Гоша Перцхелия на стрипе RDRC" data-raw-tag="CHIEF MOTORSPORT ENGINEER" onclick="openGalleryLightbox('assets/photos/gosha_on_track.jpg', 'Гоша Перцхелия контролирует подготовку трассы RDRC')">
+        <!-- 7. Gosha on Track -->
+        <div class="marquee-card" data-raw-title="Гоша Перцхелия на стрипе RDRC" data-raw-tag="GTT" onclick="openGalleryLightbox('assets/photos/gosha_on_track.jpg', 'Гоша Перцхелия на дрэг-стрипе RDRC')">
           <img loading="lazy" src="assets/photos/gosha_on_track.jpg" alt="Гоша на треке RDRC" decoding="async">
           <div class="marquee-card-meta">
-            <span class="marquee-card-tag">CHIEF MOTORSPORT ENGINEER</span>
+            <span class="marquee-card-tag">GTT</span>
             <div class="marquee-card-title">Гоша Перцхелия на стрипе RDRC</div>
           </div>
         </div>
 
-        <!-- 9. Paddock Team Box -->
-        <div class="marquee-card" data-raw-title="Бокс GTT: Паддок команды & GT-R" data-raw-tag="ATELIER GARAGE" onclick="openGalleryLightbox('assets/cars/bmw_m5_paddock_front.jpg', 'Бокс GTT: Паддок команды и Nissan GT-R')">
-          <img loading="lazy" src="assets/cars/bmw_m5_paddock_front.jpg" alt="Бокс GTT паддок" decoding="async">
+        <!-- 8. Paddock Team Box -->
+        <div class="marquee-card" data-raw-title="Боксы GTT в паддоке RDRC" data-raw-tag="RDRC БЫКОВО" onclick="openGalleryLightbox('assets/cars/bmw_m5_paddock_front.jpg', 'Паддок RDRC Быково: боксы команды GoshaTurboTech')">
+          <img loading="lazy" src="assets/cars/bmw_m5_paddock_front.jpg" alt="Боксы GTT паддок" decoding="async">
           <div class="marquee-card-meta">
-            <span class="marquee-card-tag">ATELIER GARAGE</span>
-            <div class="marquee-card-title">Бокс GTT: Паддок команды &amp; GT-R</div>
+            <span class="marquee-card-tag">RDRC БЫКОВО</span>
+            <div class="marquee-card-title">Боксы GTT в паддоке RDRC</div>
           </div>
         </div>
 
-        <!-- 10. BMW M5 RDRC Race -->
-        <div class="marquee-card" data-raw-title="BMW M5 G90 GTT" data-raw-tag="TWIN TURBO V8" onclick="openGalleryLightbox('assets/cars/bmw_m5_rdrc_race.jpg', 'BMW M5 G90 GTT на боевом заезде RDRC')">
+        <!-- 9. BMW M5 RDRC Race -->
+        <div class="marquee-card" data-raw-title="BMW M5 GTT" data-raw-tag="RDRC" onclick="openGalleryLightbox('assets/cars/bmw_m5_rdrc_race.jpg', 'BMW M5 GTT на заезде RDRC')">
           <img loading="lazy" src="assets/cars/bmw_m5_rdrc_race.jpg" alt="BMW M5 RDRC" decoding="async">
           <div class="marquee-card-meta">
-            <span class="marquee-card-tag">TWIN TURBO V8</span>
-            <div class="marquee-card-title">BMW M5 G90 GTT</div>
+            <span class="marquee-card-tag">RDRC</span>
+            <div class="marquee-card-title">BMW M5 GTT</div>
           </div>
         </div>
 
-        <!-- 11. Huracan Zelenka Track -->
-        <div class="marquee-card" data-raw-title="Huracan Twin Turbo «Зеленка» GTT" data-raw-tag="TWIN TURBO V10" onclick="openGalleryLightbox('assets/cars/huracan_green_bezzubik_track.jpg', 'Lamborghini Huracan «Зеленка» Twin Turbo на треке RDRC')">
-          <img loading="lazy" src="assets/cars/huracan_green_bezzubik_track.jpg" alt="Huracan Зеленка" decoding="async">
+        <!-- 10. Gosha in Lucifer -->
+        <div class="marquee-card" data-raw-title="Гоша Перцхелия в GT-R R35 «Lucifer»" data-raw-tag="RDRC // LUCIFER" onclick="openGalleryLightbox('assets/photos/pilot_draco_sarkisyan.jpg', 'Гоша Перцхелия за рулём Nissan GT-R R35 «Lucifer»')">
+          <img loading="lazy" src="assets/photos/pilot_draco_sarkisyan.jpg" alt="Гоша Перцхелия в Lucifer" decoding="async">
           <div class="marquee-card-meta">
-            <span class="marquee-card-tag">TWIN TURBO V10</span>
-            <div class="marquee-card-title">Huracan Twin Turbo «Зеленка» GTT</div>
+            <span class="marquee-card-tag">RDRC // LUCIFER</span>
+            <div class="marquee-card-title">Гоша Перцхелия в GT-R R35 «Lucifer»</div>
           </div>
         </div>
 
-        <!-- 12. Draco Wrap & Wheel Detail -->
-        <div class="marquee-card" data-raw-title="VR38 Billet & Drag Suspension" data-raw-tag="BILLET MOTORSPORT" onclick="openGalleryLightbox('assets/cars/gtr_draco_connections.jpg', 'Детали подвески и VR38 Billet дрэгстера Draco')">
-          <img loading="lazy" src="assets/cars/gtr_draco_connections.jpg" alt="Draco Details" decoding="async">
+        <!-- 11. RDRC Challenger Burnout -->
+        <div class="marquee-card" data-raw-title="Dodge Challenger SRT на прогреве" data-raw-tag="RDRC" onclick="openGalleryLightbox('assets/gallery/rdrc_challenger_burnout.jpg', 'Dodge Challenger SRT на прогреве сликов RDRC')">
+          <img loading="lazy" src="assets/gallery/rdrc_challenger_burnout.jpg" alt="Dodge Challenger Burnout" decoding="async">
           <div class="marquee-card-meta">
-            <span class="marquee-card-tag">BILLET MOTORSPORT</span>
-            <div class="marquee-card-title">VR38 Billet & Drag Suspension</div>
+            <span class="marquee-card-tag">RDRC</span>
+            <div class="marquee-card-title">Dodge Challenger SRT на прогреве</div>
           </div>
         </div>
 
-        <!-- 13. Sarkisyan Pilot Draco -->
-        <div class="marquee-card" data-raw-title="Пилот Саркисян & Draco GTT" data-raw-tag="PARC FERMÉ" onclick="openGalleryLightbox('assets/photos/pilot_draco_sarkisyan.jpg', 'Пилот Саркисян и дрэгстер Draco в закрытом парке')">
-          <img loading="lazy" src="assets/photos/pilot_draco_sarkisyan.jpg" alt="Draco Sarkisyan" decoding="async">
+        <!-- 12. Nissan GT-R R35 -->
+        <div class="marquee-card" data-raw-title="Nissan GT-R R35" data-raw-tag="RDRC" onclick="openGalleryLightbox('assets/gallery/rdrc_gtr_rear_exhaust.jpg', 'Nissan GT-R R35 на этапе RDRC')">
+          <img loading="lazy" src="assets/gallery/rdrc_gtr_rear_exhaust.jpg" alt="Nissan GT-R R35" decoding="async">
           <div class="marquee-card-meta">
-            <span class="marquee-card-tag">PARC FERMÉ</span>
-            <div class="marquee-card-title">Пилот Саркисян & Draco GTT</div>
+            <span class="marquee-card-tag">RDRC</span>
+            <div class="marquee-card-title">Nissan GT-R R35</div>
           </div>
         </div>
 
-
-
-        <!-- 15. RDRC Challenger Smoke Burnout -->
-        <div class="marquee-card" data-raw-title="Challenger SRT // Cloud of Smoke" data-raw-tag="RDRC BURNOUT" onclick="openGalleryLightbox('assets/gallery/rdrc_challenger_burnout.jpg', 'Dodge Challenger SRT: экстремальный прогрев сликов в облаке дыма RDRC')">
-          <img loading="lazy" src="assets/gallery/rdrc_challenger_burnout.jpg" alt="Dodge Challenger Burnout Smoke" decoding="async">
+        <!-- 13. RDRC Bykovo Paddock & GTT Boxes -->
+        <div class="marquee-card" data-raw-title="Паддок RDRC Быково: боксы GTT" data-raw-tag="RDRC БЫКОВО" onclick="openGalleryLightbox('assets/gallery/rdrc_paddock_bmw_m5_gtr.jpg', 'Паддок RDRC Быково: боксы команды GoshaTurboTech')">
+          <img loading="lazy" src="assets/gallery/rdrc_paddock_bmw_m5_gtr.jpg" alt="Паддок RDRC Быково боксы GTT" decoding="async">
           <div class="marquee-card-meta">
-            <span class="marquee-card-tag">RDRC BURNOUT</span>
-            <div class="marquee-card-title">Challenger SRT // Cloud of Smoke</div>
+            <span class="marquee-card-tag">RDRC БЫКОВО</span>
+            <div class="marquee-card-title">Паддок RDRC Быково: боксы GTT</div>
           </div>
         </div>
 
-        <!-- 16. Green Lamborghini Huracan TT Staging -->
-        <div class="marquee-card" data-raw-title="Huracan TT на стартовом створе" data-raw-tag="1500+ HP V10 TT" onclick="openGalleryLightbox('assets/gallery/rdrc_lamborghini_green_front.jpg', 'Lamborghini Huracan Twin Turbo на стартовой решетке RDRC')">
-          <img loading="lazy" src="assets/gallery/rdrc_lamborghini_green_front.jpg" alt="Lamborghini Huracan TT Staging" decoding="async">
-          <div class="marquee-card-meta">
-            <span class="marquee-card-tag">1500+ HP V10 TT</span>
-            <div class="marquee-card-title">Huracan TT на стартовом створе</div>
-          </div>
-        </div>
-
-        <!-- 17. Nissan GT-R Titanium Exhaust & RDRC Plate -->
-        <div class="marquee-card" data-raw-title="GT-R R35 // GTT Titanium Exhaust" data-raw-tag="TITANIUM CRAFT" onclick="openGalleryLightbox('assets/gallery/rdrc_gtr_rear_exhaust.jpg', 'Красный Nissan GT-R: титановый выпуск GTT и официальная рамка RDRC')">
-          <img loading="lazy" src="assets/gallery/rdrc_gtr_rear_exhaust.jpg" alt="Nissan GT-R GTT Titanium Exhaust" decoding="async">
-          <div class="marquee-card-meta">
-            <span class="marquee-card-tag">TITANIUM CRAFT</span>
-            <div class="marquee-card-title">GT-R R35 // GTT Titanium Exhaust</div>
-          </div>
-        </div>
-
-        <!-- 18. GTT Paddock BMW M5 & GT-R -->
-        <div class="marquee-card" data-raw-title="Паддок GTT: BMW M5 G90 & GT-R" data-raw-tag="GTT MOTORSPORT BOX" onclick="openGalleryLightbox('assets/gallery/rdrc_paddock_bmw_m5_gtr.jpg', 'Паддок GoshaTurboTech: матовая BMW M5 G90 и боевой GT-R у боксов')">
-          <img loading="lazy" src="assets/gallery/rdrc_paddock_bmw_m5_gtr.jpg" alt="GTT Paddock BMW M5 & GT-R" decoding="async">
-          <div class="marquee-card-meta">
-            <span class="marquee-card-tag">GTT MOTORSPORT BOX</span>
-            <div class="marquee-card-title">Паддок GTT: BMW M5 G90 & GT-R</div>
-          </div>
-        </div>
-
-        <!-- 19. Twin Lamborghini Huracans Paddock -->
-        <div class="marquee-card" data-raw-title="Пара Lamborghini Huracan TT GTT" data-raw-tag="TWIN V10 ARSENAL" onclick="openGalleryLightbox('assets/gallery/rdrc_lamborghinis_pair_paddock.jpg', 'Двойной удар V10 Twin Turbo: пара боевых Huracan команды GTT')">
+        <!-- 14. Twin Lamborghini Huracans Paddock -->
+        <div class="marquee-card" data-raw-title="Пара Lamborghini Huracan TT GTT" data-raw-tag="RDRC" onclick="openGalleryLightbox('assets/gallery/rdrc_lamborghinis_pair_paddock.jpg', 'Пара Lamborghini Huracan Twin Turbo команды GTT на RDRC')">
           <img loading="lazy" src="assets/gallery/rdrc_lamborghinis_pair_paddock.jpg" alt="Lamborghini Huracan Duo GTT" decoding="async">
           <div class="marquee-card-meta">
-            <span class="marquee-card-tag">TWIN V10 ARSENAL</span>
+            <span class="marquee-card-tag">RDRC</span>
             <div class="marquee-card-title">Пара Lamborghini Huracan TT GTT</div>
           </div>
         </div>
@@ -1649,7 +1611,7 @@
   <section class="contact-section refive-dark" id="contact">
     <div class="gtt-contact-editorial">
       <div class="gtt-contact-top">
-        <h2 class="gtt-contact-heading" data-i18n="contact_hq_title">АТЕЛЬЕ GOSHATURBOTECH</h2>
+        <h2 class="gtt-contact-heading" data-i18n="contact_hq_title">ТЮНИНГ-АТЕЛЬЕ GOSHATURBOTECH</h2>
       </div>
 
       <div class="gtt-contact-columns">
@@ -1662,17 +1624,17 @@
         <div class="gtt-contact-col">
           <span class="gtt-contact-lbl" data-i18n="contact_center_addr">Локация и график</span>
           <div class="gtt-contact-val">Можайское шоссе, 168</div>
-          <div class="gtt-contact-muted" data-i18n="contact_spec_hours_val">Ежедневно 09:00–20:00 · Заезд для автовозов с дублёра</div>
+          <div class="gtt-contact-muted" data-i18n="contact_spec_hours_val">Ежедневно 09:00–20:00</div>
         </div>
 
         <div class="gtt-contact-col gtt-contact-col--actions">
-          <a href="yandexnavi://build_route_on_map?lat_to=55.708892&lon_to=37.382897" onclick="openYandexNavi(event, this)" class="refive-trust-pill" data-i18n="contact_btn_route">Построить маршрут</a>
+          <a href="yandexnavi://build_route_on_map?lat_to=55.7088&lon_to=37.3849" onclick="openYandexNavi(event, this)" class="refive-trust-pill" data-i18n="contact_btn_route">Построить маршрут</a>
           <div class="refive-trust-channels">
             <a href="https://t.me/goshaturbotech" target="_blank" rel="noopener">Telegram</a>
             <span>·</span>
             <a href="https://vk.ru/goshaturbotech" target="_blank" rel="noopener">VK</a>
             <span>·</span>
-            <a href="https://yandex.ru/maps/?ll=37.382897%2C55.708892&amp;z=16&amp;pt=37.382897%2C55.708892%2Cpm2orgm" target="_blank" rel="noopener" data-i18n="contact_sub_yandex">Яндекс Карты</a>
+            <a href="https://yandex.ru/maps/?ll=37.3849%2C55.7088&amp;z=16&amp;pt=37.3849%2C55.7088%2Cpm2orgm" target="_blank" rel="noopener" data-i18n="contact_sub_yandex">Яндекс Карты</a>
           </div>
         </div>
       </div>
@@ -1691,7 +1653,7 @@
         class="refive-dark-map-frame"
         data-current-mode="dark"
         referrerpolicy="strict-origin-when-cross-origin"
-        src="https://yandex.ru/map-widget/v1/?ll=37.382897%2C55.708892&z=15&pt=37.382897%2C55.708892,pm2orgm&l=map&theme=dark"
+        src="https://yandex.ru/map-widget/v1/?ll=37.3849%2C55.7088&z=16&pt=37.3849%2C55.7088,pm2orgm&l=map&theme=dark"
         title="Карта проезда GoshaTurboTech — Можайское шоссе, 168"
         allowfullscreen>
       </iframe>
@@ -1809,7 +1771,7 @@
       </span>
       <span data-i18n="mobile_bar_tg">Telegram</span>
     </a>
-    <a href="https://yandex.ru/maps/?rtext=~55.708892,37.382897&rtt=auto" target="_blank" rel="noopener" class="mobile-bar-btn navi-action">
+    <a href="https://yandex.ru/maps/?rtext=~55.7088,37.3849&rtt=auto" target="_blank" rel="noopener" class="mobile-bar-btn navi-action">
       <span class="bar-icon">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
       </span>
@@ -1837,7 +1799,7 @@
   </button>
 
   <script src="js/media-db.js?v=20261107_v4"></script>
-  <script src="js/app.js?v=20261210_v25"></script>
+  <script src="js/app.js?v=20261216_v28"></script>
   <script>
     // Safeguard fallback: ensure preloader never hangs if external scripts fail
     setTimeout(function() {

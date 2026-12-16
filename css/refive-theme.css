@@ -561,12 +561,12 @@
 }
 
 .hangar-section .hangar-bg-blueprint {
-  padding-top: 90px !important;
+  padding-top: 28px !important;
 }
 
 .hangar-section .hangar-blueprint-shield {
-  opacity: 0.22 !important;
-  width: min(360px, 52vw) !important;
+  opacity: 0.36 !important;
+  width: min(460px, 66vw) !important;
 }
 
 #garageGrid .car-card-media {
@@ -757,6 +757,10 @@
   color: #FFFFFF;
 }
 
+.garage-expand-wrap::before {
+  display: none !important;
+}
+
 .hangar-section .garage-expand-wrap {
   margin-top: 28px !important;
 }
@@ -764,7 +768,7 @@
 .hangar-section .btn-garage-expand {
   border-radius: 999px !important;
   border: 1px solid rgba(255, 255, 255, 0.22) !important;
-  background: rgba(255, 255, 255, 0.03) !important;
+  background: #0B0D11 !important;
   color: #EFECE6 !important;
   padding: 13px 32px !important;
   font-size: 13px !important;
@@ -775,7 +779,7 @@
 .hangar-section .btn-garage-expand:hover {
   border-color: var(--gtt-orange) !important;
   color: #fff !important;
-  background: rgba(234, 91, 12, 0.14) !important;
+  background: #1B120C !important;
 }
 
 /* ==========================================================================
@@ -2112,3 +2116,300 @@
     height: 340px;
   }
 }
+
+/* ==========================================================================
+   SIGNATURE SCROLL MOTION SYSTEM (Personal-Site Inspired)
+   1. Top Scroll Progress Hairline
+   2. Slow Expo-Out Section & Slide Reveal (.gtt-reveal / .reveal-init)
+   3. Letter-by-Letter Scroll Reveal (.gtt-scroll-letters)
+   4. Scroll-Illuminated Achievements & Cursor Spotlight
+   ========================================================================== */
+
+/* 1. Top Scroll Progress Hairline */
+.gtt-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  z-index: 99990;
+  pointer-events: none;
+  background: linear-gradient(90deg, #ea5b0c 0%, #ff7a29 65%, #ffffff 100%);
+  box-shadow: 0 0 12px rgba(234, 91, 12, 0.6);
+  transition: width 0.08s linear;
+}
+
+/* 2. Smooth Expo-Out Reveal for Sections, Slides & Cards */
+.gtt-reveal {
+  opacity: 0;
+  transform: translate3d(0, 34px, 0) scale(0.985);
+  transition:
+    opacity 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.05s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.gtt-reveal.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Upgrade existing .reveal-init cards to the same silky 1.05s Expo-Out curve */
+.reveal-init,
+.car-card.reveal-init,
+.team-card.reveal-init,
+.moto-card.reveal-init,
+.partner-card.reveal-init,
+.record-item.reveal-init,
+.founder-visual.reveal-init,
+.founder-content.reveal-init,
+.achieve-pill.reveal-init,
+.records-carousel-stage.reveal-init,
+.records-showcase-stage.reveal-init,
+.section-header.reveal-init {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0) scale(0.985);
+  transition:
+    opacity 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.05s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-init.revealed,
+.car-card.reveal-init.revealed,
+.team-card.reveal-init.revealed,
+.moto-card.reveal-init.revealed,
+.partner-card.reveal-init.revealed,
+.record-item.reveal-init.revealed,
+.founder-visual.reveal-init.revealed,
+.founder-content.reveal-init.revealed,
+.achieve-pill.reveal-init.revealed,
+.records-carousel-stage.reveal-init.revealed,
+.records-showcase-stage.reveal-init.revealed,
+.section-header.reveal-init.revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Smooth slide / showcase / modal transitions */
+.records-section.refive-dark .records-showcase-stage,
+.moto-section.refive-dark .moto-showcase,
+.atelier-gallery-section .gallery-stream-wrap {
+  transition:
+    opacity 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease;
+}
+
+.hero .hero-content {
+  will-change: transform, opacity;
+  transform-origin: center center;
+}
+
+/* 3. Letter-by-Letter Scroll Reveal */
+.gtt-scroll-letters .gtt-scroll-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.gtt-scroll-letters .gtt-scroll-char {
+  display: inline-block;
+  opacity: calc(0.45 + 0.55 * var(--char-p, 1));
+  transform: translate3d(0, calc((1 - var(--char-p, 1)) * 4px), 0);
+  transition:
+    opacity 0.14s linear,
+    transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.gtt-garage-head {
+  position: relative;
+  z-index: 5;
+}
+
+.gtt-garage-head .refive-headline,
+.gtt-garage-head .refive-headline span,
+.gtt-garage-head .refive-headline .gtt-scroll-char {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+/* 4. Scroll-Illuminated Achievement Pills */
+.achieve-pill {
+  transition:
+    opacity 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.5s ease,
+    background-color 0.5s ease,
+    box-shadow 0.5s ease;
+}
+
+.achieve-pill.is-lit {
+  border-color: rgba(234, 91, 12, 0.55) !important;
+  box-shadow: 0 10px 30px rgba(234, 91, 12, 0.14);
+  transform: translate3d(0, -2px, 0) scale(1.02) !important;
+}
+
+/* 5. Subtle Cursor Spotlight on Cards (Fine Pointer Devices) */
+@media (hover: hover) and (pointer: fine) {
+  .car-card,
+  .team-card,
+  .moto-card,
+  .partner-card {
+    position: relative;
+  }
+
+  .car-card::after,
+  .team-card::after,
+  .moto-card::after,
+  .partner-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      380px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(234, 91, 12, 0.14),
+      transparent 65%
+    );
+    transition: opacity 0.35s ease;
+    z-index: 2;
+  }
+
+  .car-card:hover::after,
+  .team-card:hover::after,
+  .moto-card:hover::after,
+  .partner-card:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  .gtt-scroll-progress {
+    display: none !important;
+  }
+  .gtt-reveal,
+  .reveal-init {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .gtt-scroll-letters .gtt-scroll-char {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .hero .hero-content {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* ==========================================================================
+   SMOOTH CATEGORY SWITCHING (#garageGrid)
+   ========================================================================== */
+.hangar-section .garage-grid {
+  transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.hangar-section .garage-grid.filtering {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* ==========================================================================
+   ARCHITECTURAL TECHNICAL GRID & GUIDE LINES (Deikin-style Dark Canvas)
+   ========================================================================== */
+section.refive-dark:not(.hero) {
+  position: relative;
+  background-image:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(
+      90deg,
+      transparent calc(50% - 620px),
+      rgba(255, 255, 255, 0.06) calc(50% - 620px),
+      rgba(255, 255, 255, 0.06) calc(50% - 619px),
+      transparent calc(50% - 619px),
+      transparent calc(50% - 1px),
+      rgba(255, 255, 255, 0.025) calc(50% - 1px),
+      rgba(255, 255, 255, 0.025) 50%,
+      transparent 50%,
+      transparent calc(50% + 619px),
+      rgba(255, 255, 255, 0.06) calc(50% + 619px),
+      rgba(255, 255, 255, 0.06) calc(50% + 620px),
+      transparent calc(50% + 620px)
+    ) !important;
+  background-size: 160px 160px, 160px 160px, 100% 100% !important;
+  background-position: center top !important;
+}
+
+section.refive-dark:not(.hero)::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1240px, 92%);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(234, 91, 12, 0.55) 0%,
+    rgba(234, 91, 12, 0.55) 72px,
+    rgba(255, 255, 255, 0.08) 72px,
+    rgba(255, 255, 255, 0.08) calc(100% - 72px),
+    rgba(234, 91, 12, 0.55) calc(100% - 72px),
+    rgba(234, 91, 12, 0.55) 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hangar-section .hangar-smoke-plume {
+  display: none !important;
+}
+
+.hangar-section .hangar-smoke-canvas {
+  opacity: 0.26 !important;
+  filter: blur(2px);
+}
+
+.hangar-section .hangar-bg-blueprint {
+  background: radial-gradient(
+    ellipse 720px 360px at 50% 24%,
+    rgba(234, 91, 12, 0.16) 0%,
+    rgba(234, 91, 12, 0.05) 48%,
+    transparent 78%
+  ) !important;
+}
+
+.hangar-section .hangar-blueprint-shield {
+  opacity: 0.36 !important;
+  width: min(460px, 66vw) !important;
+  filter: drop-shadow(0 0 44px rgba(234, 91, 12, 0.26)) !important;
+}
+
+.hangar-section::after {
+  z-index: 1 !important;
+}
+
+section.refive-dark:not(.hero) > :not(.hangar-smoke-fx) {
+  position: relative;
+  z-index: 3;
+}
+
+@media (max-width: 1280px) {
+  section.refive-dark:not(.hero) {
+    background-image:
+      linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px) !important;
+    background-size: 120px 120px, 120px 120px !important;
+  }
+}
+
+

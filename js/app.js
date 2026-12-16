@@ -1315,7 +1315,7 @@ const i18n = {
     hero_switch_video: "ВИДЕО RDRC",
     hero_switch_photo: "ФОТО АТЕЛЬЕ",
     garage_tag: "01 // ШОУРУМ И ПРОЕКТЫ GTT",
-    garage_title: "Легендарные проекты GTT",
+    garage_title: "Проекты GTT",
     garage_subtitle: "Каждый автомобиль собран вручную в ателье GoshaTurboTech с персональной калибровкой блоков управления и двойного турбонаддува.",
     cat_race: "Гоночные болиды RDRC",
     cat_street: "Гражданский тюнинг",
@@ -1335,7 +1335,7 @@ const i18n = {
     mobile_bar_navi: "Навигатор",
     mobile_bar_call: "Позвонить",
     contact_tag: "08 // ШТАБ-КВАРТИРА АТЕЛЬЕ",
-    contact_hq_title: "ПОСЕТИТЕ АТЕЛЬЕ GOSHATURBOTECH",
+    contact_hq_title: "ТЮНИНГ-АТЕЛЬЕ GOSHATURBOTECH",
     contact_hq_desc: "Москва, Можайское шоссе, 168. Постройка рекордных драг-проектов, комплексный тюнинг суперкаров и супербайков.",
     contact_hq_tag: "ШТАБ-КВАРТИРА &amp; ИНЖИНИРИНГ GTT",
     contact_phone_label: "ПРЯМАЯ ЛИНИЯ АТЕЛЬЕ",
@@ -1428,7 +1428,7 @@ const i18n = {
     // Team (15 Members)
     team_badge: "ATELIER CREW // 35+ СПЕЦИАЛИСТОВ",
     team_tag: "04 // КОМАНДА И ПИЛОТЫ",
-    team_title: "Команда инженеров GoshaTurboTech",
+    team_title: "Команда GoshaTurboTech",
     team_subtitle: "Люди, которые куют рекорды на дрэг-стрипе RDRC и в стенах ателье.",
     team_pill_all: "Все специалисты (35+)",
     team_pill_mgmt: "Руководство &amp; Тюнинг",
@@ -1503,9 +1503,9 @@ const i18n = {
     moto_card3_b2: "Тормозные системы Brembo Racing / GP4",
     moto_card3_b3: "Индивидуальный дизайн и покраска",
     // Gallery captions
-    gallery_tag: "06 // ХРОНИКА RDRC И АТЕЛЬЕ",
-    gallery_title: "Хроника гонок & Мастерская GTT",
-    gallery_subtitle: "Живые кадры с трассы Чемпионата России RDRC и из ателье GoshaTurboTech.",
+    gallery_tag: "06 // ФОТОГАЛЕРЕЯ RDRC",
+    gallery_title: "Фотогалерея RDRC",
+    gallery_subtitle: "Кадры с этапов Чемпионата России RDRC и паддока команды GoshaTurboTech.",
     gallery_cap_zelenka: "Легендарная Lamborghini Huracan TT «Зеленка» RDRC",
     gallery_cap_dodge: "Dodge Demon: дымный прогрев сликов на закате RDRC",
     gallery_cap_draco: "3000+ HP Nissan GT-R Draco на сликах RDRC",
@@ -1549,7 +1549,7 @@ const i18n = {
     hero_switch_video: "VIDEO RDRC",
     hero_switch_photo: "PHOTO ATELIER",
     garage_tag: "01 // SHOWROOM & MOTORSPORT BUILDS",
-    garage_title: "Legendary GTT Projects",
+    garage_title: "GTT Projects",
     garage_subtitle: "Hand-built in the GoshaTurboTech atelier with bespoke ECU calibration and twin turbo engineering.",
     cat_race: "Race Builds RDRC",
     cat_street: "Street Division",
@@ -1569,7 +1569,7 @@ const i18n = {
     mobile_bar_navi: "Navigator",
     mobile_bar_call: "Call Atelier",
     contact_tag: "08 // HEADQUARTERS & ATELIER",
-    contact_hq_title: "VISIT GOSHATURBOTECH ATELIER",
+    contact_hq_title: "GOSHATURBOTECH TUNING ATELIER",
     contact_hq_desc: "168 Mozhayskoye Hwy, Moscow. Bespoke drag builds, turnkey supercar &amp; superbike engineering.",
     contact_hq_tag: "HQ &amp; MOTORSPORT ENGINEERING GTT",
     contact_phone_label: "ATELIER DIRECT LINE",
@@ -1662,7 +1662,7 @@ const i18n = {
     // Team (15 Members)
     team_badge: "ATELIER CREW // 35+ SPECIALISTS",
     team_tag: "04 // RACING CREW & PILOTS",
-    team_title: "GoshaTurboTech Engineering Crew",
+    team_title: "GoshaTurboTech Team",
     team_subtitle: "The people forging records on the RDRC drag strip and inside the atelier.",
     team_pill_all: "All Specialists (35+)",
     team_pill_mgmt: "Management &amp; Tuning",
@@ -1737,9 +1737,9 @@ const i18n = {
     moto_card3_b2: "Brembo Racing / GP4 brake systems",
     moto_card3_b3: "Individual aerodynamic design and livery",
     // Gallery captions
-    gallery_tag: "06 // RDRC & PADDOCK LIFE",
-    gallery_title: "Motorsport Chronicle & GTT Workshop",
-    gallery_subtitle: "Raw action footage from the Russian Drag Racing Championship and inside the GoshaTurboTech skunkworks.",
+    gallery_tag: "06 // RDRC GALLERY",
+    gallery_title: "RDRC Photo Gallery",
+    gallery_subtitle: "Moments from the Russian Drag Racing Championship (RDRC) and GoshaTurboTech paddock.",
     gallery_cap_zelenka: "Legendary Lamborghini Huracan TT «Zelenka» RDRC",
     gallery_cap_dodge: "Dodge Demon: Smoky Burnout at Sunset RDRC",
     gallery_cap_draco: "3,000+ HP Nissan GT-R Draco on RDRC Slicks",
@@ -1783,6 +1783,9 @@ window.setLanguage = function(lang) {
   }
   if (typeof triggerHeroReveal === 'function') {
     triggerHeroReveal();
+  }
+  if (typeof window.refreshGttScrollLetters === 'function') {
+    window.refreshGttScrollLetters();
   }
 
   // Update founder photo caption according to new language
@@ -3250,46 +3253,33 @@ function getGalleryBilingual(rawTitle, rawTag) {
       ru: 'Бокс GTT: BMW M4 G82 & GT-R',
       en: 'GTT Pit: BMW M4 G82 & GT-R'
     },
-    'Бокс GTT: белая BMW M4 G82 и Nissan GT-R': {
-      ru: 'Бокс GTT: белая BMW M4 G82 и Nissan GT-R',
-      en: 'GTT Pit: White BMW M4 G82 & Nissan GT-R'
+    'Боксы GTT в паддоке RDRC': {
+      ru: 'Боксы GTT в паддоке RDRC',
+      en: 'GTT Boxes in RDRC Paddock'
     },
-    // 5. Sarkisyan
-    'Пилот Саркисян & Draco GTT': {
-      ru: 'Пилот Саркисян & Draco GTT',
-      en: 'Pilot Sarkisyan & Draco GTT'
+    'Паддок RDRC Быково: боксы GTT': {
+      ru: 'Паддок RDRC Быково: боксы GTT',
+      en: 'RDRC Bykovo Paddock: GTT Boxes'
     },
-    'Пилот Саркисян и дрэгстер Draco в закрытом парке': {
-      ru: 'Пилот Саркисян и дрэгстер Draco в закрытом парке',
-      en: 'Pilot Sarkisyan & Draco in Parc Fermé'
+    'Гоша Перцхелия в GT-R R35 «Lucifer»': {
+      ru: 'Гоша Перцхелия в GT-R R35 «Lucifer»',
+      en: 'Gosha Pertskheliya in GT-R R35 «Lucifer»'
     },
-
-    // 7. Huracan on staging
-    'Huracan TT на стартовом створе': {
-      ru: 'Huracan TT на стартовом створе',
-      en: 'Huracan TT on Staging Lane'
+    'Гоша Перцхелия за рулём Nissan GT-R R35 «Lucifer»': {
+      ru: 'Гоша Перцхелия за рулём Nissan GT-R R35 «Lucifer»',
+      en: 'Gosha Pertskheliya driving Nissan GT-R R35 «Lucifer»'
     },
-    'Lamborghini Huracan Twin Turbo на стартовой решетке RDRC': {
-      ru: 'Lamborghini Huracan Twin Turbo на стартовой решетке RDRC',
-      en: 'Lamborghini Huracan Twin Turbo on RDRC Starting Grid'
+    'Dodge Challenger SRT на прогреве': {
+      ru: 'Dodge Challenger SRT на прогреве',
+      en: 'Dodge Challenger SRT Burnout'
     },
-    // 8. Titanium Exhaust
-    'GT-R R35 // GTT Titanium Exhaust': {
-      ru: 'GT-R R35 // GTT Titanium Exhaust',
-      en: 'GT-R R35 // GTT Titanium Exhaust'
+    'Nissan GT-R R35': {
+      ru: 'Nissan GT-R R35',
+      en: 'Nissan GT-R R35'
     },
-    'Красный Nissan GT-R: титановый выпуск GTT и официальная рамка RDRC': {
-      ru: 'Красный Nissan GT-R: титановый выпуск GTT и официальная рамка RDRC',
-      en: 'Red Nissan GT-R: GTT Titanium Exhaust & RDRC Plate'
-    },
-    // 9. Paddock
-    'Паддок GTT: BMW M5 G90 & GT-R': {
-      ru: 'Паддок GTT: BMW M5 G90 & GT-R',
-      en: 'GTT Paddock: BMW M5 G90 & GT-R'
-    },
-    'Паддок GoshaTurboTech: матовая BMW M5 G90 и боевой GT-R у боксов': {
-      ru: 'Паддок GoshaTurboTech: матовая BMW M5 G90 и боевой GT-R у боксов',
-      en: 'GoshaTurboTech Paddock: Matte BMW M5 G90 & Race GT-R'
+    'Nissan GT-R R35 #888': {
+      ru: 'Nissan GT-R R35 #888',
+      en: 'Nissan GT-R R35 #888'
     },
     // 10. Pair Huracans
     'Пара Lamborghini Huracan TT GTT': {
@@ -3299,28 +3289,18 @@ function getGalleryBilingual(rawTitle, rawTag) {
     'Двойной удар V10 Twin Turbo: пара боевых Huracan команды GTT': {
       ru: 'Двойной удар V10 Twin Turbo: пара боевых Huracan команды GTT',
       en: 'Twin V10 Strike: Pair of Race Huracans from GTT'
-    },
-    // 11. Billet Suspension
-    'VR38 Billet & Drag Suspension': {
-      ru: 'VR38 Billet & Drag Suspension',
-      en: 'VR38 Billet & Drag Suspension'
-    },
-    'VR38 Billet & Дрэг-подвеска': {
-      ru: 'VR38 Billet & Drag Suspension',
-      en: 'VR38 Billet & Drag Suspension'
-    },
-    // 12. Challenger Burnout
-    'Challenger SRT // Cloud of Smoke': {
-      ru: 'Challenger SRT // Cloud of Smoke',
-      en: 'Challenger SRT // Cloud of Smoke'
-    },
-    'Challenger SRT // Облако дыма': {
-      ru: 'Challenger SRT // Cloud of Smoke',
-      en: 'Challenger SRT // Cloud of Smoke'
     }
   };
 
   const tagDict = {
+    'RDRC БЫКОВО': {
+      ru: 'RDRC БЫКОВО',
+      en: 'RDRC BYKOVO'
+    },
+    'RDRC // LUCIFER': {
+      ru: 'RDRC // LUCIFER',
+      en: 'RDRC // LUCIFER'
+    },
     'CHIEF MOTORSPORT ENGINEER': {
       ru: 'CHIEF MOTORSPORT ENGINEER',
       en: 'CHIEF MOTORSPORT ENGINEER'
@@ -4435,11 +4415,11 @@ window.openYandexNavi = function(event, link) {
   const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   if (!isMobile) {
     if (event) event.preventDefault();
-    window.open('https://yandex.ru/maps/?rtext=~55.708892,37.382897&rtt=auto', '_blank', 'noopener,noreferrer');
+    window.open('https://yandex.ru/maps/?rtext=~55.7088,37.3849&rtt=auto', '_blank', 'noopener,noreferrer');
     return;
   }
   // On mobile devices, try deep link into app with timer fallback to web
-  const webFallback = 'https://yandex.ru/maps/?rtext=~55.708892,37.382897&rtt=auto';
+  const webFallback = 'https://yandex.ru/maps/?rtext=~55.7088,37.3849&rtt=auto';
   const start = Date.now();
   setTimeout(() => {
     // If user is still on page after 1.2s, app wasn't launched -> open web maps
@@ -4876,10 +4856,17 @@ window.setProjectCategory = function(cat) {
   renderGarageGrid('all');
 };
 
+let garageRenderTimer = null;
+
 // Render Garage Grid with smooth animation & bilingual support
 function renderGarageGrid(filterType) {
   const container = document.getElementById('garageGrid');
   if (!container) return;
+
+  if (garageRenderTimer) {
+    clearTimeout(garageRenderTimer);
+    garageRenderTimer = null;
+  }
 
   container.classList.add('filtering');
 
@@ -4895,7 +4882,8 @@ function renderGarageGrid(filterType) {
   const countEl = document.getElementById('divCarsCount');
   if (countEl) countEl.textContent = raceCars.length + streetCars.length;
 
-  setTimeout(() => {
+  garageRenderTimer = setTimeout(() => {
+    garageRenderTimer = null;
     try {
       // 1. Filter by Category ('race' vs 'street') AND must be published
       let categoryPool = gttProjects.filter(c => {
@@ -4954,9 +4942,10 @@ function renderGarageGrid(filterType) {
         const isClass = car.isClassified || (car.img && (car.img.includes('classified') || car.img.endsWith('.svg')));
 
         const showVideoBtn = Boolean(car.videoSrc || car.video_src || car.youtubeId);
+        const staggerMs = Math.min(idx, 7) * 45;
 
         return `
-        <div class="car-card reveal-init ${isClass ? 'is-classified' : ''}" data-id="${escapeHtml(car.id)}" data-reveal-delay="${((idx % 3) * 0.08).toFixed(2)}" onclick="openCarModal('${escapeJS(car.id)}')" style="cursor: pointer;">
+        <div class="car-card car-card-fade-in ${isClass ? 'is-classified' : ''}" data-id="${escapeHtml(car.id)}" onclick="openCarModal('${escapeJS(car.id)}')" style="cursor: pointer; animation-delay: ${staggerMs}ms;">
           <div class="car-card-media ${isClass ? 'classified-media' : ''}" style="position: relative;">
             <img class="car-card-img ${car.isPhoto ? 'photo-fit' : ''}"
                  src="${escapeHtml(withLocalAssetVersion(convertGoogleDriveUrl(car.img)))}"
@@ -5008,11 +4997,12 @@ function renderGarageGrid(filterType) {
     } catch (err) {
       console.error('Error in renderGarageGrid:', err);
     } finally {
-      container.classList.remove('filtering');
-      if (typeof refreshRevealObserver === 'function') refreshRevealObserver();
+      requestAnimationFrame(() => {
+        container.classList.remove('filtering');
+      });
       if (window.apply3DTiltCards) window.apply3DTiltCards();
     }
-  }, 140);
+  }, 190);
 }
 
 // ==========================================================================
@@ -7065,12 +7055,255 @@ window.setGttMapMode = function(mode) {
     hybrid: 'sat,skl'
   };
   const targetQuery = modeParams[mode] || 'map&theme=dark';
-  const baseUrl = 'https://yandex.ru/map-widget/v1/?ll=37.382897%2C55.708892&z=15&pt=37.382897%2C55.708892,pm2orgm&l=' + targetQuery;
+  const baseUrl = 'https://yandex.ru/map-widget/v1/?ll=37.3849%2C55.7088&z=16&pt=37.3849%2C55.7088,pm2orgm&l=' + targetQuery;
   if ((frame.getAttribute('data-current-mode') || 'dark') !== mode) {
     frame.setAttribute('data-current-mode', mode);
     frame.src = baseUrl;
   }
 };
+
+// ============================================================================
+// SIGNATURE SCROLL MOTION SYSTEM (Personal-Site Inspired)
+// 1. Top Scroll Progress Hairline
+// 2. Hero Scroll Parallax & Smooth Fade
+// 3. Letter-by-Letter Scroll Reveal on Section Headlines
+// 4. Slow Expo-Out Reveal for Sections, Slides & Cards
+// 5. Scroll-Illuminated Achievements & Cursor Spotlight
+// ============================================================================
+(function initGttScrollMotion() {
+  const prefersReducedMotion =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const HEADLINE_SELECTOR = [
+    '#garage .refive-headline',
+    '#founder .founder-title',
+    '#records .refive-headline',
+    '#team .section-title',
+    '#moto .refive-headline',
+    '#gallery .section-title',
+    '#partners .section-title',
+    '#contact .gtt-contact-heading'
+  ].join(', ');
+
+  const REVEAL_SELECTOR = [
+    '.hangar-section .section-header',
+    '.hangar-section .project-category-tabs',
+    '.founder-section .founder-visual',
+    '.founder-section .founder-content',
+    '.records-section .records-showcase-stage',
+    '.records-section .records-board',
+    '.moto-section .moto-showcase',
+    '.atelier-gallery-section .gallery-stream-wrap',
+    '.partners-section .partners-grid',
+    '.contact-section .gtt-contact-layout',
+    '.official-footer'
+  ].join(', ');
+
+  let letterTargets = [];
+
+  function splitElementIntoScrollChars(el) {
+    if (!el || prefersReducedMotion) return [];
+    const chars = [];
+
+    function walk(node, parentOut) {
+      if (node.nodeType === 3) {
+        const text = node.nodeValue || '';
+        const tokens = text.split(/(\s+)/);
+        tokens.forEach((tok) => {
+          if (!tok) return;
+          if (/^\s+$/.test(tok)) {
+            parentOut.appendChild(document.createTextNode(tok));
+          } else {
+            const wordSpan = document.createElement('span');
+            wordSpan.className = 'gtt-scroll-word';
+            for (let i = 0; i < tok.length; i++) {
+              const chSpan = document.createElement('span');
+              chSpan.className = 'gtt-scroll-char';
+              chSpan.textContent = tok[i];
+              chSpan.style.setProperty('--char-p', '0');
+              wordSpan.appendChild(chSpan);
+              chars.push(chSpan);
+            }
+            parentOut.appendChild(wordSpan);
+          }
+        });
+      } else if (node.nodeType === 1) {
+        const clone = node.cloneNode(false);
+        Array.from(node.childNodes).forEach((child) => walk(child, clone));
+        parentOut.appendChild(clone);
+      }
+    }
+
+    const frag = document.createDocumentFragment();
+    Array.from(el.childNodes).forEach((child) => walk(child, frag));
+    el.innerHTML = '';
+    el.appendChild(frag);
+    el.classList.add('gtt-scroll-letters');
+    return chars;
+  }
+
+  function setupLetterTargets() {
+    if (prefersReducedMotion) return;
+    letterTargets = [];
+    document.querySelectorAll(HEADLINE_SELECTOR).forEach((el) => {
+      const chars = splitElementIntoScrollChars(el);
+      if (chars.length) {
+        letterTargets.push({ el, chars, target: 0, current: 0 });
+      }
+    });
+  }
+
+  window.refreshGttScrollLetters = function () {
+    setupLetterTargets();
+    computeScrollTargets();
+  };
+
+  let progressBar = null;
+  let heroContent = null;
+  let achievePills = [];
+
+  function computeScrollTargets() {
+    const vh = window.innerHeight || 900;
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+
+    if (progressBar) {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+      const pct = Math.min(100, Math.max(0, (scrollY / maxScroll) * 100));
+      progressBar.style.width = pct.toFixed(2) + '%';
+    }
+
+    if (heroContent && !prefersReducedMotion) {
+      const heroRatio = Math.min(1, Math.max(0, scrollY / (vh * 0.85)));
+      heroContent.style.transform =
+        'translate3d(0, ' + (heroRatio * 42).toFixed(1) + 'px, 0) scale(' + (1 - heroRatio * 0.045).toFixed(4) + ')';
+      heroContent.style.opacity = Math.max(0, 1 - heroRatio * 1.15).toFixed(3);
+    }
+
+    for (let i = 0; i < letterTargets.length; i++) {
+      const item = letterTargets[i];
+      const rect = item.el.getBoundingClientRect();
+      const raw = (vh * 0.92 - rect.top) / (vh * 0.48);
+      item.target = Math.min(1, Math.max(0, raw));
+    }
+
+    if (achievePills.length) {
+      const centerY = vh * 0.5;
+      let bestIdx = -1;
+      let bestDist = Infinity;
+      for (let i = 0; i < achievePills.length; i++) {
+        const r = achievePills[i].getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) continue;
+        const dist = Math.abs(r.top + r.height * 0.5 - centerY);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = i;
+        }
+      }
+      for (let j = 0; j < achievePills.length; j++) {
+        achievePills[j].classList.toggle('is-lit', j === bestIdx);
+      }
+    }
+  }
+
+  function animateLetterLoop() {
+    let anyMoving = false;
+    for (let i = 0; i < letterTargets.length; i++) {
+      const item = letterTargets[i];
+      const diff = item.target - item.current;
+      if (Math.abs(diff) > 0.0015) {
+        item.current += diff * 0.085;
+        anyMoving = true;
+      } else if (item.current !== item.target) {
+        item.current = item.target;
+      }
+
+      const n = item.chars.length;
+      const spread = Math.min(6, Math.max(3, n * 0.22));
+      for (let c = 0; c < n; c++) {
+        const cp = Math.min(1, Math.max(0, (item.current * (n + spread) - c) / spread));
+        item.chars[c].style.setProperty('--char-p', cp.toFixed(3));
+      }
+    }
+    if (!prefersReducedMotion) {
+      requestAnimationFrame(animateLetterLoop);
+    }
+    return anyMoving;
+  }
+
+  function setupSectionReveals() {
+    const nodes = Array.from(document.querySelectorAll(REVEAL_SELECTOR));
+    if (!nodes.length) return;
+
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      nodes.forEach((el) => el.classList.add('is-revealed'));
+      return;
+    }
+
+    nodes.forEach((el) => el.classList.add('gtt-reveal'));
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    );
+
+    nodes.forEach((el) => io.observe(el));
+  }
+
+  function setupCursorSpotlight() {
+    if (prefersReducedMotion) return;
+    const finePointer =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!finePointer) return;
+
+    document.addEventListener(
+      'pointermove',
+      (e) => {
+        const card = e.target && e.target.closest
+          ? e.target.closest('.car-card, .team-card, .moto-card, .partner-card')
+          : null;
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left).toFixed(1) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top).toFixed(1) + 'px');
+      },
+      { passive: true }
+    );
+  }
+
+  function boot() {
+    progressBar = document.getElementById('gttScrollProgress');
+    heroContent = document.querySelector('#hero .hero-content');
+    achievePills = Array.from(document.querySelectorAll('.achieve-pill'));
+
+    setupSectionReveals();
+    setupLetterTargets();
+    setupCursorSpotlight();
+
+    window.addEventListener('scroll', computeScrollTargets, { passive: true });
+    window.addEventListener('resize', computeScrollTargets, { passive: true });
+    computeScrollTargets();
+
+    if (!prefersReducedMotion) {
+      requestAnimationFrame(animateLetterLoop);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+})();
+
 
 
 
