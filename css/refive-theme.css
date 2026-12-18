@@ -789,7 +789,7 @@
   background: var(--refive-dark-bg) !important;
   color: var(--refive-dark-ink) !important;
   padding: 76px 4% 84px !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-top: none !important;
 }
 
 .founder-section.refive-dark::before,
@@ -961,7 +961,7 @@
 .records-section.refive-dark {
   background: var(--refive-dark-bg) !important;
   padding: 88px 4% 84px !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-top: none !important;
 }
 
 .records-section.refive-dark .records-editorial-single {
@@ -2323,51 +2323,16 @@
 }
 
 /* ==========================================================================
-   ARCHITECTURAL TECHNICAL GRID & GUIDE LINES (Deikin-style Dark Canvas)
+   CLEAN DARK CANVAS (No distracting section divider / grid lines)
    ========================================================================== */
 section.refive-dark:not(.hero) {
   position: relative;
-  background-image:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(
-      90deg,
-      transparent calc(50% - 620px),
-      rgba(255, 255, 255, 0.06) calc(50% - 620px),
-      rgba(255, 255, 255, 0.06) calc(50% - 619px),
-      transparent calc(50% - 619px),
-      transparent calc(50% - 1px),
-      rgba(255, 255, 255, 0.025) calc(50% - 1px),
-      rgba(255, 255, 255, 0.025) 50%,
-      transparent 50%,
-      transparent calc(50% + 619px),
-      rgba(255, 255, 255, 0.06) calc(50% + 619px),
-      rgba(255, 255, 255, 0.06) calc(50% + 620px),
-      transparent calc(50% + 620px)
-    ) !important;
-  background-size: 160px 160px, 160px 160px, 100% 100% !important;
-  background-position: center top !important;
+  background-image: none !important;
 }
 
 section.refive-dark:not(.hero)::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(1240px, 92%);
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    rgba(234, 91, 12, 0.55) 0%,
-    rgba(234, 91, 12, 0.55) 72px,
-    rgba(255, 255, 255, 0.08) 72px,
-    rgba(255, 255, 255, 0.08) calc(100% - 72px),
-    rgba(234, 91, 12, 0.55) calc(100% - 72px),
-    rgba(234, 91, 12, 0.55) 100%
-  );
-  pointer-events: none;
-  z-index: 2;
+  display: none !important;
+  content: none !important;
 }
 
 .hangar-section .hangar-smoke-plume {
@@ -2409,10 +2374,7 @@ section.refive-dark:not(.hero) > :not(.hangar-smoke-fx) {
 
 @media (max-width: 1280px) {
   section.refive-dark:not(.hero) {
-    background-image:
-      linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px) !important;
-    background-size: 120px 120px, 120px 120px !important;
+    background-image: none !important;
   }
 }
 
@@ -2420,36 +2382,86 @@ section.refive-dark:not(.hero) > :not(.hangar-smoke-fx) {
    MOBILE UX & RESPONSIVE POLISH (<= 768px / <= 640px)
    ========================================================================== */
 @media (max-width: 768px) {
+  /* 1. Hero: uncropped widescreen video stage + aligned editorial typography */
+  .hero {
+    min-height: 100svh !important;
+    padding: 64px 0 32px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+    align-items: stretch !important;
+    background: #070709 !important;
+  }
+  .hero .hero-bg-container {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    aspect-ratio: 16 / 10 !important;
+    height: auto !important;
+    min-height: 230px !important;
+    max-height: 46vh !important;
+    flex-shrink: 0 !important;
+    margin-bottom: -24px !important;
+  }
+  .hero .hero-video-bg,
+  .hero .hero-backdrop-img {
+    object-fit: cover !important;
+    object-position: center center !important;
+    background-position: center center !important;
+  }
+  .hero .hero-video-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(7, 7, 9, 0.45) 0%,
+      rgba(7, 7, 9, 0.05) 32%,
+      rgba(7, 7, 9, 0.48) 74%,
+      #070709 100%
+    ) !important;
+  }
   .hero .hero-content {
     display: flex !important;
     flex-direction: column !important;
     align-items: flex-start !important;
-    gap: 16px !important;
-    padding: 0 18px 28px !important;
+    gap: 14px !important;
+    margin-top: 0 !important;
+    padding: 0 16px !important;
   }
   .hero .hero-title {
-    font-size: clamp(32px, 9.2vw, 44px) !important;
+    font-size: clamp(30px, 8.6vw, 42px) !important;
     line-height: 0.98 !important;
-    padding-bottom: 16px !important;
+    padding-bottom: 14px !important;
     margin-bottom: 0 !important;
     width: 100% !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+    text-align: left !important;
   }
   .hero .hero-description {
     max-width: 100% !important;
     width: 100% !important;
-    font-size: 14px !important;
+    font-size: 13.5px !important;
     line-height: 1.52 !important;
     margin: 0 !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+    text-align: left !important;
   }
   .hero .hero-telemetry-bar {
     width: 100% !important;
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 14px !important;
+    gap: 16px !important;
     padding: 14px 0 0 !important;
     border-left: none !important;
     border-right: none !important;
-    border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+  }
+  .hero .telemetry-item {
+    padding: 0 !important;
+  }
+  .hero .telemetry-item:first-child {
+    padding-right: 12px !important;
+  }
+  .hero .telemetry-item:last-child {
+    padding-left: 4px !important;
   }
   .hero .telemetry-item .value {
     font-size: 22px !important;
@@ -2458,6 +2470,126 @@ section.refive-dark:not(.hero) > :not(.hangar-smoke-fx) {
     font-size: 10.5px !important;
     line-height: 1.3 !important;
   }
+
+  /* 2. Garage / Projects: full-width car photos edge-to-edge */
+  #garageGrid .car-card-media,
+  #garageGrid.is-collapsed-4 .car-card-media {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: 16 / 10 !important;
+  }
+  #garageGrid .car-card-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+    display: block !important;
+  }
+  #garageGrid .car-card-img[src*="-min.png"]:not(.photo-fit),
+  #garageGrid .car-card-img[src*="gtr_moses.png"] {
+    width: 90% !important;
+    height: 86% !important;
+    margin: auto !important;
+    object-fit: contain !important;
+  }
+  #garageGrid .car-card-info {
+    padding: 16px !important;
+    gap: 12px !important;
+  }
+
+  /* 3. Founder / Gosha: taller portrait framing with Gosha centered */
+  .founder-section.refive-dark {
+    padding: 56px 16px 64px !important;
+  }
+  .founder-section.refive-dark .founder-img-wrapper {
+    height: clamp(420px, 114vw, 500px) !important;
+    min-height: 0 !important;
+    border-radius: 18px !important;
+  }
+  .founder-section.refive-dark .founder-img-wrapper img {
+    object-position: center 62% !important;
+  }
+  .founder-section.refive-dark .founder-gallery-btn {
+    width: 38px !important;
+    height: 38px !important;
+  }
+  .founder-section.refive-dark .founder-floating-card {
+    margin-top: 10px !important;
+    padding: 14px 16px !important;
+    border-radius: 14px !important;
+  }
+
+  /* 4. Records: refined mobile card & timing board */
+  .records-section.refive-dark {
+    padding: 56px 16px 64px !important;
+  }
+  .records-section.refive-dark .records-editorial-single {
+    margin-bottom: 24px !important;
+  }
+  .records-section.refive-dark .records-board-layout {
+    gap: 20px !important;
+  }
+  .records-section.refive-dark .records-board-preview {
+    border-radius: 18px !important;
+  }
+  .records-section.refive-dark .records-preview-img-wrap {
+    height: 230px !important;
+  }
+  .records-section.refive-dark .records-preview-panel {
+    padding: 16px !important;
+    gap: 12px !important;
+  }
+  .records-section.refive-dark .records-preview-title {
+    font-size: 19px !important;
+    line-height: 1.2 !important;
+  }
+  .records-section.refive-dark .records-preview-specs {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+    font-size: 12.5px !important;
+    line-height: 1.45 !important;
+  }
+  .records-section.refive-dark .records-preview-actions {
+    display: grid !important;
+    grid-template-columns: 1.35fr 1fr !important;
+    gap: 10px !important;
+  }
+  .records-section.refive-dark .records-btn-passport,
+  .records-section.refive-dark .records-btn-video {
+    min-height: 44px !important;
+    justify-content: center !important;
+    font-size: 12px !important;
+    padding: 10px 12px !important;
+  }
+  .records-section.refive-dark .records-board-list-wrap {
+    background: rgba(16, 17, 22, 0.72) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 16px !important;
+    padding: 14px 12px 8px !important;
+  }
+  .records-section.refive-dark .records-board-head,
+  .records-section.refive-dark .records-board-row {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    gap: 12px !important;
+  }
+  .records-section.refive-dark .records-row-title {
+    font-size: 13.5px !important;
+    line-height: 1.25 !important;
+    white-space: normal !important;
+  }
+  .records-section.refive-dark .records-row-time {
+    font-size: 16px !important;
+    white-space: nowrap !important;
+  }
+  .records-section.refive-dark .records-board-row.is-active {
+    border-radius: 10px !important;
+    border-left: 2px solid #EA5B0C !important;
+    padding-left: 12px !important;
+  }
+
   .hangar-bg-switcher {
     display: none !important;
   }
@@ -2477,22 +2609,25 @@ section.refive-dark:not(.hero) > :not(.hangar-smoke-fx) {
     grid-template-columns: 1fr 1fr !important;
     width: 100% !important;
     max-width: 100% !important;
-    border-radius: 999px !important;
+    border-radius: 18px !important;
     gap: 4px !important;
     padding: 4px !important;
   }
   .hangar-section .category-tab-btn {
-    padding: 10px 8px !important;
-    justify-content: center !important;
+    padding: 10px 10px !important;
+    justify-content: space-between !important;
     gap: 6px !important;
     min-width: 0 !important;
+    border-radius: 14px !important;
   }
   .hangar-section .cat-title {
-    font-size: 11px !important;
+    font-size: 10px !important;
     letter-spacing: 0.02em !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
+    line-height: 1.2 !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: unset !important;
+    text-align: left !important;
   }
   .hangar-section .cat-count {
     font-size: 10px !important;
@@ -2513,9 +2648,6 @@ section.refive-dark:not(.hero) > :not(.hangar-smoke-fx) {
   .gtt-map-mode-btn {
     padding: 6px 10px !important;
     font-size: 11px !important;
-  }
-  section.refive-dark:not(.hero)::before {
-    width: calc(100% - 24px) !important;
   }
 }
 
