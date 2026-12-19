@@ -347,8 +347,8 @@ class SecurityShieldMiddleware:
             await resp(scope, receive, send)
             return
 
-        # Cloak /api/auth/* before Pydantic parsing so unauthenticated probes get 404 (not 422)
-        if method != "OPTIONS" and lower_path.startswith("/api/auth/"):
+        # Cloak /api/auth/* and /api/admin/* before Pydantic parsing so unauthenticated probes get 404 (not 422)
+        if method != "OPTIONS" and (lower_path.startswith("/api/auth/") or lower_path.startswith("/api/admin/")):
             headers = {k.decode("latin-1").lower(): v.decode("latin-1") for k, v in scope.get("headers", [])}
             cookies_raw = headers.get("cookie", "")
             has_gate_hdr = bool(headers.get("x-gateway-token", "").strip())
@@ -366,16 +366,21 @@ class SecurityShieldMiddleware:
                 await JSONResponse({"detail": "Запрос с другого сайта отклонён"}, status_code=403)(scope, receive, send)
                 return
 
+        req_headers_map = {k.decode("latin-1").lower(): v.decode("latin-1") for k, v in scope.get("headers", [])}
+        is_https_req = (scope.get("scheme") == "https") or ("https" in req_headers_map.get("x-forwarded-proto", "").lower())
+
         async def send_wrapper(message):
             if message["type"] == "http.response.start":
                 hdrs = list(message.get("headers", []))
                 hdrs.extend([
                     (b"x-content-type-options", b"nosniff"),
                     (b"x-frame-options", b"SAMEORIGIN"),
-                    (b"referrer-policy", b"no-referrer" if lower_path.startswith((GTT_ADMIN_PATH.lower(), "/_gtt_assets", "/api/auth/")) else b"strict-origin-when-cross-origin"),
+                    (b"referrer-policy", b"no-referrer" if lower_path.startswith((GTT_ADMIN_PATH.lower(), "/_gtt_assets", "/api/auth/", "/api/admin/")) else b"strict-origin-when-cross-origin"),
                     (b"permissions-policy", b"camera=(), microphone=(), geolocation=()"),
                 ])
-                if lower_path.startswith(GTT_ADMIN_PATH.lower()) or lower_path.startswith("/_gtt_assets") or lower_path.startswith("/api/auth"):
+                if is_https_req:
+                    hdrs.append((b"strict-transport-security", b"max-age=31536000; includeSubDomains; preload"))
+                if lower_path.startswith(GTT_ADMIN_PATH.lower()) or lower_path.startswith("/_gtt_assets") or lower_path.startswith("/api/auth") or lower_path.startswith("/api/admin"):
                     hdrs.extend([
                         (b"x-robots-tag", b"noindex, nofollow"),
                         (b"cache-control", b"no-store, no-cache, must-revalidate"),
@@ -516,6 +521,7 @@ async def login(req: LoginRequest, request: Request, response: Response):
     # Honeypot check
     if (req.honeypot or "").strip():
         database.record_rate_limit_fail(f"login:{client_ip}", 1, SERVER_LIMITS["LOCKOUT_MINUTES"] * 2)
+        database.log_audit("unknown", (req.username or "")[:64], "honeypot_triggered", "Filled hidden honeypot field", client_ip)
         await asyncio.sleep(0.5)
         raise HTTPException(status_code=403, detail="Запрос отклонён системой защиты")
 
@@ -537,7 +543,9 @@ async def login(req: LoginRequest, request: Request, response: Response):
     if user_valid and pass_valid:
         database.clear_rate_limit(rl_key)
         session_id = secrets.token_urlsafe(32)
-        database.create_session(session_id, entered_user, SESSION_LIFETIME_SECONDS)
+        ua = request.headers.get("user-agent", "")
+        database.create_session(session_id, entered_user, SESSION_LIFETIME_SECONDS, ip=client_ip, user_agent=ua)
+        database.log_audit("owner", entered_user, "login_success", f"UA: {ua[:120]}", client_ip)
 
         response.set_cookie(
             key=SESSION_COOKIE_NAME,
@@ -551,7 +559,6 @@ async def login(req: LoginRequest, request: Request, response: Response):
         return {
             "status": "ok",
             "message": "Авторизация успешна",
-            "session_token": session_id,
             "username": entered_user,
         }
 
@@ -560,6 +567,7 @@ async def login(req: LoginRequest, request: Request, response: Response):
         SERVER_LIMITS["MAX_LOGIN_ATTEMPTS"],
         SERVER_LIMITS["LOCKOUT_MINUTES"],
     )
+    database.log_audit("owner", entered_user or "unknown", "login_failed", f"Attempt #{fails}", client_ip)
     await asyncio.sleep(0.5)
     if lock_sec > 0:
         raise HTTPException(
@@ -574,6 +582,9 @@ async def login(req: LoginRequest, request: Request, response: Response):
 async def logout(request: Request, response: Response):
     token = _extract_session_token(request)
     if token:
+        sess = database.get_session(token)
+        if sess:
+            database.log_audit("owner", sess.get("username", ""), "logout", "", get_client_ip(request))
         database.delete_session(token)
     response.delete_cookie(SESSION_COOKIE_NAME, path="/")
     return {"status": "ok", "message": "Сессия успешно завершена"}
@@ -584,15 +595,22 @@ async def verify_session_endpoint(session: Dict[str, Any] = Depends(verify_admin
     return {"status": "ok", "valid": True, "username": session.get("username", "gosha")}
 
 
+@app.get("/api/admin/audit")
+async def get_admin_audit_logs(limit: int = 100, session: Dict[str, Any] = Depends(verify_admin_session)):
+    return {"status": "ok", "logs": database.get_audit_logs(limit)}
+
+
 @app.post("/api/auth/change-password")
-async def change_password(req: ChangePasswordRequest, session: Dict[str, Any] = Depends(verify_admin_session)):
+async def change_password(req: ChangePasswordRequest, request: Request, session: Dict[str, Any] = Depends(verify_admin_session)):
     if not await asyncio.to_thread(database.verify_admin_password, req.current_password):
+        database.log_audit("owner", session.get("username", ""), "change_password_failed", "Wrong current password", get_client_ip(request))
         raise HTTPException(status_code=400, detail="Неверный текущий пароль")
     new_pass = req.new_password.strip()
     if len(new_pass) < 8:
         raise HTTPException(status_code=400, detail="Новый пароль должен содержать минимум 8 символов")
 
     await asyncio.to_thread(database.update_admin_password, new_pass, session["token_hash"])
+    database.log_audit("owner", session.get("username", ""), "change_password", "Password updated", get_client_ip(request))
     return {"status": "ok", "message": "Пароль успешно обновлен"}
 
 
@@ -610,6 +628,7 @@ async def get_gateway_info(request: Request, session: Dict[str, Any] = Depends(v
 @app.post("/api/auth/rotate-token")
 async def rotate_gateway_token_endpoint(request: Request, session: Dict[str, Any] = Depends(verify_admin_session)):
     new_tok = database.rotate_gateway_token()
+    database.log_audit("owner", session.get("username", ""), "rotate_gateway_token", "Gateway token rotated", get_client_ip(request))
     base = str(request.base_url).rstrip("/")
     return {
         "status": "ok",
@@ -619,8 +638,9 @@ async def rotate_gateway_token_endpoint(request: Request, session: Dict[str, Any
 
 
 @app.post("/api/auth/revoke-all-sessions")
-async def revoke_all_sessions_endpoint(response: Response, session: Dict[str, Any] = Depends(verify_admin_session)):
+async def revoke_all_sessions_endpoint(request: Request, response: Response, session: Dict[str, Any] = Depends(verify_admin_session)):
     database.revoke_all_sessions()
+    database.log_audit("owner", session.get("username", ""), "revoke_all_sessions", "All sessions revoked", get_client_ip(request))
     response.delete_cookie(SESSION_COOKIE_NAME, path="/")
     return {"status": "ok"}
 

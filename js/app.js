@@ -1353,7 +1353,15 @@ const i18n = {
     contact_spec_park_lbl: "ТЕРРИТОРИЯ И ПАРКИНГ",
     contact_spec_park_val: "Закрытая стоянка GTT",
     contact_spec_park_sub: "Круглосуточная охрана",
+    contact_location_lbl: "Локация и график",
     contact_center_addr: "Можайское шоссе, 168",
+    map_mode_dark: "Тёмная",
+    map_mode_light: "Светлая",
+    map_mode_sat: "Спутник",
+    map_mode_hybrid: "Гибрид",
+    cookie_text_prefix: "Мы используем технические файлы cookie и анонимную статистику посещений для корректной работы сайта и аналитики трафика (в соответствии с 152-ФЗ). Оставаясь на сайте, вы соглашаетесь с ",
+    cookie_policy_link: "Политикой конфиденциальности",
+    cookie_accept_btn: "Принять",
     contact_btn_copy: "Скопировать адрес",
     contact_btn_route: "Построить маршрут",
     contact_sub_yandex: "Яндекс Карты",
@@ -1587,7 +1595,15 @@ const i18n = {
     contact_spec_park_lbl: "FACILITY & PARKING",
     contact_spec_park_val: "Secured GTT Parking",
     contact_spec_park_sub: "24/7 Security Patrol",
+    contact_location_lbl: "Location & Hours",
     contact_center_addr: "168 Mozhayskoye Hwy, Moscow",
+    map_mode_dark: "Dark",
+    map_mode_light: "Light",
+    map_mode_sat: "Satellite",
+    map_mode_hybrid: "Hybrid",
+    cookie_text_prefix: "We use technical cookies and anonymous visit statistics for proper website operation and traffic analytics (in compliance with 152-FZ). By continuing to use the site, you agree to the ",
+    cookie_policy_link: "Privacy Policy",
+    cookie_accept_btn: "Accept",
     contact_btn_copy: "Copy Address",
     contact_btn_route: "Get Directions",
     contact_sub_yandex: "Yandex Maps",
@@ -2172,7 +2188,7 @@ function updateFilterPillsCounts() {
   if (pillBmw) pillBmw.textContent = `BMW M-Power (${bmwCount})`;
 
   const pillOther = document.querySelector('#carsFilterPills .filter-pill[data-filter="other"]');
-  if (pillOther) pillOther.textContent = currentLang === 'ru' ? `Эксклюзив & Маслкары (${otherCount})` : `Exclusive & Muscle (${otherCount})`;
+  if (pillOther) pillOther.textContent = currentLang === 'ru' ? `Эксклюзив (${otherCount})` : `Exclusive (${otherCount})`;
 }
 
 // Pre-configured official team assets & photos map (photos cleared awaiting official shoot)
@@ -2496,33 +2512,42 @@ function renderPartnersGrid(partners) {
     return;
   }
 
-  // Set optimal column layout on the grid to prevent awkward orphan cards
-  const optimalCols = getOptimalPartnerColumns(activePartners.length);
-  container.setAttribute('data-cols', String(optimalCols));
+  container.classList.add('partners-dual-marquee-host');
+  container.removeAttribute('data-cols');
 
-  container.innerHTML = activePartners.map(p => {
+  const mid = Math.ceil(activePartners.length / 2);
+  const row1 = activePartners.slice(0, mid);
+  const row2 = activePartners.slice(mid);
+
+  const renderPartnerLogoItem = (p) => {
     const name = escapeHtml(p.name || '');
-    let category = p.category || 'Партнер GTT';
-    if (typeof currentLang !== 'undefined' && currentLang === 'en') {
-      category = partnerCategoryTranslations[category] || category;
-    }
-    const tag = escapeHtml(category);
     const logoSrc = escapeHtml(p.logo || '');
-    const monogram = name.split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
-    
     return `
-      <div class="partner-card" data-partner-id="${escapeHtml(p.id || '')}">
-        <div class="partner-logo-box">
-          ${logoSrc ? `<img src="${logoSrc}" alt="${name}" class="partner-card-logo-img" loading="lazy" onerror="this.onerror=null; this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block';">` : ''}
-          <span class="partner-monogram-badge" style="${logoSrc ? 'display:none;' : 'display:block;'}">${monogram}</span>
-        </div>
-        <div class="partner-card-meta">
-          <h3 class="partner-card-name">${name}</h3>
-          <span class="partner-card-tag">${tag}</span>
+      <div class="partner-marquee-logo-item" data-partner-id="${escapeHtml(p.id || '')}" title="${name}">
+        ${logoSrc ? `<img src="${logoSrc}" alt="${name}" class="partner-marquee-logo-img" loading="eager" decoding="async" onerror="this.onerror=null; this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='inline-flex';">` : ''}
+        <span class="partner-marquee-fallback" style="${logoSrc ? 'display:none;' : 'display:inline-flex;'}">${name}</span>
+      </div>
+    `;
+  };
+
+  const buildRowHtml = (items, dir) => {
+    const itemsHtml = items.map(renderPartnerLogoItem).join('');
+    return `
+      <div class="partners-marquee-row" data-dir="${dir}">
+        <div class="partners-marquee-lane">
+          <div class="partners-marquee-group">${itemsHtml}</div>
+          <div class="partners-marquee-group" aria-hidden="true">${itemsHtml}</div>
         </div>
       </div>
     `;
-  }).join('');
+  };
+
+  container.innerHTML = `
+    <div class="partners-dual-marquee">
+      ${buildRowHtml(row1, 'left')}
+      ${row2.length ? buildRowHtml(row2, 'right') : ''}
+    </div>
+  `;
   if (typeof refreshRevealObserver === 'function') refreshRevealObserver();
 }
 
@@ -3494,6 +3519,49 @@ function buildRecordSpecsLine(rec, car, isEn) {
   return isEn ? 'Built and calibrated by GoshaTurboTech' : 'Сборка и настройка GoshaTurboTech';
 }
 
+function translateRecordNote(rawNote, isEn) {
+  if (!isEn || !rawNote) return rawNote || '';
+  const replacements = [
+    ['Абсолютный рекорд GTT', 'All-Time GTT Record'],
+    ['Абсолютный рекорд льда', 'All-Time Ice Record'],
+    ['Мировой рекорд • 1 миля (1609 м)', 'World Record • 1 Mile (1609 m)'],
+    ['Мировой рекорд RDRC', 'RDRC World Record'],
+    ['Мировой ориентир UNLIM FEST', 'UNLIM FEST World Benchmark'],
+    ['Рекорд России для Audi', 'Russian Audi Record'],
+    ['Рекорд России/Европы', 'Russian & European Record'],
+    ['Рекорд России', 'Russian Record'],
+    ['Рекорд Европы', 'European Record'],
+    ['Рекорд Быково', 'Bykovo Record'],
+    ['Рекорд RDRC', 'RDRC Record'],
+    ['Суперкубок RDRC', 'RDRC Supercup'],
+    ['1-е место в классе', '1st in Class'],
+    ['Московская миля', 'Moscow Mile'],
+    ['ОАЭ & Германия', 'UAE & Germany'],
+    ['Официальный результат RDRC', 'Official RDRC Result'],
+    ['км/ч', 'km/h']
+  ];
+  let out = String(rawNote);
+  for (const [ru, en] of replacements) {
+    out = out.split(ru).join(en);
+  }
+  return out;
+}
+
+function translateRecordCarTitle(rawTitle, isEn) {
+  if (!isEn || !rawTitle) return rawTitle || '';
+  return String(rawTitle)
+    .replace(/ЗЕЛЕНКА/g, 'ZELENKA')
+    .replace(/Волга КГБ/g, 'Volga KGB')
+    .replace(/Злая Зая \/ ZlaяZaя/g, 'ZlayaZaya')
+    .replace(/Перцхелия/g, 'Pertskheliya')
+    .replace(/Инцкирвели/g, 'Intskirveli')
+    .replace(/Кардан/g, 'Kardan')
+    .replace(/Тарэтов/g, 'Taretov')
+    .replace(/Авдейко/g, 'Avdeyko')
+    .replace(/Саркисян/g, 'Sarkisyan')
+    .replace(/Никитин/g, 'Nikitin');
+}
+
 function renderRecordPreviewHtml(idx) {
   const list = recordsBoardState.boardList;
   const rec = list[idx];
@@ -3515,7 +3583,7 @@ function renderRecordPreviewHtml(idx) {
   ].filter(Boolean).join(' · ');
   const metaLine = [
     statsSummary || telemetry,
-    rec.year || ''
+    translateRecordNote(rec.year || '', isEn)
   ].filter(Boolean).join(' · ');
 
   const topStageHtml = hasImg
@@ -3722,7 +3790,8 @@ function updateActiveBoardRow(idx) {
 
 function renderRecordRowHtml(rec, i, isActive, timeUnit, speedUnit, isEn, isClone = false) {
   const parsed = parseRecordTelemetry(rec);
-  const noteText = rec.year || (isEn ? 'Official RDRC result' : 'Официальный результат RDRC');
+  const noteText = translateRecordNote(rec.year || (isEn ? 'Official RDRC result' : 'Официальный результат RDRC'), isEn);
+  const carTitle = translateRecordCarTitle(rec.car || '', isEn);
 
   return `
     <button type="button"
@@ -3732,7 +3801,7 @@ function renderRecordRowHtml(rec, i, isActive, timeUnit, speedUnit, isEn, isClon
             onmouseenter="onBoardRowHover(${i})"
             onclick="onBoardRowClick(${i})">
       <span class="records-row-car">
-        <span class="records-row-title">${escapeHtml(rec.car || '')}</span>
+        <span class="records-row-title">${escapeHtml(carTitle)}</span>
         <span class="records-row-note">${escapeHtml(noteText)}</span>
       </span>
       <span class="records-row-time">${parsed.time ? `${escapeHtml(parsed.time)}<span>${timeUnit}</span>` : '—'}</span>
@@ -4061,10 +4130,15 @@ function transliterateRussian(text) {
 }
 
 function updateTeamVisibility() {
+  const grid = document.getElementById('teamGrid');
   const cards = document.querySelectorAll('#teamGrid .team-card');
   const expandWrap = document.getElementById('teamExpandWrap');
   const expandBtn = document.getElementById('btnTeamExpand');
   const expandText = document.getElementById('teamExpandText');
+
+  if (grid) {
+    grid.classList.toggle('is-expanded', isTeamExpanded || currentTeamDept !== 'all');
+  }
 
   let visibleCount = 0;
   let totalMatching = 0;
@@ -4532,7 +4606,7 @@ function initPreloader() {
   let finished = false;
   let pageLoaded = (document.readyState === 'complete');
   const startTime = performance.now();
-  const minDuration = 1800; // 1.8s minimum duration for prestigious, smooth feel
+  const minDuration = 2650; // 2.65s for unhurried letter-by-letter shimmer sweep
 
   window.addEventListener('load', () => { pageLoaded = true; });
 
@@ -4956,34 +5030,37 @@ function renderGarageGrid(filterType) {
                  style="${car.objectPosition ? `object-position: ${escapeHtml(car.objectPosition)} !important;` : ''}"
                  onload="handleCarCardImgLoad(this, '${escapeJS(car.objectPosition || '')}')"
                  onerror="this.onerror=null; this.src='${escapeJS(withLocalAssetVersion(convertGoogleDriveUrl(car.fallbackImg || 'assets/cars/gtt_classified_car.svg')))}'; if(this.parentElement) this.parentElement.classList.add('is-img-loaded');">
+            ${showVideoBtn ? `
+              <button type="button" class="car-card-play-fab" onclick="event.stopPropagation(); openCarVideo('${escapeJS(car.id)}')" aria-label="${currentLang === 'ru' ? 'Видео заезда' : 'Race Video'}" title="${currentLang === 'ru' ? 'Видео заезда' : 'Race Video'}">▶</button>
+            ` : ''}
           </div>
           <div class="car-card-info">
-            <h3 class="car-model-title">${escapeHtml(name)}</h3>
+            <div class="car-card-head-line">
+              <h3 class="car-model-title">${escapeHtml(name)}</h3>
+              <span class="car-card-arrow" aria-hidden="true">↗</span>
+            </div>
             ${car.quarterMile || car.topSpeed ? `
             <div class="car-specs-row">
+              ${car.quarterMile ? `
               <div class="spec-cell">
-                <div class="spec-val">${formatSpecVal(car.quarterMile, currentLang, 'quarterMile', true)}</div>
-                <div class="spec-lbl">${i18n[currentLang].spec_402}</div>
+                <span class="spec-lbl">${i18n[currentLang].spec_402}</span>
+                <span class="spec-val">${formatSpecVal(car.quarterMile, currentLang, 'quarterMile', true)}</span>
               </div>
+              ` : ''}
+              ${car.topSpeed ? `
               <div class="spec-cell">
-                <div class="spec-val">${formatSpecVal(car.topSpeed, currentLang, 'topSpeed', true)}</div>
-                <div class="spec-lbl">${currentLang === 'ru' ? 'Скорость' : 'Speed'}</div>
+                <span class="spec-lbl">${currentLang === 'ru' ? 'Скорость' : 'Speed'}</span>
+                <span class="spec-val">${formatSpecVal(car.topSpeed, currentLang, 'topSpeed', true)}</span>
               </div>
-            </div>
-            ` : ''}
-            <div class="car-card-footer">
-              <button class="btn-card-details btn-card-passport" onclick="event.stopPropagation(); openCarModal('${escapeJS(car.id)}')">${i18n[currentLang].btn_passport}</button>
-              ${showVideoBtn ? `
-                <button class="btn-card-details btn-card-video" onclick="event.stopPropagation(); openCarVideo('${escapeJS(car.id)}')">
-                  <span>▶</span> ${currentLang === 'ru' ? 'Видео заезда' : 'Race Video'}
-                </button>
               ` : ''}
             </div>
+            ` : ''}
           </div>
         </div>
         `;
       }).join('');
       requestAnimationFrame(refreshAllCarCardFraming);
+      observeCarSpecCounters();
       // Synchronously reveal any images already cached by browser
       container.querySelectorAll('.car-card-img').forEach(img => {
         if (img.complete && img.naturalWidth > 0) {
@@ -5512,24 +5589,48 @@ window.openLegalDoc = function(type) {
   const content = document.getElementById('legalModalContent');
   if (!modal || !title || !content) return;
 
+  const isEn = typeof currentLang !== 'undefined' && currentLang === 'en';
+
   if (type === 'privacy') {
-    title.textContent = 'Политика обработки персональных данных (152-ФЗ)';
-    content.innerHTML = `
-      <h4>1. Общие положения</h4>
-      <p>Настоящая Политика обработки персональных данных составлена в соответствии с требованиями Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных» и определяет порядок сбора, обработки и защиты информации ателье GoshaTurboTech (GTT).</p>
+    title.textContent = isEn
+      ? 'Privacy Policy & Personal Data Processing (152-FZ)'
+      : 'Политика обработки персональных данных (152-ФЗ)';
+    content.innerHTML = isEn ? `
+      <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px;"><em>Reference English translation. The legally binding version is the Russian edition governed by the laws of the Russian Federation.</em></p>
+      <h4>1. Data Operator &amp; General Provisions</h4>
+      <p>Personal data is processed by <strong>LLC «GOSHATURBOTECH»</strong> (OGRN 1185053020162, INN 5024187371, 168 Mozhayskoye Hwy, Novoivanovskoye, Moscow Region, Russia) in accordance with Federal Law No. 152-FZ "On Personal Data".</p>
+      <h4>2. Purposes of Data Collection</h4>
+      <p>Personal data (name, phone number, Telegram handle) is processed solely for consultations on tuning projects, dyno bookings, and technical specification approvals.</p>
+      <h4>3. Storage, Security &amp; Consent Withdrawal</h4>
+      <p>Data is stored on protected servers within the Russian Federation (242-FZ) and is not shared with third parties except as required by law. Consent may be withdrawn at any time by emailing <a href="mailto:info@goshaturbotech.com" style="color: var(--gtt-orange);">info@goshaturbotech.com</a>.</p>
+      <h4>4. Cookies &amp; Embedded Services</h4>
+      <p>The website uses technical cookies to store language preferences (RU/EN) and optimize mobile display, as well as the embedded Yandex Maps widget (LLC «YANDEX», Russian Federation) to display atelier directions.</p>
+    ` : `
+      <h4>1. Оператор персональных данных и общие положения</h4>
+      <p>Оператором персональных данных является <strong>ООО «ГОШАТУРБОТЕХ»</strong> (ОГРН 1185053020162, ИНН 5024187371, адрес: Московская обл., г.о. Одинцовский, р.п. Новоивановское, ш. Можайское, д. 168). Настоящая Политика составлена в соответствии с требованиями Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных».</p>
       
       <h4>2. Цели сбора данных</h4>
       <p>Обработка персональных данных (имя, номер телефона, аккаунт в мессенджере Telegram) осуществляется исключительно в целях оперативной консультации по тюнинг-проектам, записи на замер мощности на диностенде и согласования технического задания.</p>
       
-      <h4>3. Безопасность и хранение данных</h4>
-      <p>Персональные данные пользователей не передаются третьим лицам, за исключением случаев, предусмотренных действующим законодательством РФ. Данные хранятся на защищенных серверах на территории Российской Федерации (в соответствии с 242-ФЗ).</p>
+      <h4>3. Безопасность, хранение и отзыв согласия</h4>
+      <p>Персональные данные пользователей не передаются третьим лицам, за исключением случаев, предусмотренных действующим законодательством РФ. Данные хранятся на защищенных серверах на территории Российской Федерации (в соответствии с 242-ФЗ). Отозвать согласие или направить запрос по ПДн можно на электронную почту: <a href="mailto:info@goshaturbotech.com" style="color: var(--gtt-orange);">info@goshaturbotech.com</a>.</p>
 
-      <h4>4. Использование файлов Cookie</h4>
-      <p>Сайт использует технические файлы cookie для сохранения языковых настроек (RU/EN) и оптимизации отображения на мобильных устройствах.</p>
+      <h4>4. Использование файлов Cookie и встроенных сервисов</h4>
+      <p>Сайт использует технические файлы cookie для сохранения языковых настроек (RU/EN) и оптимизации отображения на мобильных устройствах. В разделе контактов используется встроенный виджет Яндекс.Карт (ООО «ЯНДЕКС», РФ) для построения маршрута.</p>
     `;
   } else if (type === 'offer') {
-    title.textContent = 'Уведомление и публичная оферта (ст. 437 ГК РФ)';
-    content.innerHTML = `
+    title.textContent = isEn
+      ? 'Notice & Public Offer Disclaimer (Art. 437 Civil Code RF)'
+      : 'Уведомление и публичная оферта (ст. 437 ГК РФ)';
+    content.innerHTML = isEn ? `
+      <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px;"><em>Reference English translation. The legally binding version is the Russian edition.</em></p>
+      <h4>1. Informational Status</h4>
+      <p>All materials, technical specifications, acceleration times, horsepower figures, and build descriptions published on the GoshaTurboTech website are for informational and demonstration purposes only.</p>
+      <h4>2. No Public Offer</h4>
+      <p>Published specifications, indicative figures, and modification lists do not constitute a public offer under Article 437(2) of the Civil Code of the Russian Federation.</p>
+      <h4>3. Individual Calculation</h4>
+      <p>Every motorsport engineering project, Twin Turbo kit build, and ECU calibration is calculated individually under an official contract and atelier technical regulations.</p>
+    ` : `
       <h4>1. Информационный статус</h4>
       <p>Все материалы, технические спецификации, показатели разгона, мощности (л.с.) и описания проектов, размещенные на официальном сайте GoshaTurboTech, носят исключительно ознакомительный и демонстрационный характер инженерных достижений.</p>
       
@@ -5540,46 +5641,46 @@ window.openLegalDoc = function(type) {
       <p>Каждый проект спортивного инжиниринга, постройки Twin Turbo китов и калибровки блоков управления рассчитывается в индивидуальном порядке на основе официального договора и технического регламента ателье.</p>
     `;
   } else if (type === 'requisites') {
-    title.textContent = 'Реквизиты организации';
+    title.textContent = isEn ? 'Company Details & Requisites' : 'Реквизиты организации';
     content.innerHTML = `
-      <h4>Общество с ограниченной ответственностью «ГОШАТУРБОТЕХ»</h4>
+      <h4>${isEn ? 'LLC «GOSHATURBOTECH»' : 'Общество с ограниченной ответственностью «ГОШАТУРБОТЕХ»'}</h4>
       <table style="width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 13.5px; line-height: 1.8;">
         <tbody>
           <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
-            <td style="color: var(--text-muted); padding: 8px 0; width: 38%;">ОГРН:</td>
-            <td style="color: #fff; font-family: var(--font-mono); font-weight: 600;">1185053020162 от 10.08.2018</td>
+            <td style="color: var(--text-muted); padding: 8px 0; width: 38%;">${isEn ? 'OGRN:' : 'ОГРН:'}</td>
+            <td style="color: #fff; font-family: var(--font-mono); font-weight: 600;">1185053020162 (${isEn ? 'reg. 10.08.2018' : 'от 10.08.2018'})</td>
           </tr>
           <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
-            <td style="color: var(--text-muted); padding: 8px 0;">ИНН / КПП:</td>
+            <td style="color: var(--text-muted); padding: 8px 0;">${isEn ? 'INN / KPP:' : 'ИНН / КПП:'}</td>
             <td style="color: #fff; font-family: var(--font-mono); font-weight: 600;">5024187371 / 503201001</td>
           </tr>
           <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
-            <td style="color: var(--text-muted); padding: 8px 0;">Юридический адрес:</td>
-            <td style="color: #fff;">Московская обл., г.о. Одинцовский, р.п. Новоивановское, ш. Можайское, д. 168</td>
+            <td style="color: var(--text-muted); padding: 8px 0;">${isEn ? 'Legal Address:' : 'Юридический адрес:'}</td>
+            <td style="color: #fff;">${isEn ? '168 Mozhayskoye Hwy, Novoivanovskoye, Odintsovo District, Moscow Region, Russia' : 'Московская обл., г.о. Одинцовский, р.п. Новоивановское, ш. Можайское, д. 168'}</td>
           </tr>
           <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
-            <td style="color: var(--text-muted); padding: 8px 0;">Банк:</td>
-            <td style="color: #fff;">ПАО «СБЕРБАНК»</td>
+            <td style="color: var(--text-muted); padding: 8px 0;">${isEn ? 'Bank:' : 'Банк:'}</td>
+            <td style="color: #fff;">${isEn ? 'PJSC Sberbank' : 'ПАО «СБЕРБАНК»'}</td>
           </tr>
           <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
-            <td style="color: var(--text-muted); padding: 8px 0;">Расчетный счет:</td>
+            <td style="color: var(--text-muted); padding: 8px 0;">${isEn ? 'Account:' : 'Расчетный счет:'}</td>
             <td style="color: #fff; font-family: var(--font-mono); font-weight: 600;">40702810340000039770</td>
           </tr>
           <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
-            <td style="color: var(--text-muted); padding: 8px 0;">БИК:</td>
+            <td style="color: var(--text-muted); padding: 8px 0;">${isEn ? 'BIK:' : 'БИК:'}</td>
             <td style="color: #fff; font-family: var(--font-mono); font-weight: 600;">044525225</td>
           </tr>
           <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
-            <td style="color: var(--text-muted); padding: 8px 0;">Корр. счет:</td>
+            <td style="color: var(--text-muted); padding: 8px 0;">${isEn ? 'Corr. Account:' : 'Корр. счет:'}</td>
             <td style="color: #fff; font-family: var(--font-mono); font-weight: 600;">30101810400000000225</td>
           </tr>
           <tr style="border-bottom: 1px solid rgba(255,255,255,0.08);">
-            <td style="color: var(--text-muted); padding: 8px 0;">Генеральный директор:</td>
-            <td style="color: #fff; font-weight: 600;">Перцхелия Гиви Зурабович (Действует на основании Устава)</td>
+            <td style="color: var(--text-muted); padding: 8px 0;">${isEn ? 'General Director:' : 'Генеральный директор:'}</td>
+            <td style="color: #fff;">${isEn ? 'Givi Z. Pertskheliya' : 'Перцхелия Гиви Зурабович (Действует на основании Устава)'}</td>
           </tr>
           <tr>
-            <td style="color: var(--text-muted); padding: 8px 0;">Электронная почта:</td>
-            <td><a href="mailto:info@goshaturbotech.com" style="color: var(--gtt-orange); text-decoration: underline;">info@goshaturbotech.com</a></td>
+            <td style="color: var(--text-muted); padding: 8px 0;">Email:</td>
+            <td style="color: var(--gtt-orange); font-family: var(--font-mono);"><a href="mailto:info@goshaturbotech.com" style="color: inherit; text-decoration: none;">info@goshaturbotech.com</a></td>
           </tr>
         </tbody>
       </table>
@@ -6564,12 +6665,18 @@ function initTelemetryCounters() {
     fetchHero();
   } catch (e) {}
 
-  let hasAnimated = false;
+  let countersStarted = false;
+  const resetCountersToZero = () => {
+    document.querySelectorAll('.hero-telemetry-bar .counter-val').forEach(el => {
+      const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+      el.textContent = decimals > 0 ? (0).toFixed(decimals) : '0';
+    });
+  };
+  resetCountersToZero();
 
   const animateCounters = () => {
-    if (hasAnimated) return;
-    hasAnimated = true;
-
+    if (countersStarted) return;
+    countersStarted = true;
     const counterEls = document.querySelectorAll('.hero-telemetry-bar .counter-val');
     if (!counterEls.length) return;
 
@@ -6579,9 +6686,9 @@ function initTelemetryCounters() {
       const targetVal = parseFloat(targetStr.replace(/,/g, ''));
       const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
       const suffix = el.getAttribute('data-suffix') || '';
-      
-      const duration = 1800; // ms
-      const startTime = performance.now() + (idx * 200); // Stagger each item
+
+      const duration = 2100; // ms
+      const startTime = performance.now() + (idx * 220);
 
       function update(currentTime) {
         if (currentTime < startTime) {
@@ -6591,8 +6698,8 @@ function initTelemetryCounters() {
 
         const elapsed = currentTime - startTime;
         const progress = Math.min(elapsed / duration, 1);
-        
-        // Quintic out easing for high performance race feeling
+
+        // Quartic out easing for smooth race-telemetry deceleration
         const easeOut = 1 - Math.pow(1 - progress, 4);
         const currentVal = targetVal * easeOut;
 
@@ -6614,20 +6721,20 @@ function initTelemetryCounters() {
     });
   };
 
-  // Trigger when preloader finishes or after short delay
+  // Trigger right as telemetry items fade in after preloader finishes
   const preloaderEl = document.getElementById('preloader');
-  if (preloaderEl) {
+  if (preloaderEl && preloaderEl.style.display !== 'none' && !preloaderEl.classList.contains('fade-out')) {
     const observer = new MutationObserver(() => {
       if (preloaderEl.style.display === 'none' || preloaderEl.classList.contains('fade-out')) {
         observer.disconnect();
-        setTimeout(animateCounters, 300);
+        setTimeout(animateCounters, 580);
       }
     });
     observer.observe(preloaderEl, { attributes: true, attributeFilter: ['style', 'class'] });
+    setTimeout(animateCounters, 4200);
+  } else {
+    setTimeout(animateCounters, 580);
   }
-
-  // Fallback trigger
-  setTimeout(animateCounters, 1500);
 }
 
 
@@ -7303,6 +7410,155 @@ window.setGttMapMode = function(mode) {
     boot();
   }
 })();
+
+// ==========================================================================
+// GTT MOTION PACK: Gallery Scroll-Velocity Skew + Garage 3D Card Micro-Tilt
+// ==========================================================================
+(function initGttMotionPack() {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Subtle 3D perspective micro-tilt on desktop #garageGrid .car-card
+  if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.addEventListener('mousemove', (e) => {
+      const card = e.target.closest('#garageGrid .car-card');
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      card.style.setProperty('--rx', (-py * 4.5).toFixed(2) + 'deg');
+      card.style.setProperty('--ry', (px * 5.5).toFixed(2) + 'deg');
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', (e) => {
+      const card = e.target.closest && e.target.closest('#garageGrid .car-card');
+      if (!card) return;
+      card.style.setProperty('--rx', '0deg');
+      card.style.setProperty('--ry', '0deg');
+    }, true);
+  }
+})();
+
+// ==========================================================================
+// GALLERY 3-VARIANT SWITCHER (1. Stream, 2. 3D Coverflow, 3. Staggered Grid)
+// ==========================================================================
+window.setGalleryMode = function(mode) {
+  const gallery = document.getElementById('gallery');
+  if (!gallery) return;
+  const valid = ['stream', 'coverflow', 'staggered'];
+  const nextMode = valid.includes(mode) ? mode : 'stream';
+  gallery.setAttribute('data-gallery-mode', nextMode);
+
+  document.querySelectorAll('#galleryModeSwitcher .gallery-mode-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-mode') === nextMode);
+  });
+
+  const wrapper = gallery.querySelector('.marquee-stream-wrapper');
+  const track = document.getElementById('marqueeTrackMain');
+  if (wrapper && track) {
+    wrapper.scrollLeft = 0;
+    if (nextMode === 'coverflow') {
+      updateCoverflowDepth();
+    } else {
+      track.querySelectorAll('.marquee-card').forEach(c => {
+        c.style.removeProperty('--cf-ry');
+        c.style.removeProperty('--cf-scale');
+        c.style.removeProperty('--cf-opacity');
+      });
+    }
+  }
+};
+
+function updateCoverflowDepth() {
+  const gallery = document.getElementById('gallery');
+  if (!gallery || gallery.getAttribute('data-gallery-mode') !== 'coverflow') return;
+  const wrapper = gallery.querySelector('.marquee-stream-wrapper');
+  const cards = gallery.querySelectorAll('#marqueeTrackMain .marquee-card:not(.is-clone)');
+  if (!wrapper || !cards.length) return;
+
+  const wRect = wrapper.getBoundingClientRect();
+  const centerX = wRect.left + wRect.width / 2;
+
+  cards.forEach(card => {
+    const r = card.getBoundingClientRect();
+    const cardCenter = r.left + r.width / 2;
+    const norm = Math.max(-1.5, Math.min(1.5, (cardCenter - centerX) / (wRect.width * 0.36)));
+    const sc = (1.06 - Math.min(0.22, Math.abs(norm) * 0.16)).toFixed(3);
+    const op = (1 - Math.min(0.58, Math.abs(norm) * 0.38)).toFixed(2);
+    card.style.setProperty('--cf-ry', '0deg');
+    card.style.setProperty('--cf-scale', sc);
+    card.style.setProperty('--cf-opacity', op);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const wrapper = document.querySelector('#gallery .marquee-stream-wrapper');
+  if (wrapper) {
+    wrapper.addEventListener('scroll', () => {
+      requestAnimationFrame(updateCoverflowDepth);
+    }, { passive: true });
+    window.addEventListener('resize', () => {
+      requestAnimationFrame(updateCoverflowDepth);
+    }, { passive: true });
+  }
+});
+
+// ==========================================================================
+// CAR CARDS: SCROLL-TRIGGERED 0-TO-TARGET SPEC COUNTERS (1/4 MILE & SPEED)
+// ==========================================================================
+let carSpecObserver = null;
+function observeCarSpecCounters() {
+  const cards = document.querySelectorAll('#garageGrid .car-card');
+  if (!cards.length) return;
+
+  if (carSpecObserver) carSpecObserver.disconnect();
+
+  const animateSpecNode = (specValEl) => {
+    const firstTextNode = Array.from(specValEl.childNodes).find(
+      n => n.nodeType === 3 && /\d/.test(n.textContent)
+    );
+    if (!firstTextNode) return;
+    const raw = firstTextNode.textContent.trim();
+    const numMatch = raw.match(/[\d.,]+/);
+    if (!numMatch) return;
+    const targetNum = parseFloat(numMatch[0].replace(',', '.'));
+    if (!isFinite(targetNum) || targetNum <= 0) return;
+
+    const decimals = numMatch[0].includes('.') ? numMatch[0].split('.')[1].length : 0;
+    const suffix = raw.slice(numMatch[0].length);
+    const startTime = performance.now();
+    const duration = 1150;
+
+    firstTextNode.textContent = (0).toFixed(decimals) + suffix;
+
+    function step(now) {
+      const p = Math.min((now - startTime) / duration, 1);
+      const ease = 1 - Math.pow(1 - p, 3);
+      const val = (targetNum * ease).toFixed(decimals);
+      firstTextNode.textContent = val + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  };
+
+  if (!('IntersectionObserver' in window)) return;
+
+  carSpecObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const card = entry.target;
+      if (card.dataset.specsCounted === '1') return;
+      card.dataset.specsCounted = '1';
+      carSpecObserver.unobserve(card);
+      card.querySelectorAll('.spec-val').forEach(animateSpecNode);
+    });
+  }, { threshold: 0.25 });
+
+  cards.forEach(card => {
+    if (card.dataset.specsCounted !== '1') {
+      carSpecObserver.observe(card);
+    }
+  });
+}
 
 
 

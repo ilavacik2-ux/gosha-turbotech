@@ -6467,6 +6467,33 @@ window.revokeAllAdminSessions = async function() {
   }
 };
 
+window.loadAdminAuditLogs = async function() {
+  const box = document.getElementById('auditLogsContainer');
+  if (!box) return;
+  box.innerHTML = '<div style="color: rgba(255,255,255,0.5);">Загрузка журнала...</div>';
+  try {
+    const res = await apiFetch('/api/admin/audit?limit=50');
+    const logs = Array.isArray(res?.logs) ? res.logs : [];
+    if (!logs.length) {
+      box.innerHTML = '<div style="color: rgba(255,255,255,0.5);">Событий пока нет.</div>';
+      return;
+    }
+    box.innerHTML = logs.map(item => {
+      const act = escapeHtml(item.action || '');
+      const color = act.includes('failed') || act.includes('honeypot') ? '#f87171' : (act.includes('success') ? '#4ade80' : '#fb923c');
+      return `<div style="display: grid; grid-template-columns: 145px 150px 90px 115px 1fr; gap: 8px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.06); align-items: center;">
+        <span style="color: rgba(255,255,255,0.45);">${escapeHtml(item.created_at || '')}</span>
+        <span style="color: ${color}; font-weight: 700;">${act}</span>
+        <span style="color: #fff;">${escapeHtml(item.operator || '-')}</span>
+        <span style="color: rgba(255,255,255,0.65);">${escapeHtml(item.ip || '')}</span>
+        <span style="color: rgba(255,255,255,0.5); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${escapeHtml(item.details || '')}">${escapeHtml(item.details || '')}</span>
+      </div>`;
+    }).join('');
+  } catch (err) {
+    box.innerHTML = `<div style="color: #f87171;">Ошибка загрузки: ${escapeHtml(err.message || '')}</div>`;
+  }
+};
+
 async function handlePasswordChange(e) {
   if (e && e.preventDefault) e.preventDefault();
   const currentInput = document.getElementById('currentPassInput');

@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Manrope:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=20261209_v7">
-  <link rel="stylesheet" href="css/refive-theme.css?v=20261219_v35">
+  <link rel="stylesheet" href="css/refive-theme.css?v=20261219_v51">
   <style>
     html, body { background-color: #070709 !important; color: #fff; margin: 0; }
  #preloader { position: fixed; inset: 0; z-index: 999999; background: #070709; display: flex; align-items: center; justify-content: center; transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.5s ease; }
@@ -40,10 +40,15 @@
 
   <!-- Original Cinematic Preloader -->
   <div id="preloader">
-    <div class="preloader-inner">
-      <img src="assets/photos/gtt_logo_2025_compact.svg" alt="GoshaTurboTech" class="preloader-brand-mark" width="141" height="50">
-      <div class="preloader-progress-bar">
-        <div class="preloader-progress-fill" id="preloaderFill"></div>
+    <div class="preloader-inner preloader-inner--sparkle">
+      <img src="assets/photos/gtt_shield_2025.svg" alt="GoshaTurboTech" class="preloader-shield-big" width="84" height="84">
+      <div class="preloader-wordmark" aria-label="GoshaTurboTech">
+        <div class="preloader-word-row preloader-word-row--gosha">
+          <span class="pre-char" style="--ci:0">G</span><span class="pre-char" style="--ci:1">O</span><span class="pre-char" style="--ci:2">S</span><span class="pre-char" style="--ci:3">H</span><span class="pre-char" style="--ci:4">A</span>
+        </div>
+        <div class="preloader-word-row preloader-word-row--turbo">
+          <span class="pre-char" style="--ci:5">T</span><span class="pre-char" style="--ci:6">U</span><span class="pre-char" style="--ci:7">R</span><span class="pre-char" style="--ci:8">B</span><span class="pre-char" style="--ci:9">O</span><span class="pre-char" style="--ci:10">T</span><span class="pre-char" style="--ci:11">E</span><span class="pre-char" style="--ci:12">C</span><span class="pre-char" style="--ci:13">H</span>
+        </div>
       </div>
     </div>
   </div>
@@ -89,7 +94,7 @@
         </a>
       </div>
 
-      <a href="https://t.me/goshaturbotech" target="_blank" class="btn-primary desktop-only-btn" data-i18n="nav_telegram">Telegram Канал</a>
+      <a href="https://t.me/goshaturbotech" target="_blank" rel="noopener noreferrer" class="btn-primary desktop-only-btn" data-i18n="nav_telegram">Telegram Канал</a>
 
       <!-- Mobile Hamburger Button -->
       <button class="mobile-burger-btn" id="mobileBurgerBtn" onclick="toggleMobileNav()" aria-label="Меню навигации">
@@ -142,8 +147,8 @@
     <div class="hero-bg-container">
       <div class="hero-backdrop-img" id="heroBackdropImg"></div>
       <video class="hero-video-bg" id="heroVideoBg" autoplay loop muted playsinline webkit-playsinline preload="none" poster="assets/photos/hero_atelier_backdrop_hd.webp">
+        <source src="assets/videos/hero_dodge_9_4k.mp4?v=20261219_v1" type="video/mp4">
         <source src="assets/videos/gtr_kurdalagon_776_hero.mp4?v=20261209_v3" type="video/mp4">
-        <source src="assets/videos/r8_rokot_action.mp4" type="video/mp4">
       </video>
       <div class="hero-video-overlay"></div>
     </div>
@@ -264,7 +269,7 @@
           </div>
         </div>
         <div class="founder-floating-card">
-          <a href="https://t.me/goshaturbotech" target="_blank" class="ig-handle">
+          <a href="https://t.me/goshaturbotech" target="_blank" rel="noopener noreferrer" class="ig-handle">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="display: inline-block; vertical-align: -2px; margin-right: 4px;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.52 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .39z"/></svg>
             @goshaturbotech
           </a>
@@ -1053,7 +1058,7 @@
   </section>
 
   <!-- Atelier Life & RDRC Track Gallery (Flagship Large Marquee Stream) -->
-  <section class="atelier-gallery-section refive-dark" id="gallery">
+  <section class="atelier-gallery-section refive-dark" id="gallery" data-gallery-mode="stream">
     <div class="section-header" style="text-align: center; margin-bottom: 30px;">
       <h2 class="section-title" data-i18n="gallery_title">Фотогалерея RDRC</h2>
       <p class="section-subtitle" style="max-width: 680px; margin: 0 auto;" data-i18n="gallery_subtitle">Кадры с этапов Чемпионата России RDRC и паддока команды GoshaTurboTech.</p>
@@ -1197,7 +1202,8 @@
   <section class="partners-section refive-dark" id="partners">
     <div class="partners-container">
       <div class="section-header partners-header">
-        <h2 class="section-title" data-i18n="partners_title">Партнеры</h2>
+        <h2 class="section-title refive-headline" data-i18n="partners_title">Технологические <span class="gradient-text">партнёры</span></h2>
+        <p class="section-subtitle" data-i18n="partners_subtitle">Мировые производители компонентов, телеметрии и систем управления для наших рекордных проектов.</p>
       </div>
 
             <!-- Live Dynamic Partners Grid (Universal Adaptive List) -->
@@ -1613,8 +1619,8 @@
         </div>
 
         <div class="gtt-contact-col">
-          <span class="gtt-contact-lbl" data-i18n="contact_center_addr">Локация и график</span>
-          <div class="gtt-contact-val">Можайское шоссе, 168</div>
+          <span class="gtt-contact-lbl" data-i18n="contact_location_lbl">Локация и график</span>
+          <div class="gtt-contact-val" data-i18n="contact_center_addr">Можайское шоссе, 168</div>
           <div class="gtt-contact-muted" data-i18n="contact_spec_hours_val">Ежедневно 09:00–20:00</div>
         </div>
 
@@ -1634,10 +1640,10 @@
     <!-- Full-Width Stylized Yandex Map with Mode Switcher -->
     <div class="refive-dark-map-wrap refive-dark-map-wrap--full" id="gttMapWrap">
       <div class="gtt-map-mode-switch" role="group" aria-label="Режим карты">
-        <button type="button" class="gtt-map-mode-btn active" data-map-mode="dark" onclick="setGttMapMode('dark')">Тёмная</button>
-        <button type="button" class="gtt-map-mode-btn" data-map-mode="light" onclick="setGttMapMode('light')">Светлая</button>
-        <button type="button" class="gtt-map-mode-btn" data-map-mode="sat" onclick="setGttMapMode('sat')">Спутник</button>
-        <button type="button" class="gtt-map-mode-btn" data-map-mode="hybrid" onclick="setGttMapMode('hybrid')">Гибрид</button>
+        <button type="button" class="gtt-map-mode-btn active" data-map-mode="dark" data-i18n="map_mode_dark" onclick="setGttMapMode('dark')">Тёмная</button>
+        <button type="button" class="gtt-map-mode-btn" data-map-mode="light" data-i18n="map_mode_light" onclick="setGttMapMode('light')">Светлая</button>
+        <button type="button" class="gtt-map-mode-btn" data-map-mode="sat" data-i18n="map_mode_sat" onclick="setGttMapMode('sat')">Спутник</button>
+        <button type="button" class="gtt-map-mode-btn" data-map-mode="hybrid" data-i18n="map_mode_hybrid" onclick="setGttMapMode('hybrid')">Гибрид</button>
       </div>
       <iframe
         id="gttYandexMapFrame"
@@ -1745,12 +1751,12 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
       </span>
       <p class="cookie-text">
-        Мы используем технические файлы cookie и анонимную статистику посещений для корректной работы сайта и аналитики трафика (в соответствии с 152-ФЗ). Оставаясь на сайте, вы соглашаетесь с 
-        <a href="#legalModal" onclick="openLegalDoc('privacy'); return false;">Политикой конфиденциальности</a>.
+        <span data-i18n="cookie_text_prefix">Мы используем технические файлы cookie и анонимную статистику посещений для корректной работы сайта и аналитики трафика (в соответствии с 152-ФЗ). Оставаясь на сайте, вы соглашаетесь с</span>
+        <a href="#legalModal" onclick="openLegalDoc('privacy'); return false;" data-i18n="cookie_policy_link">Политикой конфиденциальности</a>.
       </p>
     </div>
     <div class="cookie-banner-actions">
-      <button class="cookie-accept-btn" onclick="acceptGTTCookies()">Принять</button>
+      <button class="cookie-accept-btn" onclick="acceptGTTCookies()" data-i18n="cookie_accept_btn">Принять</button>
     </div>
   </div>
 
@@ -1790,7 +1796,7 @@
   </button>
 
   <script src="js/media-db.js?v=20261107_v4"></script>
-  <script src="js/app.js?v=20261217_v33"></script>
+  <script src="js/app.js?v=20261219_v40"></script>
   <script>
     // Safeguard fallback: ensure preloader never hangs if external scripts fail
     setTimeout(function() {

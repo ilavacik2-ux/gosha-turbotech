@@ -206,7 +206,30 @@ def init_db():
         CREATE TABLE IF NOT EXISTS admin_sessions (
             token TEXT PRIMARY KEY,
             username TEXT NOT NULL,
+            ip TEXT DEFAULT '',
+            user_agent TEXT DEFAULT '',
             expires_at REAL NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+        """)
+        for col_sql in [
+            "ALTER TABLE admin_sessions ADD COLUMN ip TEXT DEFAULT ''",
+            "ALTER TABLE admin_sessions ADD COLUMN user_agent TEXT DEFAULT ''"
+        ]:
+            try:
+                cursor.execute(col_sql)
+            except Exception:
+                pass
+
+        # 8b. Security Audit Logs
+        cursor.execute("""
+        CREATE TABLE IF NOT EXISTS audit_logs (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            role TEXT DEFAULT 'owner',
+            operator TEXT DEFAULT '',
+            action TEXT NOT NULL,
+            details TEXT DEFAULT '',
+            ip TEXT DEFAULT '',
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
         """)
@@ -1537,7 +1560,7 @@ def upsert_car(car_data: Dict[str, Any]) -> Dict[str, Any]:
     return get_car_by_id(car_data["id"])
 
 # ================= PERSISTENT SESSIONS (HASHED) =================
-def create_session(token: str, username: str, lifetime_seconds: float = 12 * 3600) -> str:
+def create_session(token: str, username: str, lifetime_seconds: float = 12 * 3600, ip: str = "", user_agent: str = "") -> str:
     now = time.time()
     expires_at = now + lifetime_seconds
     thash = hash_token(token)
@@ -1545,12 +1568,47 @@ def create_session(token: str, username: str, lifetime_seconds: float = 12 * 360
         cursor = conn.cursor()
         cursor.execute("DELETE FROM admin_sessions WHERE expires_at < ?", (now,))
         cursor.execute("""
-        INSERT INTO admin_sessions (token, username, expires_at)
-        VALUES (?, ?, ?)
-        ON CONFLICT(token) DO UPDATE SET expires_at=excluded.expires_at
-        """, (thash, username, expires_at))
+        INSERT INTO admin_sessions (token, username, ip, user_agent, expires_at)
+        VALUES (?, ?, ?, ?, ?)
+        ON CONFLICT(token) DO UPDATE SET expires_at=excluded.expires_at, ip=excluded.ip, user_agent=excluded.user_agent
+        """, (thash, username, ip[:120], user_agent[:300], expires_at))
         conn.commit()
     return token
+
+
+def log_audit(role: str, operator: str, action: str, details: str = "", ip: str = "") -> None:
+    try:
+        with get_db() as conn:
+            cursor = conn.cursor()
+            cursor.execute(
+                "INSERT INTO audit_logs (role, operator, action, details, ip) VALUES (?, ?, ?, ?, ?)",
+                ((role or "owner")[:64], (operator or "")[:120], (action or "")[:120], (details or "")[:500], (ip or "")[:120]),
+            )
+            conn.commit()
+    except Exception:
+        pass
+
+
+def get_audit_logs(limit: int = 100) -> List[Dict[str, Any]]:
+    with get_db() as conn:
+        cursor = conn.cursor()
+        cursor.execute(
+            "SELECT id, role, operator, action, details, ip, created_at FROM audit_logs ORDER BY id DESC LIMIT ?",
+            (max(1, min(int(limit), 500)),),
+        )
+        rows = cursor.fetchall()
+        return [
+            {
+                "id": r[0],
+                "role": r[1],
+                "operator": r[2],
+                "action": r[3],
+                "details": r[4],
+                "ip": r[5],
+                "created_at": r[6],
+            }
+            for r in rows
+        ]
 
 
 def get_session(token: str) -> Optional[Dict[str, Any]]:

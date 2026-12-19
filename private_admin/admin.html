@@ -687,6 +687,19 @@
           </div>
         </div>
 
+        <div class="admin-settings-card" style="margin-top: 20px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap;">
+            <div>
+              <h3 style="margin: 0 0 4px;">🛡️ Журнал аудита безопасности</h3>
+              <p class="form-hint" style="margin: 0;">Все входы, ошибки пароля, срабатывания honeypot и ротации ключей.</p>
+            </div>
+            <button type="button" class="topbar-btn outline-btn" onclick="loadAdminAuditLogs()" style="font-size: 12px;">↻ Обновить лог</button>
+          </div>
+          <div id="auditLogsContainer" style="max-height: 320px; overflow-y: auto; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; background: rgba(7,8,12,0.7); padding: 10px 12px; font-family: monospace; font-size: 12px;">
+            <div style="color: rgba(255,255,255,0.5);">Нажмите «Обновить лог» для загрузки событий...</div>
+          </div>
+        </div>
+
       </section>
 
     </main>

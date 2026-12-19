@@ -162,15 +162,15 @@
 }
 
 .hero.hero--anim-ready.hero--revealed .hero-description {
-  animation: gttHeroDockFade 0.85s cubic-bezier(0.16, 1, 0.3, 1) 340ms backwards;
+  animation: gttHeroDockFade 1.2s cubic-bezier(0.16, 1, 0.3, 1) 460ms backwards;
 }
 
 .hero.hero--anim-ready.hero--revealed .telemetry-item {
-  animation: gttHeroItemUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) calc(380ms + var(--item-index, 1) * 95ms) backwards;
+  animation: gttHeroItemUp 1.15s cubic-bezier(0.16, 1, 0.3, 1) calc(540ms + var(--item-index, 1) * 180ms) backwards;
 }
 
 .hero.hero--anim-ready.hero--revealed .hero-cta {
-  animation: gttHeroCtaIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 560ms backwards;
+  animation: gttHeroCtaIn 1s cubic-bezier(0.16, 1, 0.3, 1) 820ms backwards;
 }
 
 @keyframes gttHeroWordIn {
@@ -339,12 +339,18 @@
   text-align: center;
   max-width: 900px;
   margin: 0 auto 28px;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .gtt-garage-head .refive-headline {
+  display: inline-block !important;
+  width: auto !important;
   margin: 0 auto;
   text-align: center;
   max-width: none;
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 /* Segmented Capsule Category Tabs (GTT Display Font, No Ugly Top/Bottom Rules) */
@@ -419,44 +425,43 @@
   color: #FFFFFF !important;
 }
 
-/* Animated Glass Filter Bar (Hidden until "Показать все проекты" is clicked) */
+/* Large Borderless Editorial Filter Tabs (No boxes/borders) */
 .hangar-section .filter-pills {
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto 28px !important;
-  padding: 6px !important;
+  width: 100%;
+  max-width: 1520px;
+  margin: 4px auto 34px !important;
+  padding: 0 16px 12px !important;
   display: none;
   flex-wrap: wrap !important;
   justify-content: center !important;
-  gap: 6px !important;
-  background: rgba(14, 15, 20, 0.82) !important;
-  border: 1px solid rgba(255, 255, 255, 0.09) !important;
-  border-radius: 14px !important;
-  backdrop-filter: blur(14px) !important;
-  -webkit-backdrop-filter: blur(14px) !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42) !important;
+  gap: 10px 22px !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
 }
 
 .hangar-section .filter-pills.is-revealed {
   display: flex !important;
-  animation: gttFilterDockIn 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: gttFilterDockIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes gttFilterDockIn {
   0% {
     opacity: 0;
-    transform: translateY(-16px) scale(0.95);
-    filter: blur(6px);
+    transform: translateY(-10px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
+    transform: translateY(0);
   }
 }
 
 .hangar-section .filter-pills.is-revealed .filter-pill {
-  animation: gttFilterPillPop 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: gttFilterPillPop 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .hangar-section .filter-pills.is-revealed .filter-pill:nth-child(1) { animation-delay: 0.03s; }
@@ -470,55 +475,116 @@
 @keyframes gttFilterPillPop {
   0% {
     opacity: 0;
-    transform: translateY(8px) scale(0.92);
+    transform: translateY(8px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
 .hangar-section .filter-pill {
   position: relative;
-  overflow: hidden;
-  border-radius: 9px !important;
-  padding: 9px 15px !important;
-  font-family: var(--font-display) !important;
-  font-size: 11.5px !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.05em !important;
+  overflow: visible !important;
+  border-radius: 0 !important;
+  padding: 10px 2px !important;
+  white-space: nowrap !important;
+  font-family: var(--font-display, 'Chakra Petch', sans-serif) !important;
+  font-size: clamp(12.5px, 1.05vw, 15px) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
   background: transparent !important;
-  border: 1px solid transparent !important;
-  color: rgba(239, 236, 230, 0.62) !important;
-  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), color 0.22s ease, background 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease !important;
+  border: none !important;
+  color: rgba(255, 255, 255, 0.58) !important;
+  box-shadow: none !important;
+  transition: color 0.24s ease, transform 0.24s ease !important;
 }
 
 .hangar-section .filter-pill::before {
+  display: none !important;
+}
+
+.hangar-section .filter-pill::after {
   content: '';
   position: absolute;
-  inset: 0;
-  background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.14) 50%, transparent 80%);
-  transform: translateX(-120%);
-  transition: transform 0.55s ease;
-  pointer-events: none;
+  left: 0;
+  right: 0;
+  bottom: -13px;
+  height: 2px;
+  background: #EA5B0C;
+  box-shadow: 0 0 12px rgba(234, 91, 12, 0.75);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .hangar-section .filter-pill:hover {
-  transform: translateY(-2px) !important;
+  transform: translateY(-1px) !important;
   color: #FFFFFF !important;
-  background: rgba(255, 255, 255, 0.06) !important;
-  border-color: rgba(255, 255, 255, 0.14) !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
-.hangar-section .filter-pill:hover::before {
-  transform: translateX(120%);
+.hangar-section .filter-pill:hover::after {
+  transform: scaleX(0.65);
 }
 
 .hangar-section .filter-pill.active {
-  background: linear-gradient(135deg, #EA5B0C 0%, #c94600 100%) !important;
-  border-color: rgba(255, 165, 110, 0.45) !important;
-  color: #FFFFFF !important;
-  box-shadow: 0 6px 20px rgba(234, 91, 12, 0.34) !important;
+  background: transparent !important;
+  border: none !important;
+  color: #EA5B0C !important;
+  box-shadow: none !important;
+  text-shadow: 0 0 18px rgba(234, 91, 12, 0.35);
+}
+
+.hangar-section .filter-pill.active::after {
+  transform: scaleX(1);
+}
+
+/* Staggered smooth reveal for #garageGrid car cards */
+#garageGrid .car-card {
+  animation: gttCarCardReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+#garageGrid .car-card:nth-child(1) { animation-delay: 0.04s; }
+#garageGrid .car-card:nth-child(2) { animation-delay: 0.10s; }
+#garageGrid .car-card:nth-child(3) { animation-delay: 0.16s; }
+#garageGrid .car-card:nth-child(4) { animation-delay: 0.22s; }
+#garageGrid .car-card:nth-child(5) { animation-delay: 0.28s; }
+#garageGrid .car-card:nth-child(6) { animation-delay: 0.34s; }
+#garageGrid .car-card:nth-child(n+7) { animation-delay: 0.38s; }
+
+@keyframes gttCarCardReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+#garageGrid .car-card:hover .spec-val {
+  color: #ffffff !important;
+  text-shadow: 0 0 14px rgba(234, 91, 12, 0.35);
+}
+
+#garageGrid .car-card:hover .btn-card-video {
+  border-color: #EA5B0C !important;
+  background: rgba(234, 91, 12, 0.14) !important;
+  color: #ffffff !important;
+}
+
+#garageGrid .car-card .btn-card-video span {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+#garageGrid .car-card:hover .btn-card-video span {
+  transform: scale(1.22);
 }
 
 /* Crisp Aligned Garage Car Cards */
@@ -541,9 +607,9 @@
   flex-direction: column !important;
   height: 100% !important;
   background: #0E1015 !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  border-radius: 14px !important;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45) !important;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5) !important;
   padding: 0 !important;
   overflow: hidden !important;
   transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease !important;
@@ -551,8 +617,8 @@
 
 #garageGrid .car-card:hover {
   transform: translateY(-4px) !important;
-  border-color: rgba(234, 91, 12, 0.6) !important;
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.68) !important;
+  border-color: rgba(234, 91, 12, 0.65) !important;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.72), 0 0 24px rgba(234, 91, 12, 0.14) !important;
 }
 
 #garageGrid .car-card::before,
@@ -573,21 +639,22 @@
   position: relative;
   border-radius: 0 !important;
   overflow: hidden !important;
-  height: 265px !important;
+  height: 255px !important;
   flex-shrink: 0;
   background: #111216 !important;
   border: none !important;
+  box-shadow: none !important;
 }
 
 #garageGrid.is-collapsed-4 .car-card-media {
-  height: 245px !important;
+  height: 230px !important;
 }
 
 #garageGrid .car-card-media::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 52%, rgba(14, 16, 21, 0.78) 100%);
+  background: linear-gradient(180deg, transparent 54%, rgba(14, 16, 21, 0.8) 100%);
   z-index: 2;
   pointer-events: none;
 }
@@ -605,44 +672,131 @@
 }
 
 #garageGrid .car-card:hover .car-card-img {
-  transform: scale(1.04) !important;
+  transform: scale(1.05) !important;
+}
+
+#garageGrid .car-card-play-fab {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 4;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(14, 16, 21, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 2px;
+  cursor: pointer;
+  transition: transform 0.24s ease, background 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+#garageGrid .car-card:hover .car-card-play-fab,
+#garageGrid .car-card-play-fab:hover {
+  background: #EA5B0C;
+  border-color: #ff7b33;
+  transform: scale(1.08);
+  box-shadow: 0 0 18px rgba(234, 91, 12, 0.55);
 }
 
 #garageGrid .car-card-info {
-  padding: 15px 16px 16px !important;
+  padding: 16px 18px 18px !important;
   display: flex !important;
   flex-direction: column !important;
   flex: 1 1 auto !important;
-  justify-content: space-between !important;
-  gap: 10px !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
   background: #0E1015 !important;
+}
+
+#garageGrid .car-card-head-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
 }
 
 #garageGrid .car-model-title {
   font-family: var(--font-display) !important;
-  font-size: 15.5px !important;
+  font-size: 16px !important;
   font-weight: 700 !important;
   line-height: 1.25 !important;
   color: #FFFFFF !important;
   letter-spacing: -0.01em !important;
   margin: 0 !important;
-  min-height: 38px !important;
-  display: -webkit-box !important;
-  -webkit-line-clamp: 2 !important;
-  -webkit-box-orient: vertical !important;
-  overflow: hidden !important;
+  min-height: 0 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-#garageGrid .car-specs-row,
-#garageGrid .car-specs-grid {
+#garageGrid .car-card-arrow {
+  font-size: 15px;
+  color: rgba(239, 236, 230, 0.65);
+  flex-shrink: 0;
+  transition: transform 0.24s ease, color 0.24s ease;
+}
+
+#garageGrid .car-card:hover .car-card-arrow {
+  color: #EA5B0C;
+  transform: translate(2px, -2px);
+}
+
+#garageGrid .car-specs-row {
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   gap: 0 !important;
-  background: rgba(255, 255, 255, 0.035) !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
   border-radius: 10px !important;
   padding: 10px 14px !important;
   margin: 0 !important;
+}
+
+#garageGrid .car-specs-row .spec-cell {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 3px !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+#garageGrid .car-specs-row .spec-cell + .spec-cell {
+  margin-left: 0 !important;
+  padding-left: 14px !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+#garageGrid .car-specs-row .spec-lbl {
+  font-family: var(--font-mono) !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  color: rgba(239, 236, 230, 0.56) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  margin: 0 !important;
+}
+
+#garageGrid .car-specs-row .spec-val {
+  font-family: var(--font-display) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+  margin: 0 !important;
+}
+
+#garageGrid .car-specs-row .spec-unit {
+  font-size: 11px !important;
+  color: #EA5B0C !important;
+  font-weight: 700 !important;
 }
 
 #garageGrid .spec-cell {
@@ -1226,11 +1380,22 @@
   background: var(--refive-dark-bg) !important;
   color: var(--refive-dark-ink) !important;
   padding: 88px 4% 84px !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-top: none !important;
 }
 
 .team-section.refive-dark::before {
   display: none !important;
+}
+
+.team-section.refive-dark .section-header {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.team-section.refive-dark .section-title,
+.team-section.refive-dark .section-subtitle {
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 .team-section.refive-dark .team-grid {
@@ -1241,6 +1406,13 @@
   grid-auto-rows: 1fr !important;
   gap: 20px !important;
   align-items: stretch !important;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.team-section.refive-dark .team-card-body {
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 .team-section.refive-dark .team-card {
@@ -2207,7 +2379,7 @@
 
 /* 3. Letter-by-Letter Scroll Reveal */
 .gtt-scroll-letters .gtt-scroll-word {
-  display: inline-block;
+  display: inline !important;
   white-space: nowrap;
 }
 
@@ -2224,6 +2396,15 @@
 .gtt-garage-head {
   position: relative;
   z-index: 5;
+  text-align: center;
+}
+
+.gtt-garage-head .refive-headline {
+  display: inline-block;
+}
+
+.team-section .section-title {
+  display: inline-block;
 }
 
 .gtt-garage-head .refive-headline,
@@ -2246,9 +2427,13 @@
 }
 
 .achieve-pill.is-lit {
-  border-color: rgba(234, 91, 12, 0.55) !important;
-  box-shadow: 0 10px 30px rgba(234, 91, 12, 0.14);
-  transform: translate3d(0, -2px, 0) scale(1.02) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: none !important;
+  transform: translate3d(0, -2px, 0) !important;
+}
+
+.achieve-pill.is-lit strong {
+  color: #ffffff !important;
 }
 
 /* 5. Subtle Cursor Spotlight on Cards (Fine Pointer Devices) */
@@ -2650,6 +2835,511 @@ section.refive-dark:not(.hero) > :not(.hangar-smoke-fx) {
     font-size: 11px !important;
   }
 }
+
+/* ==========================================================================
+   1. PRELOADER: LARGE GTT LOGO WITH LETTER-BY-LETTER SPARKLE (NO PROGRESS BAR)
+   ========================================================================== */
+.preloader-inner--sparkle {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 20px !important;
+}
+
+.preloader-shield-big {
+  width: clamp(72px, 11vw, 96px) !important;
+  height: auto !important;
+  filter: drop-shadow(0 0 18px rgba(234, 91, 12, 0.25));
+  animation: preloaderShieldPulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes preloaderShieldPulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.03);
+    filter: drop-shadow(0 0 26px rgba(255, 255, 255, 0.28));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: drop-shadow(0 0 18px rgba(234, 91, 12, 0.22));
+  }
+}
+
+.preloader-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+
+.preloader-word-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.06em;
+  font-family: var(--font-display, 'Chakra Petch', sans-serif);
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.preloader-word-row--gosha {
+  font-size: clamp(34px, 6vw, 56px);
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.16);
+}
+
+.preloader-word-row--turbo {
+  font-size: clamp(18px, 3.2vw, 28px);
+  letter-spacing: 0.14em;
+  color: rgba(234, 91, 12, 0.18);
+}
+
+.pre-char {
+  display: inline-block;
+  animation: preCharSparkle 1.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--ci, 0) * 90ms);
+}
+
+.preloader-word-row--gosha .pre-char {
+  --base-color: #F4F4F6;
+  --glow-color: rgba(255, 255, 255, 0.72);
+}
+
+.preloader-word-row--turbo .pre-char {
+  --base-color: #EA5B0C;
+  --glow-color: rgba(234, 91, 12, 0.78);
+}
+
+@keyframes preCharSparkle {
+  0% {
+    opacity: 0.12;
+    transform: translateY(8px) scale(0.95);
+    text-shadow: none;
+  }
+  45% {
+    opacity: 1;
+    color: #ffffff;
+    transform: translateY(-2px) scale(1.06);
+    text-shadow: 0 0 10px var(--glow-color), 0 0 22px rgba(255, 255, 255, 0.35);
+  }
+  100% {
+    opacity: 1;
+    color: var(--base-color);
+    transform: translateY(0) scale(1);
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* ==========================================================================
+   2. PARTNERS SECTION: DUAL COUNTER-SCROLLING MONOCHROME LOGO MARQUEE
+   ========================================================================== */
+.partners-section.refive-dark .partners-container {
+  max-width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.partners-section.refive-dark .partners-header {
+  max-width: 960px;
+  margin: 0 auto 48px !important;
+  padding: 0 4%;
+  text-align: center !important;
+}
+
+.partners-section.refive-dark .partners-header .section-title {
+  font-size: clamp(32px, 4.4vw, 56px) !important;
+  line-height: 1.02 !important;
+  margin-bottom: 14px !important;
+  text-transform: uppercase;
+}
+
+.partners-section.refive-dark .partners-header .section-subtitle {
+  max-width: 620px;
+  margin: 0 auto;
+  color: rgba(239, 236, 230, 0.56) !important;
+  font-size: 15px !important;
+  line-height: 1.55 !important;
+}
+
+.partners-section.refive-dark #partnersGrid.partners-dual-marquee-host {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+}
+
+.partners-section.refive-dark .partners-mobile-actions,
+.partners-section.refive-dark .partners-marquee-wrap {
+  display: none !important;
+}
+
+.partners-dual-marquee {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+.partners-marquee-row {
+  width: 100%;
+  overflow: hidden;
+}
+
+.partners-marquee-lane {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.partners-marquee-row[data-dir="left"] .partners-marquee-lane {
+  animation: gttPartnersLeft 48s linear infinite;
+}
+
+.partners-marquee-row[data-dir="right"] .partners-marquee-lane {
+  animation: gttPartnersRight 52s linear infinite;
+}
+
+.partners-marquee-row:hover .partners-marquee-lane {
+  animation-play-state: paused;
+}
+
+@keyframes gttPartnersLeft {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes gttPartnersRight {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+.partners-marquee-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 48px;
+  padding-right: 48px;
+}
+
+.partner-marquee-logo-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 156px;
+  width: 156px;
+  height: 74px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+}
+
+.partner-marquee-logo-img {
+  max-height: 48px;
+  max-width: 144px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: grayscale(100%) brightness(1.55) contrast(1.08);
+  opacity: 0.62;
+  transition: filter 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+}
+
+.partner-marquee-logo-item:hover .partner-marquee-logo-img {
+  filter: grayscale(0%) brightness(1.08) contrast(1.05) drop-shadow(0 0 16px rgba(234, 91, 12, 0.35));
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.partner-marquee-fallback {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .partners-dual-marquee {
+    gap: 18px;
+  }
+  .partners-marquee-group {
+    gap: 28px;
+    padding-right: 28px;
+  }
+  .partner-marquee-logo-item {
+    min-width: 104px;
+    height: 58px;
+  }
+  .partner-marquee-logo-img {
+    max-height: 40px;
+    max-width: 132px;
+  }
+}
+
+/* ==========================================================================
+   3. GALLERY (#gallery): SPEED STREAM WITH SCROLL-VELOCITY SKEW & FOCUS DIM
+   ========================================================================== */
+.atelier-gallery-section.refive-dark .marquee-stream-wrapper {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+
+.atelier-gallery-section.refive-dark .marquee-card {
+  position: relative;
+  width: clamp(440px, 36vw, 600px) !important;
+  height: clamp(300px, 25vw, 410px) !important;
+  border-radius: 18px !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  overflow: hidden !important;
+  transition:
+    transform 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.32s ease,
+    border-color 0.32s ease,
+    box-shadow 0.36s ease !important;
+}
+
+.atelier-gallery-section.refive-dark .marquee-card::after {
+  content: 'ОТКРЫТЬ КАДР ↗';
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(10, 11, 15, 0.78);
+  border: 1px solid rgba(234, 91, 12, 0.55);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.atelier-gallery-section.refive-dark .marquee-card:hover::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .atelier-gallery-section.refive-dark .marquee-card {
+    width: 86vw !important;
+    max-width: 400px !important;
+    height: 250px !important;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .atelier-gallery-section.refive-dark .marquee-track:hover .marquee-card:not(:hover) {
+    opacity: 0.45 !important;
+    transform: scale(0.97) !important;
+  }
+  .atelier-gallery-section.refive-dark .marquee-card:hover {
+    opacity: 1 !important;
+    transform: scale(1.04) translateY(-4px) !important;
+    border-color: rgba(234, 91, 12, 0.72) !important;
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.78), 0 0 24px rgba(234, 91, 12, 0.22) !important;
+    z-index: 6;
+  }
+}
+
+/* ==========================================================================
+   4. GARAGE CARDS: SUBTLE 3D PERSPECTIVE MICRO-TILT (DESKTOP)
+   ========================================================================== */
+@media (hover: hover) and (pointer: fine) {
+  #garageGrid {
+    perspective: 1200px;
+  }
+  #garageGrid .car-card {
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(0);
+    transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.28s ease !important;
+    will-change: transform;
+  }
+  #garageGrid .car-card:hover {
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px) !important;
+  }
+}
+
+/* ==========================================================================
+   5. GALLERY 3-VARIANT SWITCHER (STREAM / 3D COVERFLOW / STAGGERED PIT-LANE)
+   ========================================================================== */
+.gallery-mode-switcher {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 22px;
+  padding: 5px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+}
+
+.gallery-mode-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: rgba(239, 236, 230, 0.68);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gallery-mode-btn:hover {
+  color: #ffffff;
+}
+
+.gallery-mode-btn.active {
+  background: #EA5B0C;
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(234, 91, 12, 0.38);
+}
+
+/* Variant 2: 3D Coverflow Strip */
+#gallery[data-gallery-mode="coverflow"] .marquee-stream-wrapper {
+  transform: none !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+  scroll-snap-type: x mandatory;
+  padding: 36px 22vw !important;
+  perspective: 1100px;
+  scrollbar-width: none;
+}
+
+#gallery[data-gallery-mode="coverflow"] .marquee-stream-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+#gallery[data-gallery-mode="coverflow"] .marquee-track {
+  animation: none !important;
+  transform: none !important;
+  width: max-content !important;
+  gap: 24px !important;
+  transform-style: preserve-3d;
+}
+
+#gallery[data-gallery-mode="coverflow"] .marquee-card.is-clone {
+  display: none !important;
+}
+
+#gallery[data-gallery-mode="coverflow"] .marquee-card {
+  scroll-snap-align: center;
+  width: clamp(290px, 38vw, 480px) !important;
+  height: clamp(220px, 27vw, 330px) !important;
+  opacity: var(--cf-opacity, 0.9) !important;
+  transform: perspective(1100px) rotateY(var(--cf-ry, 0deg)) scale(var(--cf-scale, 1)) !important;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease, border-color 0.28s ease !important;
+}
+
+#gallery[data-gallery-mode="coverflow"] .marquee-card:hover {
+  border-color: rgba(234, 91, 12, 0.85) !important;
+}
+
+/* Variant 3: Asymmetric Pit-Lane Staggered Grid */
+#gallery[data-gallery-mode="staggered"] .marquee-stream-wrapper {
+  transform: none !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  overflow: visible !important;
+  max-width: 1640px;
+  margin: 0 auto;
+  padding: 12px 4% 24px !important;
+}
+
+#gallery[data-gallery-mode="staggered"] .marquee-track {
+  animation: none !important;
+  transform: none !important;
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 20px !important;
+  width: 100% !important;
+  align-items: start !important;
+}
+
+#gallery[data-gallery-mode="staggered"] .marquee-card.is-clone {
+  display: none !important;
+}
+
+#gallery[data-gallery-mode="staggered"] .marquee-card {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 260px !important;
+  margin: 0 !important;
+}
+
+#gallery[data-gallery-mode="staggered"] .marquee-card:nth-child(2n) {
+  height: 320px !important;
+  transform: translateY(24px);
+}
+
+#gallery[data-gallery-mode="staggered"] .marquee-card:nth-child(4n+3) {
+  height: 295px !important;
+}
+
+#gallery[data-gallery-mode="staggered"] .gallery-nav-controls {
+  display: none !important;
+}
+
+@media (max-width: 1024px) {
+  #gallery[data-gallery-mode="staggered"] .marquee-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+  #gallery[data-gallery-mode="staggered"] .marquee-card,
+  #gallery[data-gallery-mode="staggered"] .marquee-card:nth-child(2n),
+  #gallery[data-gallery-mode="staggered"] .marquee-card:nth-child(4n+3) {
+    height: 210px !important;
+    transform: none !important;
+  }
+  #gallery[data-gallery-mode="staggered"] .marquee-card:nth-child(2n) {
+    transform: translateY(14px) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .gallery-mode-switcher {
+    border-radius: 16px;
+    padding: 4px;
+    gap: 4px;
+  }
+  .gallery-mode-btn {
+    font-size: 10.5px;
+    padding: 7px 10px;
+  }
+}
+
+/* Clean 2D Focus Mode override (no rotateY distortion) */
+#gallery[data-gallery-mode="coverflow"] .marquee-stream-wrapper {
+  perspective: none !important;
+  padding: 28px 20vw !important;
+}
+#gallery[data-gallery-mode="coverflow"] .marquee-card {
+  transform: scale(var(--cf-scale, 1)) !important;
+}
+
 
 
 
