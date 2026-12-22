@@ -7276,8 +7276,8 @@ window.setGttMapMode = function(mode) {
 
     if (progressBar) {
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
-      const pct = Math.min(100, Math.max(0, (scrollY / maxScroll) * 100));
-      progressBar.style.width = pct.toFixed(2) + '%';
+      const ratio = Math.min(1, Math.max(0, scrollY / maxScroll));
+      progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
     }
 
     if (heroContent && !prefersReducedMotion) {

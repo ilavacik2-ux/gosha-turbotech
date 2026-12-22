@@ -338,7 +338,7 @@
 .gtt-garage-head {
   text-align: center;
   max-width: 900px;
-  margin: 0 auto 28px;
+  margin: 0 auto 22px !important;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -355,9 +355,11 @@
 
 /* Segmented Capsule Category Tabs (GTT Display Font, No Ugly Top/Bottom Rules) */
 .hangar-section .project-category-tabs {
+  position: relative;
+  z-index: 6 !important;
   width: fit-content;
   max-width: 100%;
-  margin: 0 auto 24px !important;
+  margin: 0 auto 34px !important;
   display: flex !important;
   justify-content: center !important;
   align-items: center !important;
@@ -2297,18 +2299,20 @@
    4. Scroll-Illuminated Achievements & Cursor Spotlight
    ========================================================================== */
 
-/* 1. Top Scroll Progress Hairline */
+/* 1. Top Scroll Progress Hairline (GPU-accelerated, zero-jitter) */
 .gtt-scroll-progress {
   position: fixed;
   top: 0;
   left: 0;
   height: 2px;
-  width: 0%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
   z-index: 99990;
   pointer-events: none;
-  background: linear-gradient(90deg, #ea5b0c 0%, #ff7a29 65%, #ffffff 100%);
-  box-shadow: 0 0 12px rgba(234, 91, 12, 0.6);
-  transition: width 0.08s linear;
+  background: linear-gradient(90deg, rgba(234, 91, 12, 0.55) 0%, #ea5b0c 55%, #ff8a3d 100%);
+  box-shadow: 0 0 10px rgba(234, 91, 12, 0.45);
 }
 
 /* 2. Smooth Expo-Out Reveal for Sections, Slides & Cards */
@@ -3338,6 +3342,44 @@ section.refive-dark:not(.hero) > :not(.hangar-smoke-fx) {
 }
 #gallery[data-gallery-mode="coverflow"] .marquee-card {
   transform: scale(var(--cf-scale, 1)) !important;
+}
+
+/* Spinning GTT Shield next to Contact Heading */
+.contact-section.refive-dark .gtt-contact-top {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.gtt-contact-shield-spin {
+  width: clamp(36px, 3.4vw, 52px);
+  height: auto;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 16px rgba(234, 91, 12, 0.42));
+  animation: gttShieldSpin3D 7s linear infinite;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.gtt-contact-shield-spin:hover {
+  animation-duration: 2.2s;
+  filter: drop-shadow(0 0 24px rgba(234, 91, 12, 0.72));
+}
+
+@keyframes gttShieldSpin3D {
+  0% {
+    transform: perspective(600px) rotateY(0deg);
+  }
+  100% {
+    transform: perspective(600px) rotateY(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gtt-contact-shield-spin {
+    animation: none;
+  }
 }
 
 
