@@ -1,0 +1,23 @@
+# GoshaTurboTech Anti-Clone & Crawler Policy
+User-agent: HTTrack
+User-agent: Wget
+User-agent: WebCopier
+User-agent: Teleport
+User-agent: TeleportPro
+User-agent: SiteSnagger
+User-agent: WebZIP
+User-agent: Offline Explorer
+User-agent: CyotekWebCopy
+User-agent: WebStripper
+User-agent: WebSauger
+User-agent: BlackWidow
+User-agent: Pavuk
+User-agent: Scrapy
+Disallow: /
+
+User-agent: *
+Disallow: /private_admin/
+Disallow: /_gtt_assets/
+Disallow: /api/auth/
+Disallow: /api/admin/
+Disallow: /deploy/

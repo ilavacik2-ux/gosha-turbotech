@@ -1,0 +1,89 @@
+{
+  "hero": {
+    "title_ru": "Инженерия <br><span class=\"gradient-text\">запредельной</span> <br>скорости",
+    "title_en": "Engineering <br><span class=\"gradient-text\">beyond</span> <br>limits",
+    "desc_ru": "Инжиниринг и тюнинг Гоши Перцхелия (GoshaTurboTech). Рекордсмены соревнований по дрэг-рейсингу. Постройка, форсировка и калибровка суперкаров BMW M, Nissan GT-R, Audi, Porsche и супербайков.",
+    "desc_en": "Engineering & performance tuning by Gosha Pertskheliya (GoshaTurboTech). Drag racing champions. Building, upgrading and calibrating BMW M, Nissan GT-R, Audi, Porsche supercars and superbikes.",
+    "video_src": "assets/videos/hero_dodge_9_4k.mp4?v=20261219_v1",
+    "poster_src": "assets/photos/hero_atelier_backdrop_hd.webp",
+    "hangar_bg_mode": "blueprint"
+  },
+  "founder": {
+    "name_ru": "Гоша Перцхелия",
+    "name_en": "Gosha Pertskheliya",
+    "tagline_ru": "Основатель & Главный идеолог GTT",
+    "tagline_en": "Founder & Chief Ideologist of GTT",
+    "handle": "@goshaturbotech",
+    "bio_ru": "За 15+ лет в мире предельных скоростей Гоша Перцхелия и его команда GoshaTurboTech прошли путь от первых кастомных турбо-проектов до создания сложнейших гиперкаров и дрэг-болидов, признанных на мировой арене. Вместе с командой инженеров, мотористов и калибровщиков он проектирует силовые установки, настраивает электронику и выводит автомобили на главные рекорды треков и дрэг-стрипов RDRC.",
+    "bio_en": "Over 15+ years of chasing ultimate speed, Gosha Pertskheliya and the GoshaTurboTech team have grown from early custom turbo projects to engineering world-renowned hypercars and drag builds. Together with a dedicated crew of engineers, engine builders, and calibrators, he develops bespoke powertrains, tunes ECUs, and pushes builds to record-breaking runs on dragstrips and RDRC championships.",
+    "stat1_num": "15+",
+    "stat1_ru": "Лет в автоспорте",
+    "stat1_en": "Years in Motorsport",
+    "stat2_num": "12+",
+    "stat2_ru": "Мировых & Евро рекордов",
+    "stat2_en": "World & Euro Records",
+    "stat3_num": "100%",
+    "stat3_ru": "Кастомный инжиниринг",
+    "stat3_en": "Bespoke Engineering",
+    "milestones": [
+      {
+        "title_ru": "Абсолютные рекорды RDRC",
+        "title_en": "Absolute RDRC Records",
+        "desc_ru": "Многократные абсолютные чемпионы России в классе 1/4 мили",
+        "desc_en": "Multiple absolute Russian champions in the 1/4 mile class"
+      },
+      {
+        "title_ru": "3000+ HP «Draco»",
+        "title_en": "3000+ HP «Draco»",
+        "desc_ru": "Гоночный Nissan GT-R R35 с двигателем VR38 Billet",
+        "desc_en": "Race-built Nissan GT-R R35 with VR38 Billet engine"
+      },
+      {
+        "title_ru": "Европейский триумф на Unlim 500+",
+        "title_en": "European Triumph at Unlim 500+",
+        "desc_ru": "Nissan GT-R Moses 7.810 сек на Крите и 353 км/ч Huracan в Германии",
+        "desc_en": "Nissan GT-R Moses 7.810s in Crete & 353 km/h Huracan in Germany"
+      },
+      {
+        "title_ru": "Собственная разработка Twin Turbo",
+        "title_en": "In-House Twin Turbo R&D",
+        "desc_ru": "Авторские киты с титановым выхлопом для Lambo Huracan, R8, BMW M и 911",
+        "desc_en": "Bespoke titanium exhaust kits for Lambo Huracan, R8, BMW M & 911"
+      }
+    ],
+    "photos": [
+      {
+        "src": "assets/photos/gosha_strip_selfie.jpg",
+        "caption_ru": "Гоша на дрэг-стрипе RDRC",
+        "caption_en": "Gosha on the RDRC Drag Strip"
+      },
+      {
+        "src": "assets/photos/gosha_zadorkin_new.jpg",
+        "caption_ru": "Гоша Перцхелия — Основатель GTT",
+        "caption_en": "Gosha Pertskheliya — GTT Founder"
+      },
+      {
+        "src": "assets/photos/gosha_on_track.jpg",
+        "caption_ru": "Контроль боевого выезда на клей",
+        "caption_en": "Track VHT Glue Launch Prep"
+      }
+    ]
+  },
+  "contact": {
+    "title_ru": "ТЮНИНГ-АТЕЛЬЕ GOSHATURBOTECH",
+    "title_en": "GOSHATURBOTECH TUNING ATELIER",
+    "phone": "+7 (495) 990-00-77",
+    "email": "info@goshaturbotech.com",
+    "address_ru": "Можайское шоссе, 168",
+    "address_en": "Mozhayskoye Shosse, 168",
+    "hours_ru": "Ежедневно 09:00–20:00",
+    "hours_en": "Daily 09:00–20:00",
+    "telegram_url": "https://t.me/goshaturbotech",
+    "vk_url": "https://vk.ru/goshaturbotech",
+    "youtube_url": "https://www.youtube.com/@GoshaTurboTech",
+    "map_lat": "55.70845",
+    "map_lon": "37.38530",
+    "map_zoom": "16",
+    "map_default_mode": "dark"
+  }
+}

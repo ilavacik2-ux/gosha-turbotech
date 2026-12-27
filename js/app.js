@@ -23,19 +23,62 @@ function escapeJS(str) {
 }
 window.escapeJS = escapeJS;
 
-// Dynamic LocalStorage Invalidation Guard (Ensures fresh 31-car lineup & clears obsolete 11-car caches)
-const GTT_APP_DATA_VERSION = 'v68_specs_restored_clean_font';
+function isStaticHost() {
+  const h = (window.location && window.location.hostname) || '';
+  return h.endsWith('github.io') || (window.location && window.location.protocol === 'file:');
+}
+window.isStaticHost = isStaticHost;
+
+// Anti-cloning: prevent unauthorized iframe embedding & casual media ripping
+(function initAntiCloneShield() {
+  try {
+    if (window.top !== window.self) {
+      window.top.location = window.self.location.href;
+    }
+  } catch (e) {}
+
+  document.addEventListener('dragstart', function(e) {
+    const t = e.target;
+    if (t && (t.tagName === 'IMG' || t.tagName === 'VIDEO')) {
+      e.preventDefault();
+    }
+  });
+
+  document.addEventListener('contextmenu', function(e) {
+    const t = e.target;
+    if (t && (t.tagName === 'IMG' || t.tagName === 'VIDEO' || (t.closest && t.closest('.car-card-media, .marquee-card, .founder-img-wrapper, .moto-stage-media')))) {
+      e.preventDefault();
+    }
+  });
+
+  document.addEventListener('keydown', function(e) {
+    const h = (window.location && window.location.hostname) || '';
+    if (h === '127.0.0.1' || h === 'localhost') return;
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && (e.key === 's' || e.key === 'S' || e.key === 'u' || e.key === 'U')) {
+      e.preventDefault();
+    }
+  });
+})();
+
+// Dynamic LocalStorage Invalidation Guard (Clears stale caches including site_config, hero_telemetry & moto_banners)
+const GTT_APP_DATA_VERSION = 'v70_mobile_overhaul_20261227';
 try {
   if (localStorage.getItem('gtt_data_version') !== GTT_APP_DATA_VERSION) {
-    localStorage.removeItem('gtt_admin_cars_db');
-    localStorage.removeItem('gtt_projects_v2');
-    localStorage.removeItem('gtt_admin_records_db');
-    localStorage.removeItem('gtt_records_v2');
-    localStorage.removeItem('gtt_admin_team_db');
-    localStorage.removeItem('gtt_team_v2');
-    localStorage.removeItem('gtt_admin_partners_db');
-    localStorage.removeItem('gtt_admin_moto_db');
-    localStorage.removeItem('gtt_admin_gallery_db');
+    [
+      'gtt_admin_cars_db',
+      'gtt_projects_v2',
+      'gtt_admin_records_db',
+      'gtt_records_v2',
+      'gtt_admin_team_db',
+      'gtt_team_v2',
+      'gtt_team_data_version',
+      'gtt_admin_partners_db',
+      'gtt_admin_moto_db',
+      'gtt_moto_banners',
+      'gtt_admin_gallery_db',
+      'gtt_site_config_custom',
+      'gtt_hero_telemetry_custom'
+    ].forEach(k => localStorage.removeItem(k));
     localStorage.setItem('gtt_data_version', GTT_APP_DATA_VERSION);
   }
 } catch (e) {}
@@ -1319,15 +1362,26 @@ const i18n = {
     garage_subtitle: "Каждый автомобиль собран вручную в ателье GoshaTurboTech с персональной калибровкой блоков управления и двойного турбонаддува.",
     cat_race: "Гоночные болиды RDRC",
     cat_street: "Гражданский тюнинг",
-    filter_all: "Все проекты (35)",
-    filter_other: "Эксклюзив &amp; Маслкары (8)",
+    hangar_bg_lbl: "Фон:",
+    hangar_bg_1: "1. Бокс GTT",
+    hangar_bg_2: "2. Искры + Свет",
+    hangar_bg_3: "3. Видео-бернаут",
+    hangar_bg_4: "4. Сетка + Щит",
+    view_mode_grid2: "2 в ряд",
+    view_mode_slider: "Слайдер",
+    view_mode_wide: "Крупно",
+    drawer_hq_lbl: "Штаб",
+    drawer_hq_addr: "Можайское ш., 168",
+    drawer_phone_lbl: "Связь",
+    filter_all: "Все проекты (32)",
+    filter_other: "Эксклюзив &amp; Маслкары",
     spec_power: "Мощность",
     spec_402: "1/4 мили",
     spec_speed: "Скорость",
     btn_passport: "Паспорт GTT",
     gallery_drag_hint: "Листайте тачпадом, мышью или стрелками",
     discuss_tg: "Обсудить проект в Telegram GTT",
-    partners_show_all: "Все партнеры (28)",
+    partners_show_all: "Все партнеры (32)",
     partners_collapse: "Свернуть",
     contact_social_title: "Соцсети ателье",
     contact_social_desc: "Мы на связи в мессенджерах для обсуждения Stage-пакетов, Twin Turbo систем и обслуживания вашей техники.",
@@ -1335,10 +1389,11 @@ const i18n = {
     mobile_bar_navi: "Навигатор",
     mobile_bar_call: "Позвонить",
     contact_tag: "08 // ШТАБ-КВАРТИРА АТЕЛЬЕ",
+    contact_hq_eyebrow: "Штаб-квартира и лаборатория RDRC",
     contact_hq_title: "ТЮНИНГ-АТЕЛЬЕ GOSHATURBOTECH",
     contact_hq_desc: "Москва, Можайское шоссе, 168. Постройка рекордных драг-проектов, комплексный тюнинг суперкаров и супербайков.",
     contact_hq_tag: "ШТАБ-КВАРТИРА &amp; ИНЖИНИРИНГ GTT",
-    contact_phone_label: "ПРЯМАЯ ЛИНИЯ АТЕЛЬЕ",
+    contact_phone_label: "Прямая линия",
     contact_phone_badge: "ВЫЗОВ",
     contact_phone_sub: "Нажмите для звонка • Быстрый вызов с телефона или Mac",
     contact_tg_title: "Telegram Канал",
@@ -1349,12 +1404,15 @@ const i18n = {
     contact_mail_hint: "Технические задания и коммерческие запросы",
     contact_media_title: "Реклама и сотрудничество",
     contact_spec_hours_lbl: "ГРАФИК РАБОТЫ",
-    contact_spec_hours_val: "Ежедневно: 09:00–20:00",
+    contact_spec_hours_val: "Ежедневно 09:00–20:00",
     contact_spec_park_lbl: "ТЕРРИТОРИЯ И ПАРКИНГ",
     contact_spec_park_val: "Закрытая стоянка GTT",
     contact_spec_park_sub: "Круглосуточная охрана",
-    contact_location_lbl: "Локация и график",
+    contact_location_lbl: "Локация и адрес",
     contact_center_addr: "Можайское шоссе, 168",
+    contact_copy_addr: "Скопировать адрес",
+    contact_nav_channels_lbl: "Маршрут и каналы",
+    map_open_yandex: "Открыть в Яндекс Картах ↗",
     map_mode_dark: "Тёмная",
     map_mode_light: "Светлая",
     map_mode_sat: "Спутник",
@@ -1417,7 +1475,7 @@ const i18n = {
     founder_manifesto: "02 // ОСНОВАТЕЛЬ И ФИЛОСОФИЯ",
     founder_name: "Гоша Перцхелия",
     founder_quote: "«Настоящий тюнинг — это не просто прикрутить турбину большего размера. Это искусство собрать сложнейший механизм так, чтобы он разгонялся до 350 км/ч на треке, а затем с абсолютным комфортом вез вас домой по вечернему городу».",
-    founder_bio: "За 15+ лет увлечения предельной скоростью Гоша Перцхелия прошел путь от первых кастомных турбо-проектов до постройки сложнейших гиперкаров и дрэгстеров, признанных мировым сообществом энтузиастов. Он лично курирует инженерные разработки, калибрует электронные блоки управления и тестирует болиды на главных треках и дрэг-стрипах RDRC.",
+    founder_bio: "За 15+ лет в мире предельных скоростей Гоша Перцхелия и его команда GoshaTurboTech прошли путь от первых кастомных турбо-проектов до создания сложнейших гиперкаров и дрэг-болидов, признанных на мировой арене. Вместе с командой инженеров, мотористов и калибровщиков он проектирует силовые установки, настраивает электронику и выводит автомобили на главные рекорды треков и дрэг-стрипов RDRC.",
     founder_stat1: "Лет в автоспорте",
     founder_stat2: "Мировых & Евро рекордов",
     founder_stat3: "Кастомный инжиниринг",
@@ -1561,15 +1619,26 @@ const i18n = {
     garage_subtitle: "Hand-built in the GoshaTurboTech atelier with bespoke ECU calibration and twin turbo engineering.",
     cat_race: "Race Builds RDRC",
     cat_street: "Street Division",
-    filter_all: "All Projects (35)",
-    filter_other: "Exclusive &amp; Muscle (8)",
+    hangar_bg_lbl: "Backdrop:",
+    hangar_bg_1: "1. GTT Bay",
+    hangar_bg_2: "2. Sparks + Light",
+    hangar_bg_3: "3. Burnout Video",
+    hangar_bg_4: "4. Grid + Shield",
+    view_mode_grid2: "2-Up",
+    view_mode_slider: "Swipe",
+    view_mode_wide: "Large",
+    drawer_hq_lbl: "HQ",
+    drawer_hq_addr: "168 Mozhayskoye Hwy",
+    drawer_phone_lbl: "Phone",
+    filter_all: "All Projects (32)",
+    filter_other: "Exclusive &amp; Muscle",
     spec_power: "Output",
     spec_402: "1/4 Mile",
     spec_speed: "Top Speed",
     btn_passport: "GTT Passport",
     gallery_drag_hint: "Swipe with trackpad or drag with mouse",
     discuss_tg: "Discuss Project on Telegram GTT",
-    partners_show_all: "All Partners (28)",
+    partners_show_all: "All Partners (32)",
     partners_collapse: "Collapse",
     contact_social_title: "Atelier Social Networks",
     contact_social_desc: "We are available on messaging platforms to discuss Stage packages, Twin Turbo setups, and supercar maintenance.",
@@ -1577,10 +1646,11 @@ const i18n = {
     mobile_bar_navi: "Navigator",
     mobile_bar_call: "Call Atelier",
     contact_tag: "08 // HEADQUARTERS & ATELIER",
+    contact_hq_eyebrow: "Headquarters & RDRC Motorsport Lab",
     contact_hq_title: "GOSHATURBOTECH TUNING ATELIER",
     contact_hq_desc: "168 Mozhayskoye Hwy, Moscow. Bespoke drag builds, turnkey supercar &amp; superbike engineering.",
     contact_hq_tag: "HQ &amp; MOTORSPORT ENGINEERING GTT",
-    contact_phone_label: "ATELIER DIRECT LINE",
+    contact_phone_label: "Direct Line",
     contact_phone_badge: "CALL",
     contact_phone_sub: "Click to call • Quick dial from phone or Mac",
     contact_tg_title: "Telegram Channel",
@@ -1591,12 +1661,15 @@ const i18n = {
     contact_mail_hint: "Technical specifications & project inquiries",
     contact_media_title: "Advertising and partnerships",
     contact_spec_hours_lbl: "OPERATING HOURS",
-    contact_spec_hours_val: "Daily: 09:00–20:00",
+    contact_spec_hours_val: "Daily 09:00–20:00",
     contact_spec_park_lbl: "FACILITY & PARKING",
     contact_spec_park_val: "Secured GTT Parking",
     contact_spec_park_sub: "24/7 Security Patrol",
-    contact_location_lbl: "Location & Hours",
+    contact_location_lbl: "Location & Address",
     contact_center_addr: "168 Mozhayskoye Hwy, Moscow",
+    contact_copy_addr: "Copy Address",
+    contact_nav_channels_lbl: "Directions & Channels",
+    map_open_yandex: "Open in Yandex Maps ↗",
     map_mode_dark: "Dark",
     map_mode_light: "Light",
     map_mode_sat: "Satellite",
@@ -1659,7 +1732,7 @@ const i18n = {
     founder_manifesto: "02 // THE FOUNDER & PHILOSOPHY",
     founder_name: "Gosha Pertskheliya",
     founder_quote: "“True tuning is never just about bolting on a larger turbocharger. It is the fine art of crafting a sophisticated machine that accelerates to 350 km/h on the track, yet drives you home in total comfort through city streets.”",
-    founder_bio: "Over 15+ years of chasing ultimate velocity, Gosha Pertskheliya evolved from custom turbo prototypes to building bespoke world-record hypercars recognized globally. He personally oversees powertrain engineering, calibrates ECUs and tests builds on leading dragstrips and RDRC championships.",
+    founder_bio: "Over 15+ years of chasing ultimate speed, Gosha Pertskheliya and the GoshaTurboTech team have grown from early custom turbo projects to engineering world-renowned hypercars and drag builds. Together with a dedicated crew of engineers, engine builders, and calibrators, he develops bespoke powertrains, tunes ECUs, and pushes builds to record-breaking runs on dragstrips and RDRC championships.",
     founder_stat1: "Years in Motorsport",
     founder_stat2: "World & Euro Records",
     founder_stat3: "Custom Engineering",
@@ -1777,14 +1850,22 @@ const i18n = {
 };
 
 let currentLang = 'ru';
+try {
+  const savedLang = localStorage.getItem('gtt_lang');
+  if (savedLang === 'ru' || savedLang === 'en') currentLang = savedLang;
+} catch (e) {}
 
 window.setLanguage = function(lang) {
   if (lang !== 'ru' && lang !== 'en') return;
   currentLang = lang;
+  document.documentElement.lang = lang;
+  try { localStorage.setItem('gtt_lang', lang); } catch (e) {}
 
   document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
   const activeBtn = document.getElementById(lang === 'ru' ? 'langRu' : 'langEn');
+  const activeMobileBtn = document.getElementById(lang === 'ru' ? 'mobileLangRu' : 'mobileLangEn');
   if (activeBtn) activeBtn.classList.add('active');
+  if (activeMobileBtn) activeMobileBtn.classList.add('active');
 
   // Update DOM elements with data-i18n
   document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -1794,6 +1875,9 @@ window.setLanguage = function(lang) {
     }
   });
 
+  if (typeof applySiteConfig === 'function') {
+    applySiteConfig();
+  }
   if (typeof applyCustomHeroTelemetry === 'function') {
     applyCustomHeroTelemetry();
   }
@@ -1820,6 +1904,9 @@ window.setLanguage = function(lang) {
   if (typeof updateFilterPillsCounts === 'function') {
     updateFilterPillsCounts();
   }
+  if (typeof updateGarageSliderStatus === 'function') {
+    updateGarageSliderStatus();
+  }
   if (cachedTeamData) {
     renderTeamGrid(cachedTeamData);
   } else {
@@ -1831,8 +1918,15 @@ window.setLanguage = function(lang) {
   if (typeof renderPartnersGrid === 'function') {
     renderPartnersGrid(cachedPartnersData || defaultPartnersList);
   }
+  if (typeof syncPartnersExpandBtnLabel === 'function') {
+    syncPartnersExpandBtnLabel();
+  }
   if (typeof renderMotoGrid === 'function') {
     renderMotoGrid(cachedMotoData || defaultMotoList);
+  }
+  const openCarModalEl = document.getElementById('carModal');
+  if (openCarModalEl && openCarModalEl.classList.contains('active') && window.__currentOpenCarId && typeof openCarModal === 'function') {
+    openCarModal(window.__currentOpenCarId);
   }
 };
 
@@ -1842,25 +1936,26 @@ if ('scrollRestoration' in history) {
 }
 window.scrollTo(0, 0);
 
-// Prevent mobile Safari viewport pinch-to-zoom / shrink-viewport gestures
+// NOTE: Do NOT attach non-passive touchmove on window — doing so blocks iOS Safari's hardware scroll compositor
 document.addEventListener('gesturestart', function(e) { e.preventDefault(); }, { passive: false });
-document.addEventListener('gesturechange', function(e) { e.preventDefault(); }, { passive: false });
-document.addEventListener('gestureend', function(e) { e.preventDefault(); }, { passive: false });
-window.addEventListener('touchmove', function(e) {
-  if (e.touches && e.touches.length > 1) {
-    e.preventDefault();
-  }
-}, { passive: false });
 
 // Document Ready Initialization
 document.addEventListener('DOMContentLoaded', () => {
   window.scrollTo(0, 0);
+  if (typeof initGarageViewMode === 'function') {
+    initGarageViewMode();
+  }
   if (typeof initHeroReveal === 'function') {
     initHeroReveal();
   }
   initPreloader();
-  renderGarageGrid('all');
-  updateFilterPillsCounts();
+  if (currentLang === 'en') {
+    window.setLanguage('en');
+  } else {
+    document.documentElement.lang = 'ru';
+    renderGarageGrid('all');
+    updateFilterPillsCounts();
+  }
   syncProjectsFromAPI();
   syncTeamFromAPI();
   syncGalleryFromAPI();
@@ -1868,6 +1963,9 @@ document.addEventListener('DOMContentLoaded', () => {
   syncPartnersFromAPI();
   syncMotoFromAPI();
   syncMotoBannersFromAPI();
+  if (typeof syncSiteConfigFromAPI === 'function') {
+    syncSiteConfigFromAPI();
+  }
   initNavigation();
   initFilters();
   initModal();
@@ -1876,7 +1974,6 @@ document.addEventListener('DOMContentLoaded', () => {
   updateGalleryTranslations();
   initGalleryMarqueeInteractions();
   initFounderGestures();
-  initRecordsCarousel();
   initMobileStickyBar();
   initBackToTopButton();
   initTelemetryCounters();
@@ -1927,7 +2024,6 @@ function migrateLegacyR8RokotVideo(carList) {
 window.migrateLegacyR8RokotVideo = migrateLegacyR8RokotVideo;
 
 async function syncProjectsFromAPI() {
-  let hasValidLocal = false;
   // 1. Instant render from local cache (ONLY if valid and contains projects)
   try {
     const local = localStorage.getItem('gtt_admin_cars_db') || localStorage.getItem('gtt_projects_v2');
@@ -1935,24 +2031,23 @@ async function syncProjectsFromAPI() {
       const parsed = JSON.parse(local);
       if (Array.isArray(parsed) && parsed.length > 0) {
         applyCarsData(migrateLegacyR8RokotVideo(parsed));
-        hasValidLocal = true;
       }
     }
   } catch (e) {}
 
-  // 2. Fetch live data from SQLite backend or static data fallback
+  // 2. Fetch live data from SQLite backend or static data/cars.json fallback
   try {
     let serverCars = null;
-    let isLiveBackend = false;
-    try {
-      const res = await fetch('/api/cars');
-      if (res.ok) {
-        serverCars = await res.json();
-        isLiveBackend = true;
-      }
-    } catch (e) {}
+    if (!isStaticHost()) {
+      try {
+        const res = await fetch('/api/cars');
+        if (res.ok) {
+          serverCars = await res.json();
+        }
+      } catch (e) {}
+    }
 
-    // Fallback to static data/cars.json if there is NO live backend (e.g. GitHub Pages)
+    // Fallback to static data/cars.json on GitHub Pages or when backend is offline
     if (!serverCars || !Array.isArray(serverCars) || serverCars.length === 0) {
       try {
         const res = await fetch('data/cars.json?v=' + Date.now());
@@ -1997,11 +2092,11 @@ function sanitizeCarRecord(c) {
     c.img = 'assets/cars/volga_kgb_v8_workshop.jpg';
   }
 
-
   return c;
 }
 
 function applyCarsData(carList) {
+  const prevById = new Map((Array.isArray(gttProjects) ? gttProjects : []).map(p => [p.id, p]));
   const cleanList = Array.isArray(carList) ? carList.filter(c => c && c.id) : [];
   let listToUse = (cleanList.length > 0 ? cleanList : carList).map(sanitizeCarRecord);
 
@@ -2021,6 +2116,8 @@ function applyCarsData(carList) {
       top_speed: "320+ км/ч",
       badge_ru: "Личный автомобиль Гоши",
       badge_en: "Gosha Personal Car",
+      desc_ru: "Личный городской BMW M3 G80 Гоши Перцхелия. Кастомная калибровка блока управления S58, спортивная выхлопная система и сохранение заводского комфорта на каждый день.",
+      desc_en: "Gosha Pertskheliya's personal daily-driven BMW M3 G80. Bespoke S58 ECU calibration, motorsport exhaust setup, and effortless everyday drivability.",
       img: "assets/cars/gtt_classified_car.svg",
       fallback_img: "assets/cars/gtt_classified_car.svg",
       is_photo: 0,
@@ -2042,6 +2139,8 @@ function applyCarsData(carList) {
       top_speed: "335+ км/ч",
       badge_ru: "Luxury Grand Tourer",
       badge_en: "Luxury Grand Tourer",
+      desc_ru: "Комплексная доработка гран-турера Bentley Continental GT в подразделении гражданского тюнинга GoshaTurboTech: программное увеличение отдачи W12 и настройка коробки передач.",
+      desc_en: "Comprehensive Grand Tourer upgrade by GoshaTurboTech Street Division: bespoke W12 ECU & TCU calibration delivering 800+ HP with OEM refinement.",
       img: "assets/cars/gtt_classified_car.svg",
       fallback_img: "assets/cars/gtt_classified_car.svg",
       is_photo: 0,
@@ -2063,6 +2162,8 @@ function applyCarsData(carList) {
       top_speed: "300+ км/ч",
       badge_ru: "Track-Day Spec «McQueen»",
       badge_en: "Track-Day Spec McQueen",
+      desc_ru: "Трековый атмосферный Porsche 911 GT3 RS (992) «McQueen» в фирменной подготовке GoshaTurboTech: настройка подвески, углов установки колес и терморежима для тайм-аттак.",
+      desc_en: "Naturally aspirated Porsche 911 GT3 RS (992) «McQueen» prepped by GoshaTurboTech: precision suspension geometry, corner-balancing, and thermal management for circuit time-attack.",
       img: "assets/cars/porsche_911_gt3rs_mcqueen_front.webp",
       fallback_img: "assets/cars/porsche_911_gt3rs_mcqueen_front_wide.webp",
       is_photo: 1,
@@ -2101,14 +2202,10 @@ function applyCarsData(carList) {
     listToUse.slice(0, 4).forEach(c => featuredCarsSet.add(c.id));
   }
 
-  const originalCarIds = new Set([
-    'gtr_lucifer', 'draco_promod', 'r8_rokot', 'gtr_kurdalagon',
-    'bezzubik', 'moses', 'zelenka', 'tonystark', 'dodge_srt',
-    'gtr_blue_888', 'bmw_m5'
-  ]);
-
   gttProjects = listToUse.map(c => {
     const isFeat = featuredCarsSet.has(c.id);
+    const prev = prevById.get(c.id);
+    const prevDescEn = (prev && prev.desc && prev.desc.en && !/[А-Яа-яЁё]/.test(prev.desc.en)) ? prev.desc.en : '';
     return {
       id: c.id,
       brand: c.brand || '',
@@ -2116,19 +2213,19 @@ function applyCarsData(carList) {
       is_featured: isFeat ? 1 : 0,
       name: {
         ru: c.name_ru || c.nameRu || (c.name && c.name.ru) || c.name || '',
-        en: c.name_en || c.nameEn || (c.name && c.name.en) || c.name_ru || c.nameRu || ''
+        en: c.name_en || c.nameEn || (c.name && c.name.en) || (prev && prev.name && prev.name.en) || c.name_ru || c.nameRu || ''
       },
       type: c.type || 'other',
       tag: {
         ru: c.tag_ru || c.tagRu || (c.tag && c.tag.ru) || c.tag || 'RDRC БОЛИД',
-        en: c.tag_en || c.tagEn || (c.tag && c.tag.en) || c.tag || 'RDRC CAR'
+        en: c.tag_en || c.tagEn || (c.tag && c.tag.en) || (prev && prev.tag && prev.tag.en) || c.tag || 'RDRC CAR'
       },
       hp: c.hp || '',
       quarterMile: c.quarter_mile || c.quarterMile || '',
       topSpeed: c.top_speed || c.topSpeed || '',
       badge: {
         ru: c.badge_ru || c.badgeRu || (c.badge && c.badge.ru) || c.badge || '',
-        en: c.badge_en || c.badgeEn || (c.badge && c.badge.en) || c.badge || ''
+        en: c.badge_en || c.badgeEn || (c.badge && c.badge.en) || (prev && prev.badge && prev.badge.en) || c.badge || ''
       },
       img: c.img || '',
       fallbackImg: c.fallback_img || c.fallbackImg || c.img || '',
@@ -2139,7 +2236,7 @@ function applyCarsData(carList) {
       videoTitle: c.video_title || c.videoTitle || '',
       desc: {
         ru: c.desc_ru || c.descRu || (c.desc && c.desc.ru) || c.desc || '',
-        en: c.desc_en || c.descEn || (c.desc && c.desc.en) || c.desc_ru || c.descRu || ''
+        en: c.desc_en || c.descEn || (c.desc && c.desc.en) || prevDescEn || c.desc_ru || c.descRu || ''
       },
       specs: (typeof c.specs === 'object' && c.specs !== null) ? c.specs : {},
       isTeaser: c.isTeaser || c.is_teaser || c.hp === '?' || !c.img,
@@ -2161,13 +2258,22 @@ function applyCarsData(carList) {
 
 function updateFilterPillsCounts() {
   if (!Array.isArray(gttProjects)) return;
-  const gtrCount = gttProjects.filter(c => c.type === 'gtr').length;
-  const porscheCount = gttProjects.filter(c => c.type === 'porsche').length;
-  const lamboCount = gttProjects.filter(c => c.type === 'lambo').length;
-  const audiCount = gttProjects.filter(c => c.type === 'audi').length;
-  const bmwCount = gttProjects.filter(c => c.type === 'bmw').length;
-  const otherCount = gttProjects.filter(c => c.type === 'other').length;
-  const allCount = gttProjects.length;
+  const activeCat = (typeof currentProjectCategory !== 'undefined' && currentProjectCategory)
+    ? currentProjectCategory
+    : 'race';
+  const pool = gttProjects.filter(c => {
+    const cat = (c.category || 'race').toLowerCase();
+    const isPub = (c.is_published !== 0 && c.is_published !== false && c.isPublished !== false);
+    return cat === activeCat && isPub;
+  });
+
+  const gtrCount = pool.filter(c => c.type === 'gtr').length;
+  const porscheCount = pool.filter(c => c.type === 'porsche').length;
+  const lamboCount = pool.filter(c => c.type === 'lambo').length;
+  const audiCount = pool.filter(c => c.type === 'audi').length;
+  const bmwCount = pool.filter(c => c.type === 'bmw').length;
+  const otherCount = pool.filter(c => c.type === 'other').length;
+  const allCount = pool.length;
 
   const pillAll = document.querySelector('#carsFilterPills .filter-pill[data-filter="all"]');
   if (pillAll) pillAll.textContent = currentLang === 'ru' ? `Все проекты (${allCount})` : `All Projects (${allCount})`;
@@ -2206,12 +2312,10 @@ function sanitizeTeamMemberApp(m) {
   return m;
 }
 
-const TEAM_DATA_CACHE_VERSION = '20261209-team-order-v2';
+const TEAM_DATA_CACHE_VERSION = '20261227-team-order-v3';
 
 async function syncTeamFromAPI() {
-  let hasValidLocal = false;
   let cachedLocalTeam = null;
-  // Use browser-cached team data only after it has been refreshed for this release.
   try {
     const local = localStorage.getItem('gtt_admin_team_db') || localStorage.getItem('gtt_team_v2');
     if (local) {
@@ -2221,23 +2325,22 @@ async function syncTeamFromAPI() {
         if (localStorage.getItem('gtt_team_data_version') === TEAM_DATA_CACHE_VERSION) {
           cachedTeamData = cachedLocalTeam;
           renderTeamGrid(cachedLocalTeam);
-          hasValidLocal = true;
         }
       }
     }
   } catch (e) {}
 
-  // 2. Fetch live data from SQLite backend or static data fallback
+  // Fetch live data from SQLite backend or static data/team.json fallback
   try {
     let serverTeam = null;
-    let isLiveBackend = false;
-    try {
-      const res = await fetch('/api/team');
-      if (res.ok) {
-        serverTeam = await res.json();
-        isLiveBackend = true;
-      }
-    } catch (e) {}
+    if (!isStaticHost()) {
+      try {
+        const res = await fetch('/api/team');
+        if (res.ok) {
+          serverTeam = await res.json();
+        }
+      } catch (e) {}
+    }
 
     if (!serverTeam || !Array.isArray(serverTeam) || serverTeam.length === 0) {
       try {
@@ -2246,15 +2349,14 @@ async function syncTeamFromAPI() {
       } catch (e) {}
     }
 
-    if (Array.isArray(serverTeam) && serverTeam.length > 0 && (isLiveBackend || !hasValidLocal)) {
+    if (Array.isArray(serverTeam) && serverTeam.length > 0) {
       const cleanServerTeam = serverTeam.map(sanitizeTeamMemberApp);
       cachedTeamData = cleanServerTeam;
       localStorage.setItem('gtt_admin_team_db', JSON.stringify(cleanServerTeam));
       localStorage.setItem('gtt_team_v2', JSON.stringify(cleanServerTeam));
       localStorage.setItem('gtt_team_data_version', TEAM_DATA_CACHE_VERSION);
       renderTeamGrid(cleanServerTeam);
-    } else if (!hasValidLocal && cachedLocalTeam) {
-      // Keep the last known team visible if both the API and static file are unavailable.
+    } else if (cachedLocalTeam && !cachedTeamData) {
       cachedTeamData = cachedLocalTeam;
       renderTeamGrid(cachedLocalTeam);
     }
@@ -2265,39 +2367,35 @@ async function syncTeamFromAPI() {
 
 // Dynamic Gallery Synchronization
 async function syncGalleryFromAPI() {
-  let hasValidLocal = false;
   try {
     const local = localStorage.getItem('gtt_admin_gallery_db');
     if (local) {
       const parsed = JSON.parse(local);
       if (Array.isArray(parsed) && parsed.length > 0) {
         renderGalleryTrack(parsed);
-        hasValidLocal = true;
       }
     }
   } catch (e) {}
 
   try {
     let serverGal = null;
-    let isLiveBackend = false;
-    try {
-      const res = await fetch('/api/gallery');
-      if (res.ok) {
-        serverGal = await res.json();
-        isLiveBackend = true;
-      }
-    } catch (e) {}
-
-    if (!serverGal || !Array.isArray(serverGal) || serverGal.length === 0) {
-      if (!hasValidLocal) {
-        try {
-          const res = await fetch('data/gallery.json?v=' + Date.now());
-          if (res.ok) serverGal = await res.json();
-        } catch (e) {}
-      }
+    if (!isStaticHost()) {
+      try {
+        const res = await fetch('/api/gallery');
+        if (res.ok) {
+          serverGal = await res.json();
+        }
+      } catch (e) {}
     }
 
-    if (Array.isArray(serverGal) && serverGal.length > 0 && (isLiveBackend || !hasValidLocal)) {
+    if (!serverGal || !Array.isArray(serverGal) || serverGal.length === 0) {
+      try {
+        const res = await fetch('data/gallery.json?v=' + Date.now());
+        if (res.ok) serverGal = await res.json();
+      } catch (e) {}
+    }
+
+    if (Array.isArray(serverGal) && serverGal.length > 0) {
       localStorage.setItem('gtt_admin_gallery_db', JSON.stringify(serverGal));
       renderGalleryTrack(serverGal);
     }
@@ -2491,6 +2589,27 @@ const partnerCategoryTranslations = {
   'Партнер GTT': 'GTT Technical Partner'
 };
 
+function getActivePartnersCount() {
+  const list = normalizePartnerList(cachedPartnersData || defaultPartnersList);
+  return list.filter(p => p.is_active === 1 || p.is_active === true || p.is_active === '1' || p.is_active === undefined).length;
+}
+
+window.syncPartnersExpandBtnLabel = function() {
+  const grid = document.getElementById('partnersGrid');
+  const btn = document.getElementById('partnersExpandBtn');
+  if (!btn) return;
+  const textSpan = btn.querySelector('.expand-btn-text');
+  if (!textSpan) return;
+  const isExpanded = Boolean(grid && grid.classList.contains('is-expanded'));
+  const lang = (typeof currentLang !== 'undefined') ? currentLang : 'ru';
+  const total = getActivePartnersCount();
+  if (isExpanded) {
+    textSpan.textContent = (lang === 'en') ? 'Collapse' : 'Свернуть';
+  } else {
+    textSpan.textContent = (lang === 'en') ? `All Partners (${total})` : `Все партнеры (${total})`;
+  }
+};
+
 function renderPartnersGrid(partners) {
   const container = document.getElementById('partnersGrid');
   if (!container) return;
@@ -2503,12 +2622,15 @@ function renderPartnersGrid(partners) {
     .filter(p => p.is_active === 1 || p.is_active === true || p.is_active === '1' || p.is_active === undefined)
     .sort((a, b) => (parseInt(a.sort_order || 0) - parseInt(b.sort_order || 0)));
 
+  const isEn = (typeof currentLang !== 'undefined' && currentLang === 'en');
+
   if (activePartners.length === 0) {
     container.innerHTML = `
       <div style="text-align: center; padding: 48px 20px; color: var(--text-muted); font-family: var(--font-mono); font-size: 14px; width: 100%;">
-        // Список партнеров обновляется
+        ${isEn ? '// Updating partner roster' : '// Список партнеров обновляется'}
       </div>
     `;
+    window.syncPartnersExpandBtnLabel();
     return;
   }
 
@@ -2548,6 +2670,7 @@ function renderPartnersGrid(partners) {
       ${row2.length ? buildRowHtml(row2, 'right') : ''}
     </div>
   `;
+  window.syncPartnersExpandBtnLabel();
   if (typeof refreshRevealObserver === 'function') refreshRevealObserver();
 }
 
@@ -2561,15 +2684,12 @@ window.togglePartnersExpand = function() {
   if (!grid || !btn) return;
 
   const isExpanded = grid.classList.toggle('is-expanded');
-  const textSpan = btn.querySelector('.expand-btn-text');
   const icon = btn.querySelector('.expand-btn-icon');
-  const lang = (typeof currentLang !== 'undefined') ? currentLang : 'ru';
+  window.syncPartnersExpandBtnLabel();
 
   if (isExpanded) {
-    if (textSpan) textSpan.textContent = (lang === 'en') ? 'Collapse' : 'Свернуть';
     if (icon) icon.style.transform = 'rotate(180deg)';
   } else {
-    if (textSpan) textSpan.textContent = (lang === 'en') ? 'All Partners (28)' : 'Все партнеры (28)';
     if (icon) icon.style.transform = 'rotate(0deg)';
     const partnersSection = document.getElementById('partners');
     if (partnersSection) {
@@ -2594,34 +2714,23 @@ async function syncPartnersFromAPI() {
         localStorage.setItem('gtt_admin_partners_db', JSON.stringify(upgraded));
         renderPartnersMarquee(upgraded);
         renderPartnersGrid(upgraded);
-      } else {
-        cachedPartnersData = defaultPartnersList;
-        localStorage.setItem('gtt_admin_partners_db', JSON.stringify(defaultPartnersList));
-        renderPartnersMarquee(defaultPartnersList);
-        renderPartnersGrid(defaultPartnersList);
       }
-    } else {
-      cachedPartnersData = defaultPartnersList;
-      localStorage.setItem('gtt_admin_partners_db', JSON.stringify(defaultPartnersList));
-      renderPartnersMarquee(defaultPartnersList);
-      renderPartnersGrid(defaultPartnersList);
     }
-  } catch (e) {
-    renderPartnersMarquee(defaultPartnersList);
-    renderPartnersGrid(defaultPartnersList);
-  }
+  } catch (e) {}
 
   // 2. Fetch from backend API or static data fallback
   try {
     let serverPartners = null;
-    try {
-      const res = await fetch('/api/partners');
-      if (res.ok) serverPartners = await res.json();
-    } catch (e) {}
+    if (!isStaticHost()) {
+      try {
+        const res = await fetch('/api/partners');
+        if (res.ok) serverPartners = await res.json();
+      } catch (e) {}
+    }
 
     if (!serverPartners || !Array.isArray(serverPartners) || serverPartners.length === 0) {
       try {
-        const res = await fetch('data/partners.json');
+        const res = await fetch('data/partners.json?v=' + Date.now());
         if (res.ok) serverPartners = await res.json();
       } catch (e) {}
     }
@@ -2824,6 +2933,37 @@ let cachedMotoBanners = null;
 let activeMotoSlideIdx = 0;
 let activeMotoSlideId = '__flagship__';
 
+function normalizeMotoUnit(rawUnit, isEn) {
+  const u = String(rawUnit || '').trim().toLowerCase();
+  if (u === 'л.с.' || u === 'hp') return isEn ? 'HP' : 'Л.С.';
+  if (u === 'кг' || u === 'kg') return isEn ? 'KG' : 'КГ';
+  if (u === 'см³' || u === 'cc') return isEn ? 'CC' : 'СМ³';
+  if (u === 'об/мин' || u === 'rpm') return 'RPM';
+  if (u === 'нм' || u === 'nm') return isEn ? 'NM' : 'НМ';
+  return String(rawUnit || '').toUpperCase();
+}
+
+function translateMotoMetricLabel(rawLabel, isEn) {
+  const str = String(rawLabel || '').trim();
+  if (!isEn || !str) return str;
+  let out = str
+    .replace(/Сухой вес супербайка/gi, 'Superbike Dry Weight')
+    .replace(/Сухой вес/gi, 'Dry Weight')
+    .replace(/Снаряженная масса/gi, 'Curb Weight')
+    .replace(/Прижимная сила/gi, 'Downforce')
+    .replace(/Карбоновые винглеты/gi, 'Carbon Winglets')
+    .replace(/Титановый выхлоп/gi, 'Titanium Exhaust')
+    .replace(/об\/мин/gi, 'RPM')
+    .replace(/л\.с\./gi, 'HP')
+    .replace(/кг/gi, 'KG')
+    .replace(/см³/gi, 'cc')
+    .replace(/\bс\s+Ram-Air/gi, 'w/ Ram-Air');
+  if (/[А-Яа-яЁё]/.test(out) && typeof transliterateRussian === 'function') {
+    out = transliterateRussian(out);
+  }
+  return out;
+}
+
 function parseMotoBulletToStat(rawBullet, idx, isEn) {
   const text = String(rawBullet || '').trim();
   if (!text) return null;
@@ -2832,28 +2972,39 @@ function parseMotoBulletToStat(rawBullet, idx, isEn) {
   const splitMatch = text.match(/^(.+?)\s*(?:\/\/|•|\|)\s*(.+)$/);
   if (splitMatch) {
     const left = splitMatch[1].trim();
-    const right = splitMatch[2].trim();
+    const right = translateMotoMetricLabel(splitMatch[2].trim(), isEn);
     const unitMatch = left.match(/^([\d.,+\-\s()]+)\s*(л\.с\.|HP|кг|KG|см³|cc|об\/мин|RPM|нм|Nm)$/i);
     if (unitMatch) {
-      return { val: unitMatch[1].trim(), unit: unitMatch[2].toUpperCase(), label: right, isTextOnly: false };
+      return { val: unitMatch[1].trim(), unit: normalizeMotoUnit(unitMatch[2], isEn), label: right, isTextOnly: false };
     }
-    return { val: left, unit: '', label: right, isTextOnly: left.length > 14 };
+    const cleanLeft = translateMotoMetricLabel(left, isEn);
+    return { val: cleanLeft, unit: '', label: right, isTextOnly: cleanLeft.length > 14 };
   }
 
   // Format: "Сухой вес 170 кг"
   const trailingMetric = text.match(/^(.+?)\s+([\d.,]+)\s*(кг|KG|л\.с\.|HP)$/i);
   if (trailingMetric) {
-    return { val: trailingMetric[2].trim(), unit: trailingMetric[3].toUpperCase(), label: trailingMetric[1].trim(), isTextOnly: false };
+    return {
+      val: trailingMetric[2].trim(),
+      unit: normalizeMotoUnit(trailingMetric[3], isEn),
+      label: translateMotoMetricLabel(trailingMetric[1].trim(), isEn),
+      isTextOnly: false
+    };
   }
 
   // Format: "203 л.с. (213 л.с. с Ram-Air)"
   const leadingMetric = text.match(/^([\d.,+]+)\s*(л\.с\.|HP|кг|KG|см³|cc)\s*\((.+)\)$/i);
   if (leadingMetric) {
-    return { val: leadingMetric[1].trim(), unit: leadingMetric[2].toUpperCase(), label: leadingMetric[3].trim(), isTextOnly: false };
+    return {
+      val: leadingMetric[1].trim(),
+      unit: normalizeMotoUnit(leadingMetric[2], isEn),
+      label: translateMotoMetricLabel(leadingMetric[3].trim(), isEn),
+      isTextOnly: false
+    };
   }
 
   return {
-    val: text,
+    val: translateMotoMetricLabel(text, isEn),
     unit: '',
     label: isEn ? `SPEC 0${idx + 1}` : `ПАРАМЕТР 0${idx + 1}`,
     isTextOnly: true
@@ -2864,26 +3015,37 @@ function buildMotoSlides(motoList) {
   const isEn = (typeof currentLang !== 'undefined' && currentLang === 'en');
   const b1 = (cachedMotoBanners && cachedMotoBanners.banner1) || {};
   const b2 = (cachedMotoBanners && cachedMotoBanners.banner2) || {};
+  const defaultStats = [
+    { val: '212', unit: isEn ? 'HP' : 'HP', label: isEn ? '14,500 RPM • ShiftCam Engine' : '14 500 RPM • Двигатель ShiftCam', isTextOnly: false },
+    { val: '168', unit: isEn ? 'KG' : 'KG', label: isEn ? 'Superbike Dry Weight' : 'Сухой вес супербайка', isTextOnly: false },
+    { val: '16.3', unit: isEn ? 'KG' : 'KG', label: isEn ? 'M-Winglets Downforce' : 'Прижимная сила M-Winglets', isTextOnly: false },
+    { val: 'AKRAPOVIČ', unit: '', label: isEn ? 'Full Titanium Race Exhaust' : 'Титановый гоночный выхлоп', isTextOnly: false }
+  ];
+  const customStats = Array.isArray(cachedMotoBanners && cachedMotoBanners.stageStats) && cachedMotoBanners.stageStats.length
+    ? cachedMotoBanners.stageStats.map((st, idx) => ({
+        val: (st && st.val) ? st.val : (defaultStats[idx]?.val || ''),
+        unit: (st && st.unit !== undefined) ? st.unit : (defaultStats[idx]?.unit || ''),
+        label: isEn
+          ? translateMotoMetricLabel((st && (st.label_en || st.label)) || defaultStats[idx]?.label || '', true)
+          : ((st && st.label) || defaultStats[idx]?.label || ''),
+        isTextOnly: false
+      }))
+    : defaultStats;
 
   const flagshipSlide = {
     id: '__flagship__',
     isFlagship: true,
-    code: isEn ? 'GTT MOTO FLEET // 200+ HP' : 'GTT MOTO FLEET // 200+ HP',
+    code: 'GTT MOTO FLEET // 200+ HP',
     shortTag: isEn ? 'FLAGSHIP' : 'ФЛАГМАН',
-    title: 'BMW M1000RR M-Performance',
+    title: (cachedMotoBanners && cachedMotoBanners.stageTitle) || 'BMW M1000RR M-Performance',
     desc: isEn
-      ? "Gosha's personal race-prepped BMW M1000RR M-Performance superbike. Complete motorsport ECU calibrations, factory rev limiter removal, custom handcrafted titanium exhaust, and autoclave dry carbon fiber."
-      : 'Личный боевой супербайк Гоши BMW M1000RR M-Performance. Полный цикл спортивной калибровки ECU, снятие заводских лимитов, титановые выхлопные трассы ручной сварки и сухой автоклавный карбон.',
+      ? ((cachedMotoBanners && cachedMotoBanners.stageDescEn) || "Gosha's personal race-prepped BMW M1000RR M-Performance superbike. Complete motorsport ECU calibrations, factory rev limiter removal, custom handcrafted titanium exhaust, and autoclave dry carbon fiber.")
+      : ((cachedMotoBanners && cachedMotoBanners.stageDescRu) || 'Личный боевой супербайк Гоши BMW M1000RR M-Performance. Полный цикл спортивной калибровки ECU, снятие заводских лимитов, титановые выхлопные трассы ручной сварки и сухой автоклавный карбон.'),
     img: b1.img || 'assets/moto/bmw_m1000rr_cafe.jpg',
     img2: b2.img || 'assets/moto/gtt_superbikes_trio_night.jpg',
     objectPosition: b1.object_position || b1.objectPosition || 'center 78%',
     objectPosition2: b2.object_position || b2.objectPosition || 'center 66%',
-    stats: [
-      { val: '212', unit: 'HP', label: isEn ? '14,500 RPM • ShiftCam Engine' : '14 500 RPM • Двигатель ShiftCam', isTextOnly: false },
-      { val: '168', unit: 'KG', label: isEn ? 'Superbike Dry Weight' : 'Сухой вес супербайка', isTextOnly: false },
-      { val: '16.3', unit: 'KG', label: isEn ? 'M-Winglets Downforce' : 'Прижимная сила M-Winglets', isTextOnly: false },
-      { val: 'AKRAPOVIČ', unit: '', label: 'Full Titanium Race Exhaust', isTextOnly: false }
-    ]
+    stats: customStats
   };
 
   const rawList = Array.isArray(motoList) ? motoList : defaultMotoList;
@@ -2902,16 +3064,21 @@ function buildMotoSlides(motoList) {
 
     if (isEn) {
       const en = motoTranslationsEn[m.id];
-      if (en) {
-        if (en.title) title = en.title;
-        if (en.code) code = en.code;
-        if (en.desc) desc = en.desc;
-        if (en.bullets) bullets = en.bullets;
-      } else {
-        if (title === 'Титановый выпуск GTT Moto') title = 'GTT Moto Titanium Exhaust';
-        if (title === 'Bespoke кастомизация') title = 'Bespoke Customization';
-        if (title.toLowerCase().includes('калибровка')) title = 'Track ECU Calibration';
-      }
+      if (m.title_en) title = m.title_en;
+      else if (en && en.title) title = en.title;
+      else if (title === 'Титановый выпуск GTT Moto') title = 'GTT Moto Titanium Exhaust';
+      else if (title === 'Bespoke кастомизация') title = 'Bespoke Customization';
+      else if (title.toLowerCase().includes('калибровка')) title = 'Track ECU Calibration';
+      else if (/[А-Яа-яЁё]/.test(title) && typeof transliterateRussian === 'function') title = transliterateRussian(title);
+
+      if (m.code_en) code = m.code_en;
+      else if (en && en.code) code = en.code;
+
+      if (m.desc_en) desc = m.desc_en;
+      else if (en && en.desc) desc = en.desc;
+      else if (/[А-Яа-яЁё]/.test(desc)) desc = 'Custom GTT Moto Division engineering, full ECU calibration, and motorsport setup.';
+
+      if (en && en.bullets) bullets = en.bullets;
     }
 
     let cleanCode = code;
@@ -3129,7 +3296,10 @@ function renderMotoGrid(motoList) {
 }
 
 async function syncMotoFromAPI() {
-  for (const url of ['/api/moto', 'data/moto.json']) {
+  const urls = isStaticHost()
+    ? ['data/moto.json?v=' + Date.now()]
+    : ['/api/moto', 'data/moto.json?v=' + Date.now()];
+  for (const url of urls) {
     try {
       const response = await fetch(url, { cache: 'no-cache' });
       if (!response.ok) continue;
@@ -3139,7 +3309,7 @@ async function syncMotoFromAPI() {
       renderMotoGrid(moto);
       return;
     } catch (error) {
-      // Static hosting uses the JSON export when the API is unavailable.
+      // Static hosting uses data/moto.json when the API is unavailable.
     }
   }
   if (!cachedMotoData) renderMotoGrid(defaultMotoList);
@@ -3152,34 +3322,30 @@ function applyMotoBanners(data) {
 }
 
 async function syncMotoBannersFromAPI() {
-  let hasValidLocal = false;
   try {
     const local = localStorage.getItem('gtt_moto_banners');
     if (local) {
       applyMotoBanners(JSON.parse(local));
-      hasValidLocal = true;
     }
   } catch (e) {}
 
   try {
     let data = null;
-    let isLiveBackend = false;
-    try {
-      const res = await fetch('/api/moto/banners');
-      if (res.ok) {
-        data = await res.json();
-        isLiveBackend = true;
-      }
-    } catch (e) {}
-
-    if ((!data || (!data.banner1 && !data.banner2)) && !hasValidLocal) {
+    if (!isStaticHost()) {
       try {
-        const res = await fetch('data/moto_banners.json');
+        const res = await fetch('/api/moto/banners');
         if (res.ok) data = await res.json();
       } catch (e) {}
     }
 
-    if (data && (data.banner1 || data.banner2) && (isLiveBackend || !hasValidLocal)) {
+    if (!data || (!data.banner1 && !data.banner2)) {
+      try {
+        const res = await fetch('data/moto_banners.json?v=' + Date.now());
+        if (res.ok) data = await res.json();
+      } catch (e) {}
+    }
+
+    if (data && (data.banner1 || data.banner2)) {
       localStorage.setItem('gtt_moto_banners', JSON.stringify(data));
       applyMotoBanners(data);
     }
@@ -3359,16 +3525,27 @@ function getGalleryBilingual(rawTitle, rawTag) {
       .replace(/Дрэг-подвеска/gi, 'Drag Suspension')
       .replace(/Облако дыма/gi, 'Cloud of Smoke')
       .trim();
+    if (/[А-Яа-яЁё]/.test(finalTitle) && typeof transliterateRussian === 'function') {
+      finalTitle = transliterateRussian(finalTitle);
+    }
   }
 
   if (tagDict[tag]) {
     finalTag = tagDict[tag][currentLang] || tag;
+  } else if (currentLang === 'en' && /[А-Яа-яЁё]/.test(finalTag) && typeof transliterateRussian === 'function') {
+    finalTag = transliterateRussian(finalTag);
   }
 
   return { title: finalTitle, tag: finalTag };
 }
 
+let cachedGalleryData = null;
+
 function updateGalleryTranslations() {
+  if (Array.isArray(cachedGalleryData) && cachedGalleryData.length > 0) {
+    renderGalleryTrack(cachedGalleryData);
+    return;
+  }
   const track = document.getElementById('marqueeTrackMain');
   if (!track) return;
   track.querySelectorAll('.marquee-card').forEach(card => {
@@ -3391,6 +3568,7 @@ function updateGalleryTranslations() {
 function renderGalleryTrack(items) {
   const track = document.getElementById('marqueeTrackMain');
   if (!track || !Array.isArray(items) || items.length === 0) return;
+  cachedGalleryData = items;
   track.innerHTML = items.map(g => {
     const rawTitle = (g.title || '').replace(/\s*проверка/gi, '').trim();
     const rawTag = g.tag || 'RDRC';
@@ -3398,7 +3576,7 @@ function renderGalleryTrack(items) {
     const objPos = escapeHtml(g.object_position || g.objectPosition || 'center 50%');
     const safeImg = escapeHtml(g.img || '');
     return `
-    <div class="marquee-card" data-raw-title="${escapeHtml(rawTitle)}" data-raw-tag="${escapeHtml(rawTag)}" onclick="openGalleryLightbox('${escapeJS(g.img || '')}', '${escapeJS(rawTitle)}')">
+    <div class="marquee-card" onclick="openGalleryLightbox('${escapeJS(g.img || '')}', '${escapeJS(bilingual.title || rawTitle)}')">
       <img src="${safeImg}" alt="${escapeHtml(bilingual.title || 'GTT')}" style="object-position: ${objPos} !important;" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='assets/photos/gtt_shield_2025.svg';">
       <div class="marquee-card-meta">
         <span class="marquee-card-tag">${escapeHtml(bilingual.tag)}</span>
@@ -3526,6 +3704,7 @@ function translateRecordNote(rawNote, isEn) {
     ['Абсолютный рекорд льда', 'All-Time Ice Record'],
     ['Мировой рекорд • 1 миля (1609 м)', 'World Record • 1 Mile (1609 m)'],
     ['Мировой рекорд RDRC', 'RDRC World Record'],
+    ['Мировой рекорд', 'World Record'],
     ['Мировой ориентир UNLIM FEST', 'UNLIM FEST World Benchmark'],
     ['Рекорд России для Audi', 'Russian Audi Record'],
     ['Рекорд России/Европы', 'Russian & European Record'],
@@ -3538,28 +3717,45 @@ function translateRecordNote(rawNote, isEn) {
     ['Московская миля', 'Moscow Mile'],
     ['ОАЭ & Германия', 'UAE & Germany'],
     ['Официальный результат RDRC', 'Official RDRC Result'],
-    ['км/ч', 'km/h']
+    ['Официальный результат', 'Official Result'],
+    ['км/ч', 'km/h'],
+    ['сек', 'sec']
   ];
   let out = String(rawNote);
   for (const [ru, en] of replacements) {
     out = out.split(ru).join(en);
+  }
+  if (/[А-Яа-яЁё]/.test(out) && typeof transliterateRussian === 'function') {
+    out = transliterateRussian(out);
   }
   return out;
 }
 
 function translateRecordCarTitle(rawTitle, isEn) {
   if (!isEn || !rawTitle) return rawTitle || '';
-  return String(rawTitle)
-    .replace(/ЗЕЛЕНКА/g, 'ZELENKA')
-    .replace(/Волга КГБ/g, 'Volga KGB')
-    .replace(/Злая Зая \/ ZlaяZaя/g, 'ZlayaZaya')
-    .replace(/Перцхелия/g, 'Pertskheliya')
-    .replace(/Инцкирвели/g, 'Intskirveli')
-    .replace(/Кардан/g, 'Kardan')
-    .replace(/Тарэтов/g, 'Taretov')
-    .replace(/Авдейко/g, 'Avdeyko')
-    .replace(/Саркисян/g, 'Sarkisyan')
-    .replace(/Никитин/g, 'Nikitin');
+  let out = String(rawTitle)
+    .replace(/ЗЕЛЕНКА/gi, 'ZELENKA')
+    .replace(/Волга КГБ/gi, 'Volga KGB')
+    .replace(/Злая Зая\s*\/\s*ZlaяZaя/gi, 'ZlayaZaya')
+    .replace(/Злая Зая/gi, 'ZlayaZaya')
+    .replace(/ZlaяZaя/gi, 'ZlayaZaya')
+    .replace(/Мегон/gi, 'Megon')
+    .replace(/Перцхелия/gi, 'Pertskheliya')
+    .replace(/Инцкирвели/gi, 'Intskirveli')
+    .replace(/Кардан/gi, 'Kardan')
+    .replace(/Тарэтов/gi, 'Taretov')
+    .replace(/Авдейко/gi, 'Avdeyko')
+    .replace(/Саркисян/gi, 'Sarkisyan')
+    .replace(/Никитин/gi, 'Nikitin')
+    .replace(/Щед/gi, 'Shched')
+    .replace(/Курдалагон/gi, 'Kurdalagon')
+    .replace(/Люцифер/gi, 'Lucifer')
+    .replace(/Рокот/gi, 'Rokot')
+    .replace(/Беззубик/gi, 'Bezzubik');
+  if (/[А-Яа-яЁё]/.test(out) && typeof transliterateRussian === 'function') {
+    out = transliterateRussian(out);
+  }
+  return out;
 }
 
 function renderRecordPreviewHtml(idx) {
@@ -3571,35 +3767,40 @@ function renderRecordPreviewHtml(idx) {
   const car = findCarForRecord(rec);
   const { time, speed, telemetry } = parseRecordTelemetry(rec);
   const pos = getRecordObjectPosition(rec);
-  const hasImg = Boolean(rec.img);
-  const specsLine = buildRecordSpecsLine(rec, car, isEn);
+  const rawImg = String(rec.img || '').trim();
+  const hasImg = Boolean(rawImg && !rawImg.includes('gtt_shield_2025.svg') && !rawImg.includes('gtt_classified_car.svg'));
   const hasVideo = Boolean(car && (car.videoSrc || car.video_src || car.youtubeId));
   const timeUnit = isEn ? 'sec' : 'сек';
   const speedUnit = isEn ? 'km/h' : 'км/ч';
-  const rankStr = String(idx + 1).padStart(2, '0');
+  const rankStr = `#${String(idx + 1).padStart(2, '0')}`;
+  const carTitle = translateRecordCarTitle(rec.car || '', isEn);
+  const translatedTelemetry = isEn
+    ? String(telemetry || '').replace(/сек/gi, 'sec').replace(/км\/ч/gi, 'km/h')
+    : telemetry;
   const statsSummary = [
     time ? `${time} ${timeUnit}` : '',
     speed ? `${speed} ${speedUnit}` : ''
   ].filter(Boolean).join(' · ');
   const metaLine = [
-    statsSummary || telemetry,
+    rankStr,
+    statsSummary || translatedTelemetry,
     translateRecordNote(rec.year || '', isEn)
   ].filter(Boolean).join(' · ');
 
   const topStageHtml = hasImg
     ? `
-    <div class="records-preview-img-wrap" onclick="openRecordShowcaseDetail(${idx})" role="button" tabindex="0" aria-label="${escapeHtml(rec.car || '')}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openRecordShowcaseDetail(${idx});}">
-      <img src="${escapeHtml(withLocalAssetVersion(rec.img))}"
-           alt="${escapeHtml(rec.car || '')}"
+    <div class="records-preview-img-wrap" onclick="openRecordShowcaseDetail(${idx})" role="button" tabindex="0" aria-label="${escapeHtml(carTitle)}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openRecordShowcaseDetail(${idx});}">
+      <img src="${escapeHtml(withLocalAssetVersion(rawImg))}"
+           alt="${escapeHtml(carTitle)}"
            class="records-preview-img"
            style="object-position: ${escapeHtml(pos)};"
            onerror="this.onerror=null; this.classList.add('is-placeholder'); this.src='assets/photos/gtt_shield_2025.svg';">
     </div>`
     : `
-    <div class="records-preview-protocol">
+    <div class="records-preview-protocol" onclick="openRecordShowcaseDetail(${idx})" style="cursor: pointer;">
       <img src="assets/photos/gtt_shield_2025.svg" alt="" class="records-protocol-watermark" aria-hidden="true">
       <div class="records-protocol-tag">${isEn ? 'Official RDRC Timing Log' : 'Официальный протокол RDRC'}</div>
-      <h3 class="records-protocol-name">${escapeHtml(rec.car || '')}</h3>
+      <h3 class="records-protocol-name">${escapeHtml(carTitle)}</h3>
       <div class="records-protocol-metrics">
         ${time ? `
         <div>
@@ -3619,13 +3820,12 @@ function renderRecordPreviewHtml(idx) {
     <div class="records-preview-panel">
       <div class="records-preview-copy">
         <div class="records-preview-meta">${escapeHtml(metaLine)}</div>
-        <h3 class="records-preview-title">${escapeHtml(rec.car || '')}</h3>
-        <div class="records-preview-specs">${escapeHtml(specsLine)}</div>
+        <h3 class="records-preview-title">${escapeHtml(carTitle)}</h3>
       </div>
       <div class="records-preview-actions">
         ${(car || hasImg) ? `
         <button type="button" class="records-btn-passport" onclick="openRecordShowcaseDetail(${idx})">
-          ${car ? (isEn ? 'Passport' : 'Паспорт проекта') : (isEn ? 'Enlarge' : 'Открыть фото')}
+          ${car ? (isEn ? 'Project Passport' : 'Паспорт проекта') : (isEn ? 'Enlarge Photo' : 'Открыть фото')}
         </button>` : ''}
         ${hasVideo ? `
         <button type="button" class="records-btn-video" onclick="openRecordShowcaseVideo(${idx})">
@@ -3637,134 +3837,17 @@ function renderRecordPreviewHtml(idx) {
 }
 
 let recordsAutoRafId = null;
-let recordsLastFrameTs = 0;
-let recordsSubpixelAcc = 0;
-let recordsScrollResumeAt = 0;
-let recordsProgrammaticScroll = false;
 
 function stopRecordsAutoSync() {
   if (recordsAutoRafId) {
     cancelAnimationFrame(recordsAutoRafId);
     recordsAutoRafId = null;
   }
-  recordsLastFrameTs = 0;
-  recordsSubpixelAcc = 0;
-}
-
-function wrapRecordsMarqueeScroll(rowsEl) {
-  const trackEl = rowsEl ? rowsEl.querySelector('.records-board-marquee-track') : null;
-  if (!trackEl) return 0;
-  const halfHeight = trackEl.scrollHeight / 2;
-  if (halfHeight <= 0) return 0;
-
-  if (rowsEl.scrollTop >= halfHeight) {
-    recordsProgrammaticScroll = true;
-    rowsEl.scrollTop -= halfHeight;
-    recordsProgrammaticScroll = false;
-  } else if (rowsEl.scrollTop <= 0) {
-    recordsProgrammaticScroll = true;
-    rowsEl.scrollTop += halfHeight;
-    recordsProgrammaticScroll = false;
-  }
-  return halfHeight;
-}
-
-function syncActiveRecordToSpotlight(rowsEl) {
-  if (!rowsEl) return;
-  const rowsRect = rowsEl.getBoundingClientRect();
-  if (rowsRect.height <= 0) return;
-
-  const focusY = rowsRect.top + Math.min(125, rowsRect.height * 0.22);
-  const rowNodes = rowsEl.querySelectorAll('.records-board-row');
-  let bestIdx = null;
-  let bestDist = Infinity;
-
-  for (let i = 0; i < rowNodes.length; i++) {
-    const rRect = rowNodes[i].getBoundingClientRect();
-    if (rRect.bottom < rowsRect.top || rRect.top > rowsRect.bottom) continue;
-    const center = (rRect.top + rRect.bottom) / 2;
-    const dist = Math.abs(center - focusY);
-    if (dist < bestDist) {
-      bestDist = dist;
-      bestIdx = Number(rowNodes[i].getAttribute('data-idx'));
-    }
-  }
-
-  if (bestIdx !== null && !Number.isNaN(bestIdx) && bestIdx !== recordsBoardState.activeIdx) {
-    updateActiveBoardRow(bestIdx);
-  }
-}
-
-function bindRecordsMarqueeScroll(rowsEl) {
-  if (!rowsEl) return;
-  // Start just past 0 so upward wheel scrolling wraps smoothly right away
-  requestAnimationFrame(() => {
-    if (rowsEl.scrollTop < 2) {
-      recordsProgrammaticScroll = true;
-      rowsEl.scrollTop = 2;
-      recordsProgrammaticScroll = false;
-    }
-  });
-
-  const pauseForManualScroll = () => {
-    recordsScrollResumeAt = performance.now() + 1800;
-    recordsSubpixelAcc = 0;
-  };
-
-  rowsEl.addEventListener('wheel', pauseForManualScroll, { passive: true });
-  rowsEl.addEventListener('touchstart', pauseForManualScroll, { passive: true });
-  rowsEl.addEventListener('touchmove', pauseForManualScroll, { passive: true });
-
-  rowsEl.addEventListener('scroll', () => {
-    wrapRecordsMarqueeScroll(rowsEl);
-    if (recordsProgrammaticScroll) return;
-    pauseForManualScroll();
-    syncActiveRecordToSpotlight(rowsEl);
-  }, { passive: true });
 }
 
 function startRecordsAutoSync() {
+  // Disabled auto-scrolling marquee to prevent row jumping and keep #01 fastest record anchored at top
   stopRecordsAutoSync();
-  if (recordsBoardState.isExpanded) return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const step = (ts) => {
-    if (recordsBoardState.isExpanded) {
-      recordsAutoRafId = null;
-      return;
-    }
-    const dt = recordsLastFrameTs ? Math.min(0.05, (ts - recordsLastFrameTs) / 1000) : 0;
-    recordsLastFrameTs = ts;
-
-    const rowsEl = document.getElementById('recordsBoardRows');
-    const previewEl = document.getElementById('recordsBoardPreview');
-    if (rowsEl && rowsEl.classList.contains('is-marquee') && !document.hidden) {
-      const isUserBusy =
-        rowsEl.matches(':hover') ||
-        (previewEl && previewEl.matches(':hover')) ||
-        ts < recordsScrollResumeAt;
-
-      const rowsRect = rowsEl.getBoundingClientRect();
-      const isVisible = rowsRect.height > 0 && rowsRect.bottom >= 0 && rowsRect.top <= window.innerHeight;
-
-      if (!isUserBusy && isVisible && dt > 0) {
-        recordsSubpixelAcc += 26 * dt;
-        const px = Math.trunc(recordsSubpixelAcc);
-        if (px >= 1) {
-          recordsSubpixelAcc -= px;
-          recordsProgrammaticScroll = true;
-          rowsEl.scrollTop += px;
-          wrapRecordsMarqueeScroll(rowsEl);
-          recordsProgrammaticScroll = false;
-          syncActiveRecordToSpotlight(rowsEl);
-        }
-      }
-    }
-
-    recordsAutoRafId = requestAnimationFrame(step);
-  };
-
-  recordsAutoRafId = requestAnimationFrame(step);
 }
 
 function updateActiveBoardRow(idx) {
@@ -3788,20 +3871,21 @@ function updateActiveBoardRow(idx) {
   }
 }
 
-function renderRecordRowHtml(rec, i, isActive, timeUnit, speedUnit, isEn, isClone = false) {
+function renderRecordRowHtml(rec, i, isActive, timeUnit, speedUnit, isEn) {
   const parsed = parseRecordTelemetry(rec);
-  const noteText = translateRecordNote(rec.year || (isEn ? 'Official RDRC result' : 'Официальный результат RDRC'), isEn);
+  const noteText = translateRecordNote(rec.year || (isEn ? 'Official RDRC Result' : 'Официальный результат RDRC'), isEn);
   const carTitle = translateRecordCarTitle(rec.car || '', isEn);
+  const rankStr = `#${String(i + 1).padStart(2, '0')}`;
+  const mobileHiddenClass = (!recordsBoardState.isExpanded && i >= 8) ? ' is-mobile-hidden' : '';
 
   return `
     <button type="button"
-            class="records-board-row${isActive ? ' is-active' : ''}"
+            class="records-board-row${isActive ? ' is-active' : ''}${mobileHiddenClass}"
             data-idx="${i}"
-            ${isClone ? 'tabindex="-1" aria-hidden="true"' : ''}
             onmouseenter="onBoardRowHover(${i})"
             onclick="onBoardRowClick(${i})">
       <span class="records-row-car">
-        <span class="records-row-title">${escapeHtml(carTitle)}</span>
+        <span class="records-row-title"><span class="records-row-rank">${rankStr}</span> ${escapeHtml(carTitle)}</span>
         <span class="records-row-note">${escapeHtml(noteText)}</span>
       </span>
       <span class="records-row-time">${parsed.time ? `${escapeHtml(parsed.time)}<span>${timeUnit}</span>` : '—'}</span>
@@ -3822,25 +3906,36 @@ function renderRecordsBoardMarkup() {
   const activeIdx = Math.min(recordsBoardState.activeIdx, list.length - 1);
   recordsBoardState.activeIdx = activeIdx;
 
-  const rowsInnerHtml = `
-    <div class="records-board-marquee-track">
-      ${list.map((rec, i) => renderRecordRowHtml(rec, i, i === activeIdx, timeUnit, speedUnit, isEn, false)).join('')}
-      ${list.map((rec, i) => renderRecordRowHtml(rec, i, i === activeIdx, timeUnit, speedUnit, isEn, true)).join('')}
-    </div>
-  `;
+  const rowsInnerHtml = list
+    .map((rec, i) => renderRecordRowHtml(rec, i, i === activeIdx, timeUnit, speedUnit, isEn))
+    .join('');
+
+  const remainingMobile = Math.max(0, list.length - 8);
+  const expandHtml = remainingMobile > 0
+    ? `
+      <div class="garage-expand-wrap records-mobile-expand-wrap" style="margin-top: 14px;">
+        <button type="button" class="btn-garage-expand ${recordsBoardState.isExpanded ? 'is-expanded' : ''}" onclick="toggleRecordsExpand()">
+          <span class="expand-text">${recordsBoardState.isExpanded
+            ? (isEn ? 'Collapse Records ↑' : 'Свернуть таблицу рекордов ↑')
+            : (isEn ? `Show All Records (+${remainingMobile})` : `Показать все рекорды (+${remainingMobile})`)}</span>
+          <svg class="expand-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="${recordsBoardState.isExpanded ? 'transform: rotate(180deg);' : ''}"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>`
+    : '';
 
   box.innerHTML = `
     <div class="records-board-layout">
       <div class="records-board-list-wrap">
         <div class="records-board-head">
-          <span>${isEn ? 'Car / Record' : 'Автомобиль'}</span>
+          <span>${isEn ? 'Rank / Car' : 'Место / Автомобиль'}</span>
           <span class="records-board-head-right">${isEn ? '1/4 Mile' : '1/4 мили'}</span>
           <span class="records-board-head-right records-board-head-speed">${isEn ? 'Trap Speed' : 'Скорость'}</span>
         </div>
 
-        <div class="records-board-rows is-marquee" id="recordsBoardRows">
+        <div class="records-board-rows" id="recordsBoardRows">
           ${rowsInnerHtml}
         </div>
+        ${expandHtml}
       </div>
 
       <div class="records-board-preview" id="recordsBoardPreview">
@@ -3848,9 +3943,6 @@ function renderRecordsBoardMarkup() {
       </div>
     </div>
   `;
-
-  bindRecordsMarqueeScroll(document.getElementById('recordsBoardRows'));
-  startRecordsAutoSync();
 }
 
 window.onBoardRowHover = function(idx) {
@@ -3865,6 +3957,16 @@ window.onBoardRowClick = function(idx) {
   updateActiveBoardRow(idx);
   if (hasHover || wasActive) {
     window.openRecordShowcaseDetail(idx);
+  } else {
+    const previewEl = document.getElementById('recordsBoardPreview');
+    if (previewEl && window.innerWidth <= 1024) {
+      const rect = previewEl.getBoundingClientRect();
+      if (rect.top < 64) {
+        const navHeight = document.querySelector('.navbar')?.getBoundingClientRect().height || 72;
+        const targetY = rect.top + window.pageYOffset - navHeight - 10;
+        window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+      }
+    }
   }
 };
 
@@ -3872,10 +3974,15 @@ window.openRecordShowcaseDetail = function(idx) {
   const rec = recordsBoardState.boardList[idx ?? recordsBoardState.activeIdx];
   if (!rec) return;
   const car = findCarForRecord(rec);
+  const isEn = currentLang === 'en';
   if (car && typeof window.openCarModal === 'function') {
     window.openCarModal(car.id);
-  } else if (rec.img && typeof window.openGalleryLightbox === 'function') {
-    window.openGalleryLightbox(rec.img, `${rec.car || ''}${rec.telemetry ? ' — ' + rec.telemetry : ''}`, true);
+  } else if (rec.img && !String(rec.img).includes('gtt_shield_2025.svg') && typeof window.openGalleryLightbox === 'function') {
+    const title = translateRecordCarTitle(rec.car || '', isEn);
+    const telem = isEn
+      ? String(rec.telemetry || '').replace(/сек/gi, 'sec').replace(/км\/ч/gi, 'km/h')
+      : (rec.telemetry || '');
+    window.openGalleryLightbox(rec.img, `${title}${telem ? ' — ' + telem : ''}`, true);
   }
 };
 
@@ -3891,6 +3998,14 @@ window.openRecordShowcaseVideo = function(idx) {
 window.toggleRecordsExpand = function() {
   recordsBoardState.isExpanded = !recordsBoardState.isExpanded;
   renderRecordsBoardMarkup();
+  if (!recordsBoardState.isExpanded) {
+    const recSection = document.getElementById('records');
+    if (recSection) {
+      const navHeight = document.querySelector('.navbar')?.getBoundingClientRect().height || 76;
+      const topOffset = recSection.getBoundingClientRect().top + window.pageYOffset - navHeight;
+      window.scrollTo({ top: Math.max(0, topOffset), behavior: 'smooth' });
+    }
+  }
 };
 
 window.recordsCarouselNext = function() {
@@ -3912,21 +4027,29 @@ function renderRecordsEditorial(recordsList, isCarSyncRefresh = false) {
   if (!Array.isArray(recordsList) || !recordsList.length) return;
   cachedRecordsData = recordsList;
 
-  // Keep only records belonging to cars in our general garage list (gttProjects), 1 entry per car
-  const seenCarIds = new Set();
-  const matchedRecords = [];
+  // Keep 1 best record per matched GTT car, sorted strictly by elapsed time ascending (fastest #01 first!)
+  const bestByCarId = new Map();
   for (const rec of recordsList) {
     if (!rec) continue;
     const car = findCarForRecord(rec);
-    if (!car || seenCarIds.has(car.id)) continue;
-    seenCarIds.add(car.id);
-    matchedRecords.push(rec);
+    if (!car) continue;
+    const parsedTime = parseFloat(String(parseRecordTelemetry(rec).time || '').replace(',', '.'));
+    const numericTime = Number.isFinite(parsedTime) ? parsedTime : 999;
+    const existing = bestByCarId.get(car.id);
+    if (!existing || numericTime < existing.numericTime) {
+      bestByCarId.set(car.id, { rec, numericTime });
+    }
   }
 
-  const withImg = matchedRecords.filter(r => r.img);
-  const withoutImg = matchedRecords.filter(r => !r.img);
-  recordsBoardState.boardList = withImg.concat(withoutImg);
-  recordsBoardState.allList = matchedRecords;
+  const sortedRecords = Array.from(bestByCarId.values())
+    .sort((a, b) => {
+      if (a.numericTime !== b.numericTime) return a.numericTime - b.numericTime;
+      return (parseInt(a.rec.sort_order || 999, 10) - parseInt(b.rec.sort_order || 999, 10));
+    })
+    .map(entry => entry.rec);
+
+  recordsBoardState.boardList = sortedRecords;
+  recordsBoardState.allList = sortedRecords;
 
   if (!isCarSyncRefresh && recordsBoardState.activeIdx >= recordsBoardState.boardList.length) {
     recordsBoardState.activeIdx = 0;
@@ -3936,7 +4059,10 @@ function renderRecordsEditorial(recordsList, isCarSyncRefresh = false) {
 }
 
 async function syncRecordsFromAPI() {
-  for (const url of ['/api/records', 'data/records.json']) {
+  const urls = isStaticHost()
+    ? ['data/records.json?v=' + Date.now()]
+    : ['/api/records', 'data/records.json?v=' + Date.now()];
+  for (const url of urls) {
     try {
       const response = await fetch(url);
       if (!response.ok) continue;
@@ -3945,7 +4071,7 @@ async function syncRecordsFromAPI() {
       renderRecordsEditorial(records);
       return;
     } catch (error) {
-      // A static deployment uses the JSON export when the API is unavailable.
+      // Static deployment uses data/records.json when the API is unavailable.
     }
   }
 }
@@ -3968,6 +4094,8 @@ window.addEventListener('storage', (e) => {
     syncMotoBannersFromAPI();
   } else if (e.key === 'gtt_hero_telemetry_custom') {
     if (typeof applyCustomHeroTelemetry === 'function') applyCustomHeroTelemetry();
+  } else if (e.key === 'gtt_site_config_custom') {
+    if (typeof applySiteConfig === 'function') applySiteConfig();
   }
 });
 
@@ -4002,6 +4130,15 @@ if (window.BroadcastChannel) {
           applyMotoBanners(e.data.banners);
         } else {
           syncMotoBannersFromAPI();
+        }
+      } else if (e.data && e.data.type === 'hero_telemetry_updated') {
+        if (typeof applyCustomHeroTelemetry === 'function') applyCustomHeroTelemetry();
+      } else if (e.data && e.data.type === 'site_config_updated') {
+        if (e.data.config) {
+          try { localStorage.setItem('gtt_site_config_custom', JSON.stringify(e.data.config)); } catch (err) {}
+          if (typeof applySiteConfig === 'function') applySiteConfig(e.data.config);
+        } else if (typeof syncSiteConfigFromAPI === 'function') {
+          syncSiteConfigFromAPI();
         }
       }
     };
@@ -4172,13 +4309,13 @@ function updateTeamVisibility() {
       if (expandBtn) expandBtn.classList.toggle('is-expanded', isTeamExpanded);
       if (expandText) {
         if (currentLang === 'en') {
-          expandText.textContent = isTeamExpanded 
-            ? 'Collapse Crew Roster' 
-            : `Show Full Crew (another ${cards.length - 10} specialists)`;
+          expandText.textContent = isTeamExpanded
+            ? 'Collapse Crew ↑'
+            : `Show Full Crew (+${cards.length - 10})`;
         } else {
-          expandText.textContent = isTeamExpanded 
-            ? 'Свернуть состав команды' 
-            : `Показать всю команду (ещё ${cards.length - 10} специалистов)`;
+          expandText.textContent = isTeamExpanded
+            ? 'Свернуть состав команды ↑'
+            : `Показать всю команду (+${cards.length - 10})`;
         }
       }
     } else {
@@ -4198,6 +4335,14 @@ window.filterTeamDepartment = function(dept) {
 window.toggleTeamExpand = function() {
   isTeamExpanded = !isTeamExpanded;
   updateTeamVisibility();
+  if (!isTeamExpanded) {
+    const teamEl = document.getElementById('team');
+    if (teamEl) {
+      const navHeight = document.querySelector('.navbar')?.getBoundingClientRect().height || 76;
+      const topOffset = teamEl.getBoundingClientRect().top + window.pageYOffset - navHeight;
+      window.scrollTo({ top: Math.max(0, topOffset), behavior: 'smooth' });
+    }
+  }
 };
 
 function renderTeamGrid(teamList) {
@@ -4323,8 +4468,8 @@ function setupHeroVideo() {
 
   function attemptPlay() {
     if (hero && hero.classList.contains('photo-only-mode')) return;
-    if (heroVideo.preload === 'none') {
-      heroVideo.preload = 'metadata';
+    if (heroVideo.preload !== 'auto') {
+      heroVideo.preload = 'auto';
     }
     heroVideo.muted = true;
     const playPromise = heroVideo.play();
@@ -4339,8 +4484,8 @@ function setupHeroVideo() {
     const events = ['touchstart', 'pointerdown', 'mousedown', 'scroll', 'click', 'keydown'];
     const onAction = () => {
       if (hero && hero.classList.contains('photo-only-mode')) return;
-      if (heroVideo.preload === 'none') {
-        heroVideo.preload = 'metadata';
+      if (heroVideo.preload !== 'auto') {
+        heroVideo.preload = 'auto';
       }
       heroVideo.muted = true;
       heroVideo.play().then(markVideoActive).catch(() => {});
@@ -4376,22 +4521,14 @@ function setupHeroVideo() {
     }
   } catch (e) {}
 
-  // Prioritize visible project photos first so video streaming doesn't starve <img> requests
-  let videoStarted = false;
-  function startHeroVideoStream() {
-    if (videoStarted) return;
-    videoStarted = true;
-    window.setHeroMediaMode('video', { persist: false });
-    attemptPlay();
+  // Immediately buffer & start hero video while the initial preloader plays
+  heroVideo.preload = 'auto';
+  heroVideo.setAttribute('preload', 'auto');
+  if (heroVideo.readyState === 0) {
+    try { heroVideo.load(); } catch (e) {}
   }
-
-  if (document.readyState === 'complete') {
-    setTimeout(startHeroVideoStream, 250);
-  } else {
-    window.addEventListener('load', () => setTimeout(startHeroVideoStream, 150), { once: true });
-    // Safety fallback if slow external scripts delay window.load
-    setTimeout(startHeroVideoStream, 1200);
-  }
+  window.setHeroMediaMode('video', { persist: false });
+  attemptPlay();
 }
 
 window.setHeroMediaMode = function(mode, options) {
@@ -4423,8 +4560,8 @@ window.setHeroMediaMode = function(mode, options) {
       try { sessionStorage.removeItem('gtt_hero_mode'); } catch (e) {}
     }
     if (heroVideo) {
-      if (heroVideo.preload === 'none') {
-        heroVideo.preload = 'metadata';
+      if (heroVideo.preload !== 'auto') {
+        heroVideo.preload = 'auto';
       }
       heroVideo.muted = true;
       heroVideo.play().then(() => {
@@ -4447,7 +4584,10 @@ window.testHeroBackdrop = function(showPhoto = true) {
 
 // GTT Atelier Navigation & Route Handlers
 window.copyGttAddress = function(btn) {
-  const address = 'Московская область, р.п. Новоивановское, Можайское шоссе, 168 (GoshaTurboTech)';
+  const isEn = (typeof currentLang !== 'undefined' && currentLang === 'en');
+  const address = isEn
+    ? '168 Mozhayskoye Hwy, Moscow, Russia (GoshaTurboTech)'
+    : 'Московская область, р.п. Новоивановское, Можайское шоссе, 168 (GoshaTurboTech)';
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(address).then(() => {
       showCopyFeedback(btn);
@@ -4458,12 +4598,15 @@ window.copyGttAddress = function(btn) {
 
   function showCopyFeedback(element) {
     if (!element) return;
-    const span = element.querySelector('span');
-    const originalText = span ? span.textContent : '';
-    if (span) span.textContent = 'Адрес скопирован ✓';
+    const target = element.querySelector('span') || element;
+    const enNow = (typeof currentLang !== 'undefined' && currentLang === 'en');
+    target.textContent = enNow ? 'Address copied ✓' : 'Адрес скопирован ✓';
     element.classList.add('copied');
     setTimeout(() => {
-      if (span) span.textContent = originalText || 'Скопировать адрес';
+      const enLater = (typeof currentLang !== 'undefined' && currentLang === 'en');
+      const restoreLabel = (i18n[enLater ? 'en' : 'ru'] && i18n[enLater ? 'en' : 'ru'].contact_copy_addr)
+        || (enLater ? 'Copy Address' : 'Скопировать адрес');
+      target.textContent = restoreLabel;
       element.classList.remove('copied');
     }, 2000);
   }
@@ -4618,7 +4761,7 @@ function initPreloader() {
       const hero = document.getElementById('hero');
       const heroVideo = document.querySelector('.hero-video-bg');
       if (heroVideo && heroVideo.paused && (!hero || !hero.classList.contains('photo-only-mode'))) {
-        if (heroVideo.preload === 'none') heroVideo.preload = 'metadata';
+        if (heroVideo.preload !== 'auto') heroVideo.preload = 'auto';
         heroVideo.muted = true;
         heroVideo.play().catch(() => {});
       }
@@ -4763,57 +4906,111 @@ function formatSpecVal(val, lang, type, asHtml = false) {
   return `<span class="spec-num">${str}</span>`;
 }
 
+let garageViewMode = 'grid2'; // 'grid2' | 'slider' | 'wide'
+
+window.initGarageViewMode = function() {
+  try {
+    const saved = localStorage.getItem('gtt_garage_view_mode');
+    if (saved === 'grid2' || saved === 'slider' || saved === 'wide') {
+      garageViewMode = saved;
+    }
+  } catch (e) {}
+  const grid = document.getElementById('garageGrid');
+  if (grid) grid.setAttribute('data-view-mode', garageViewMode);
+  document.querySelectorAll('#garageViewSwitcher .garage-view-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-view') === garageViewMode);
+  });
+  const sliderNav = document.getElementById('garageSliderNav');
+  if (sliderNav) sliderNav.style.display = (garageViewMode === 'slider') ? 'flex' : 'none';
+  window.updateGarageSliderStatus();
+};
+
+window.updateGarageSliderStatus = function(countOverride) {
+  const statusEl = document.getElementById('garageSliderStatus');
+  if (!statusEl) return;
+  const cardsCount = (typeof countOverride === 'number')
+    ? countOverride
+    : document.querySelectorAll('#garageGrid .car-card').length;
+  const isEn = (typeof currentLang !== 'undefined' && currentLang === 'en');
+  if (cardsCount > 0) {
+    statusEl.textContent = isEn
+      ? `← Swipe sideways (${cardsCount} builds) →`
+      : `← Листайте вбок (${cardsCount} авто) →`;
+  } else {
+    statusEl.textContent = isEn ? '← Swipe builds →' : '← Листайте проекты →';
+  }
+};
+
+window.setGarageViewMode = function(mode) {
+  if (mode !== 'grid2' && mode !== 'slider' && mode !== 'wide') return;
+  garageViewMode = mode;
+  try { localStorage.setItem('gtt_garage_view_mode', mode); } catch (e) {}
+
+  const grid = document.getElementById('garageGrid');
+  if (grid) {
+    grid.setAttribute('data-view-mode', mode);
+    grid.scrollLeft = 0;
+  }
+  document.querySelectorAll('#garageViewSwitcher .garage-view-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-view') === mode);
+  });
+  const sliderNav = document.getElementById('garageSliderNav');
+  if (sliderNav) sliderNav.style.display = (mode === 'slider') ? 'flex' : 'none';
+
+  const activeFilter = document.querySelector('#carsFilterPills .filter-pill.active')?.getAttribute('data-filter') || 'all';
+  renderGarageGrid(activeFilter);
+};
+
+window.stepGarageSlider = function(dir) {
+  const grid = document.getElementById('garageGrid');
+  if (!grid) return;
+  const stepPx = Math.max(240, Math.round(grid.clientWidth * 0.82));
+  grid.scrollBy({ left: dir * stepPx, behavior: 'smooth' });
+};
+
 function formatGarageExpandText(remaining, isExpanded, lang) {
   if (isExpanded) {
-    return lang === 'ru' ? 'Свернуть каталог проектов' : 'Collapse Projects Catalog';
+    return lang === 'ru' ? 'Свернуть к началу ↑' : 'Back to top builds ↑';
   }
   if (lang === 'ru') {
-    const mod10 = remaining % 10;
-    const mod100 = remaining % 100;
-    let word = 'болидов';
-    if (mod100 < 11 || mod100 > 19) {
-      if (mod10 === 1) word = 'болид';
-      else if (mod10 >= 2 && mod10 <= 4) word = 'болида';
-    }
-    return `Показать все проекты (ещё ${remaining} ${word})`;
+    return `Показать все проекты (+${remaining})`;
   }
-  return `Show All Projects (+${remaining} builds)`;
+  return `Show all projects (+${remaining})`;
 }
 
 let isGarageExpanded = false;
 
 window.toggleGarageExpand = function() {
-  isGarageExpanded = !isGarageExpanded;
+  const activeFilter = document.querySelector('#carsFilterPills .filter-pill.active')?.getAttribute('data-filter') || 'all';
   const filterPills = document.getElementById('carsFilterPills');
 
-  if (!isGarageExpanded) {
-    // When collapsing: reset active pill to 'all' and hide filter pills
+  // If currently expanded OR a non-'all' brand filter is active, collapse cleanly back to top builds
+  if (isGarageExpanded || activeFilter !== 'all') {
+    isGarageExpanded = false;
     const pills = document.querySelectorAll('#carsFilterPills .filter-pill');
     pills.forEach(p => p.classList.remove('active'));
     const pillAll = document.querySelector('#carsFilterPills .filter-pill[data-filter="all"]');
     if (pillAll) pillAll.classList.add('active');
 
-    if (filterPills) {
+    if (filterPills && garageViewMode !== 'slider') {
       filterPills.style.display = 'none';
       filterPills.classList.remove('is-revealed');
     }
 
     renderGarageGrid('all');
 
-    // Smoothly scroll back to garage section header
     const garageEl = document.getElementById('garage');
     if (garageEl) {
-      const navHeight = document.querySelector('.navbar')?.getBoundingClientRect().height || 80;
+      const navHeight = document.querySelector('.navbar')?.getBoundingClientRect().height || 76;
       const topOffset = garageEl.getBoundingClientRect().top + window.pageYOffset - navHeight;
-      window.scrollTo({ top: topOffset, behavior: 'smooth' });
+      window.scrollTo({ top: Math.max(0, topOffset), behavior: 'smooth' });
     }
   } else {
-    // When expanding: reveal filter pills bar
+    isGarageExpanded = true;
     if (filterPills) {
       filterPills.style.display = 'flex';
       filterPills.classList.add('is-revealed');
     }
-    const activeFilter = document.querySelector('#carsFilterPills .filter-pill.active')?.getAttribute('data-filter') || 'all';
     renderGarageGrid(activeFilter);
   }
 };
@@ -4852,7 +5049,7 @@ window.handleCarCardImgLoad = function(imgEl, configuredPos) {
   const parsedY = parseCarObjectPositionY(posInput);
   // Only auto-pin portrait images that still use default/unset positioning ('center center' or empty).
   // Explicit values like 'center 0%' or 'center 50%' must always be preserved verbatim.
-  const effectiveY = parsedY !== null ? parsedY : (isPortrait ? 80 : 50);
+  const effectiveY = parsedY !== null ? parsedY : (isPortrait ? 64 : 50);
 
   if (!srcLower.includes('.svg')) {
     imgEl.style.setProperty('object-position', `center ${effectiveY}%`, 'important');
@@ -4866,12 +5063,12 @@ window.handleCarCardImgLoad = function(imgEl, configuredPos) {
 
   const boxEl = imgEl.parentElement || imgEl;
   const rect = boxEl.getBoundingClientRect();
-  const boxRatio = (rect.width > 10 && rect.height > 10) ? (rect.width / rect.height) : 1.50;
+  const boxRatio = (rect.width > 10 && rect.height > 10) ? (rect.width / rect.height) : 1.35;
   const natRatio = imgEl.naturalWidth / imgEl.naturalHeight;
   const coveredHeightRatio = natRatio < boxRatio ? (boxRatio / natRatio) : 1;
 
   const dev = Math.abs(effectiveY - 50) / 50;
-  const targetHeightRatio = 1 + 0.56 * dev;
+  const targetHeightRatio = 1 + 0.52 * dev;
   if (dev > 0 && coveredHeightRatio < targetHeightRatio) {
     const extraScale = targetHeightRatio / coveredHeightRatio;
     const dirSign = effectiveY < 50 ? 1 : -1;
@@ -4896,9 +5093,14 @@ window.refreshAllCarCardFraming = refreshAllCarCardFraming;
 if (!window._gttCarFramingResizeBound) {
   window._gttCarFramingResizeBound = true;
   let framingResizeTimer = null;
+  let lastCarFramingWidth = window.innerWidth || 0;
   window.addEventListener('resize', () => {
+    const curW = window.innerWidth || 0;
+    // Ignore height-only resizes caused by iOS Safari address bar hide/show while scrolling
+    if (Math.abs(curW - lastCarFramingWidth) < 2) return;
+    lastCarFramingWidth = curW;
     clearTimeout(framingResizeTimer);
-    framingResizeTimer = setTimeout(refreshAllCarCardFraming, 120);
+    framingResizeTimer = setTimeout(refreshAllCarCardFraming, 140);
   }, { passive: true });
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) {
@@ -4927,6 +5129,7 @@ window.setProjectCategory = function(cat) {
   if (pillAll) pillAll.classList.add('active');
 
   isGarageExpanded = false;
+  updateFilterPillsCounts();
   renderGarageGrid('all');
 };
 
@@ -4936,6 +5139,11 @@ let garageRenderTimer = null;
 function renderGarageGrid(filterType) {
   const container = document.getElementById('garageGrid');
   if (!container) return;
+
+  container.setAttribute('data-view-mode', garageViewMode);
+  document.querySelectorAll('#garageViewSwitcher .garage-view-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-view') === garageViewMode);
+  });
 
   if (garageRenderTimer) {
     clearTimeout(garageRenderTimer);
@@ -4971,16 +5179,36 @@ function renderGarageGrid(filterType) {
         ? categoryPool
         : categoryPool.filter(c => c.type === filterType);
 
-      // 3. Pagination for 'all' filter (flagship featured builds shown first, rest expandable)
+      // 3. Pagination & View Mode handling
       const expandWrap = document.getElementById('garageExpandWrap');
       const expandBtn = document.getElementById('btnGarageExpand');
       const expandText = document.getElementById('garageExpandText');
       const filterPills = document.getElementById('carsFilterPills');
+      const sliderNav = document.getElementById('garageSliderNav');
 
       const featuredCount = categoryPool.filter(c => c.isFeatured || c.is_featured === 1 || c.is_featured === true).length || 4;
+      const isSlider = (garageViewMode === 'slider');
+
+      if (sliderNav) {
+        sliderNav.style.display = (isSlider && filtered.length > 1) ? 'flex' : 'none';
+      }
 
       let displayList = filtered;
-      if (filterType === 'all') {
+      if (isSlider) {
+        container.classList.remove('is-collapsed-4');
+        const showPills = categoryPool.length > 6;
+        if (filterPills) {
+          filterPills.style.display = showPills ? 'flex' : 'none';
+          filterPills.classList.toggle('is-revealed', showPills);
+        }
+        if (filterType !== 'all') {
+          if (expandWrap) expandWrap.style.display = 'flex';
+          if (expandBtn) expandBtn.classList.add('is-expanded');
+          if (expandText) expandText.textContent = currentLang === 'ru' ? 'Сбросить фильтр ↑' : 'Reset filter ↑';
+        } else {
+          if (expandWrap) expandWrap.style.display = 'none';
+        }
+      } else if (filterType === 'all') {
         if (!isGarageExpanded && filtered.length > featuredCount && categoryPool.length > 6) {
           displayList = filtered.slice(0, featuredCount);
           container.classList.add('is-collapsed-4');
@@ -5008,14 +5236,14 @@ function renderGarageGrid(filterType) {
           filterPills.style.display = 'flex';
           filterPills.classList.add('is-revealed');
         }
-        if (expandWrap) expandWrap.style.display = 'none';
+        if (expandWrap) expandWrap.style.display = 'flex';
+        if (expandBtn) expandBtn.classList.add('is-expanded');
+        if (expandText) expandText.textContent = currentLang === 'ru' ? 'Сбросить фильтр и свернуть ↑' : 'Reset filter & collapse ↑';
       }
 
       container.innerHTML = displayList.map((car, idx) => {
         const name = (typeof car.name === 'object') ? (car.name[currentLang] || car.name.ru) : car.name;
         const isClass = car.isClassified || (car.img && (car.img.includes('classified') || car.img.endsWith('.svg')));
-
-        const showVideoBtn = Boolean(car.videoSrc || car.video_src || car.youtubeId);
         const staggerMs = Math.min(idx, 7) * 45;
 
         return `
@@ -5030,35 +5258,27 @@ function renderGarageGrid(filterType) {
                  style="${car.objectPosition ? `object-position: ${escapeHtml(car.objectPosition)} !important;` : ''}"
                  onload="handleCarCardImgLoad(this, '${escapeJS(car.objectPosition || '')}')"
                  onerror="this.onerror=null; this.src='${escapeJS(withLocalAssetVersion(convertGoogleDriveUrl(car.fallbackImg || 'assets/cars/gtt_classified_car.svg')))}'; if(this.parentElement) this.parentElement.classList.add('is-img-loaded');">
-            ${showVideoBtn ? `
-              <button type="button" class="car-card-play-fab" onclick="event.stopPropagation(); openCarVideo('${escapeJS(car.id)}')" aria-label="${currentLang === 'ru' ? 'Видео заезда' : 'Race Video'}" title="${currentLang === 'ru' ? 'Видео заезда' : 'Race Video'}">▶</button>
-            ` : ''}
           </div>
           <div class="car-card-info">
             <div class="car-card-head-line">
               <h3 class="car-model-title">${escapeHtml(name)}</h3>
               <span class="car-card-arrow" aria-hidden="true">↗</span>
             </div>
-            ${car.quarterMile || car.topSpeed ? `
             <div class="car-specs-row">
-              ${car.quarterMile ? `
               <div class="spec-cell">
                 <span class="spec-lbl">${i18n[currentLang].spec_402}</span>
-                <span class="spec-val">${formatSpecVal(car.quarterMile, currentLang, 'quarterMile', true)}</span>
+                <span class="spec-val">${car.quarterMile ? formatSpecVal(car.quarterMile, currentLang, 'quarterMile', true) : '—'}</span>
               </div>
-              ` : ''}
-              ${car.topSpeed ? `
               <div class="spec-cell">
                 <span class="spec-lbl">${currentLang === 'ru' ? 'Скорость' : 'Speed'}</span>
-                <span class="spec-val">${formatSpecVal(car.topSpeed, currentLang, 'topSpeed', true)}</span>
+                <span class="spec-val">${car.topSpeed ? formatSpecVal(car.topSpeed, currentLang, 'topSpeed', true) : '—'}</span>
               </div>
-              ` : ''}
             </div>
-            ` : ''}
           </div>
         </div>
         `;
       }).join('');
+      window.updateGarageSliderStatus(displayList.length);
       requestAnimationFrame(refreshAllCarCardFraming);
       observeCarSpecCounters();
       // Synchronously reveal any images already cached by browser
@@ -5353,13 +5573,14 @@ function initModal() {
 window.openCarModal = function(carId) {
   const car = gttProjects.find(c => c.id === carId);
   if (!car) return;
+  window.__currentOpenCarId = carId;
 
   const modalBody = document.getElementById('modalBody');
   const modal = document.getElementById('carModal');
 
   const name = (typeof car.name === 'object') ? (car.name[currentLang] || car.name.ru) : car.name;
   const desc = (typeof car.desc === 'object') ? (car.desc[currentLang] || car.desc.ru) : car.desc;
-  const badge = (typeof car.badge === 'object') ? (car.badge[currentLang] || car.badge.ru) : car.badge;
+  const objPos = car.objectPosition || car.object_position || 'center center';
 
   const specRows = Object.entries(car.specs || {});
   modalBody.innerHTML = `
@@ -5372,7 +5593,7 @@ window.openCarModal = function(carId) {
     <div class="carmodal-hero-stage">
       <div class="carmodal-glow"></div>
       <button type="button" class="carmodal-photo-button" onclick="const photo = this.querySelector('img'); openGalleryLightbox(photo.currentSrc || photo.src, photo.alt, true);" aria-label="${currentLang === 'ru' ? 'Открыть фото на весь экран' : 'View full-size photo'}">
-        <img src="${escapeHtml(withLocalAssetVersion(convertGoogleDriveUrl(car.img)))}" alt="${escapeHtml(name)}" class="carmodal-hero-img" onerror="this.onerror=null; this.src='${escapeJS(withLocalAssetVersion(convertGoogleDriveUrl(car.fallbackImg || 'assets/cars/gtt_classified_car.svg')))}';">
+        <img src="${escapeHtml(withLocalAssetVersion(convertGoogleDriveUrl(car.img)))}" alt="${escapeHtml(name)}" class="carmodal-hero-img" style="object-position: ${escapeHtml(objPos)};" onerror="this.onerror=null; this.src='${escapeJS(withLocalAssetVersion(convertGoogleDriveUrl(car.fallbackImg || 'assets/cars/gtt_classified_car.svg')))}';">
         <span class="carmodal-photo-label">${currentLang === 'ru' ? 'На весь экран' : 'Full screen'}</span>
       </button>
     </div>
@@ -5447,15 +5668,16 @@ window.openCarVideo = async function(carId) {
   const car = gttProjects.find(c => c.id === carId);
   if (!car) return;
   const name = (typeof car.name === 'object') ? (car.name[currentLang] || car.name.ru) : car.name;
+  const vidTitle = currentLang === 'en' ? name : (car.videoTitle || car.video_title || name);
   
   if (car.youtubeId) {
-    window.openYouTubePlayer(car.youtubeId, car.videoStart, car.videoEnd, car.videoTitle || name);
+    window.openYouTubePlayer(car.youtubeId, car.videoStart, car.videoEnd, vidTitle);
   } else if (car.videoSrc || car.video_src) {
     let finalSrc = car.videoSrc || car.video_src;
     if (typeof GTTMediaDB !== 'undefined') {
       finalSrc = await GTTMediaDB.resolveMediaUrl(finalSrc);
     }
-    window.openVideoPlayer(finalSrc, car.videoTitle || car.video_title || name);
+    window.openVideoPlayer(finalSrc, vidTitle);
   }
 };
 
@@ -5493,13 +5715,15 @@ window.openVideoPlayer = async function(videoSrc, title) {
   if (typeof GTTMediaDB !== 'undefined') {
     resolvedSrc = await GTTMediaDB.resolveMediaUrl(videoSrc);
   }
+  const isEn = currentLang === 'en';
+  const fsLabel = isEn ? 'Fullscreen' : 'Во весь экран';
 
   container.innerHTML = `
     <div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #000; min-height: 200px;">
       ${title ? `<div class="video-overlay-title">${title}</div>` : ''}
       
       <!-- Fullscreen Toggle Button -->
-      <button class="video-fullscreen-btn" onclick="togglePlayerFullscreen()" title="Во весь экран" aria-label="Во весь экран">
+      <button class="video-fullscreen-btn" onclick="togglePlayerFullscreen()" title="${fsLabel}" aria-label="${fsLabel}">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
         </svg>
@@ -5507,19 +5731,19 @@ window.openVideoPlayer = async function(videoSrc, title) {
 
       <div id="videoSpinner" style="position: absolute; z-index: 1; color: var(--gtt-orange); font-family: var(--font-mono); font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 12px; pointer-events: none;">
         <span style="display: inline-block; width: 24px; height: 24px; border: 2.5px solid rgba(255,100,37,0.3); border-top-color: var(--gtt-orange); border-radius: 50%; animation: spin 0.8s linear infinite;"></span>
-        <span>Загрузка боевого заезда...</span>
+        <span>${isEn ? 'Loading race footage...' : 'Загрузка боевого заезда...'}</span>
       </div>
 
       <div id="videoErrorFallback" style="display: none; position: absolute; inset: 0; z-index: 5; background: #0a0d14; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px;">
-        <div style="font-family: var(--font-display); font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 6px;">Видео заезда недоступно на удаленном сервере</div>
+        <div style="font-family: var(--font-display); font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 6px;">${isEn ? 'Race footage unavailable on remote host' : 'Видео заезда недоступно на удаленном сервере'}</div>
         <p style="font-size: 12px; color: var(--text-muted); max-width: 380px; line-height: 1.5; margin-bottom: 16px;">
-          Файл не найден на сервере GitHub. Включите официальное видео ателье:
+          ${isEn ? 'Media file not found on remote host. Play official atelier launch:' : 'Файл не найден на сервере GitHub. Включите официальное видео ателье:'}
         </p>
-        <button class="btn-primary" style="padding: 9px 20px; font-size: 12px; cursor: pointer;" onclick="window.openVideoShowreel()">Смотреть боевой лаунч R8 V10 TT</button>
+        <button class="btn-primary" style="padding: 9px 20px; font-size: 12px; cursor: pointer;" onclick="window.openVideoShowreel()">${isEn ? 'Watch R8 V10 TT Launch' : 'Смотреть боевой лаунч R8 V10 TT'}</button>
       </div>
 
       <video id="activeModalVideo" src="${resolvedSrc}" controls playsinline webkit-playsinline preload="auto" style="position: relative; z-index: 2; width: 100%; height: 100%; object-fit: contain; background: #000;">
-        Ваш браузер не поддерживает видео.
+        ${isEn ? 'Your browser does not support video.' : 'Ваш браузер не поддерживает видео.'}
       </video>
     </div>
   `;
@@ -6050,12 +6274,13 @@ function wrapGalleryOffset() {
   }
 }
 
+let galleryCoastRafId = null;
+
 function initGalleryMarqueeInteractions() {
   const wrapper = document.querySelector('.marquee-stream-wrapper');
   const track = document.getElementById('marqueeTrackMain');
   if (!wrapper || !track) return;
 
-  // Ensure native wrapper scrollLeft remains 0 forever to prevent runaway displacement
   wrapper.scrollLeft = 0;
 
   // Clean old clones if re-initializing
@@ -6065,30 +6290,29 @@ function initGalleryMarqueeInteractions() {
   const totalCards = originalCards.length;
   if (!totalCards) return;
 
-  // Duplicate cards for seamless 100% loop
   originalCards.forEach(card => {
     const clone = card.cloneNode(true);
     clone.classList.add('is-clone');
     track.appendChild(clone);
   });
 
-  // Calculate halfWidth
   function updateHalfWidth() {
     galleryHalfWidth = track.scrollWidth / 2;
   }
   updateHalfWidth();
 
-  // Reset transform to 0
   galleryOffset = 0;
   track.style.transform = 'translate3d(0, 0, 0)';
 
-  // Cancel any existing animation frame
   if (galleryRafId) {
     cancelAnimationFrame(galleryRafId);
     galleryRafId = null;
   }
+  if (galleryCoastRafId) {
+    cancelAnimationFrame(galleryCoastRafId);
+    galleryCoastRafId = null;
+  }
 
-  // Animation Loop (Continuous 60fps glide with strict mathematical bounds)
   function tick() {
     if (!galleryIsPaused && !galleryIsDragging && galleryHalfWidth > 0) {
       galleryOffset -= GALLERY_TICKER_SPEED;
@@ -6099,13 +6323,19 @@ function initGalleryMarqueeInteractions() {
   }
   galleryRafId = requestAnimationFrame(tick);
 
-  // Recalculate width on resize or image loads
-  window.addEventListener('resize', updateHalfWidth);
   track.querySelectorAll('img').forEach(img => {
     if (!img.complete) {
       img.addEventListener('load', updateHalfWidth, { once: true });
     }
   });
+
+  // Prevent duplicate event listeners when renderGalleryTrack re-runs on API sync
+  if (wrapper.dataset.marqueeBound === '1') {
+    return;
+  }
+  wrapper.dataset.marqueeBound = '1';
+
+  window.addEventListener('resize', updateHalfWidth, { passive: true });
 
   function scheduleResume(delay = 1800) {
     clearTimeout(galleryResumeTimer);
@@ -6114,30 +6344,26 @@ function initGalleryMarqueeInteractions() {
     }, delay);
   }
 
-  // Prevent browser native image ghost dragging
   wrapper.addEventListener('dragstart', (e) => {
     e.preventDefault();
     return false;
   });
 
-  // Trackpad horizontal swipe & mouse wheel support
   wrapper.addEventListener('wheel', (e) => {
     const absX = Math.abs(e.deltaX);
     const absY = Math.abs(e.deltaY);
 
-    // Trackpad horizontal scroll (two-finger swipe) OR Shift + mouse wheel
     if (absX > 0 || (e.shiftKey && absY > 0)) {
       if (e.cancelable) e.preventDefault();
       galleryIsPaused = true;
       const delta = (absX > 0) ? e.deltaX : e.deltaY;
-      galleryOffset -= delta * 1.15;
+      galleryOffset -= delta * 0.72;
       wrapGalleryOffset();
       track.style.transform = `translate3d(${galleryOffset}px, 0, 0)`;
-      scheduleResume(1400);
+      scheduleResume(1500);
     }
   }, { passive: false });
 
-  // Modern Pointer Events for Mouse & Touch drag
   let isPointerDown = false;
   let activePointerId = null;
   let lastPointerX = 0;
@@ -6145,7 +6371,12 @@ function initGalleryMarqueeInteractions() {
 
   wrapper.addEventListener('pointerdown', (e) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (galleryCoastRafId) {
+      cancelAnimationFrame(galleryCoastRafId);
+      galleryCoastRafId = null;
+    }
     isPointerDown = true;
+    galleryIsDragging = true;
     galleryHasMoved = false;
     galleryStartX = e.clientX;
     lastPointerX = e.clientX;
@@ -6169,9 +6400,11 @@ function initGalleryMarqueeInteractions() {
 
     if (galleryHasMoved) {
       if (e.cancelable) e.preventDefault();
-      pointerVelocity = e.clientX - lastPointerX;
+      const rawDelta = e.clientX - lastPointerX;
+      // Exponential smoothing + gentle touch damping prevents micro-flick overshoots
+      pointerVelocity = pointerVelocity * 0.45 + rawDelta * 0.55;
       lastPointerX = e.clientX;
-      galleryOffset = galleryDragStartOffset + dx;
+      galleryOffset = galleryDragStartOffset + dx * 0.85;
       wrapGalleryOffset();
       track.style.transform = `translate3d(${galleryOffset}px, 0, 0)`;
     }
@@ -6181,6 +6414,7 @@ function initGalleryMarqueeInteractions() {
     if (!isPointerDown) return;
     if (activePointerId !== null && e.pointerId !== activePointerId) return;
     isPointerDown = false;
+    galleryIsDragging = false;
     activePointerId = null;
     wrapper.classList.remove('is-dragging');
 
@@ -6191,36 +6425,36 @@ function initGalleryMarqueeInteractions() {
     } catch (_) {}
 
     if (galleryHasMoved) {
-      // Smooth inertia coasting if flicked
-      if (Math.abs(pointerVelocity) > 2) {
-        let momentum = pointerVelocity * 7;
+      const clampedVel = Math.max(-22, Math.min(22, pointerVelocity));
+      if (Math.abs(clampedVel) > 1.8) {
+        let momentum = clampedVel * 1.55;
         function coast() {
-          if (Math.abs(momentum) < 0.3) {
-            scheduleResume(1400);
+          if (Math.abs(momentum) < 0.35) {
+            galleryCoastRafId = null;
+            scheduleResume(1500);
             return;
           }
           galleryOffset += momentum;
-          momentum *= 0.91;
+          momentum *= 0.86;
           wrapGalleryOffset();
           track.style.transform = `translate3d(${galleryOffset}px, 0, 0)`;
-          requestAnimationFrame(coast);
+          galleryCoastRafId = requestAnimationFrame(coast);
         }
-        requestAnimationFrame(coast);
+        galleryCoastRafId = requestAnimationFrame(coast);
       } else {
-        scheduleResume(1400);
+        scheduleResume(1500);
       }
       setTimeout(() => {
         galleryHasMoved = false;
       }, 150);
     } else {
-      scheduleResume(1400);
+      scheduleResume(1500);
     }
   }
 
   wrapper.addEventListener('pointerup', onPointerEnd);
   wrapper.addEventListener('pointercancel', onPointerEnd);
 
-  // Reliable click delegation for all gallery cards (both originals and clones)
   wrapper.addEventListener('click', (e) => {
     if (galleryHasMoved) {
       e.preventDefault();
@@ -6590,6 +6824,8 @@ function initBackToTopButton() {
    DYNAMIC TELEMETRY ACCELERATION & ODOMETER COUNTERS
    ========================================================================== */
 const HERO_TELEMETRY_KEY = 'gtt_hero_telemetry_custom';
+const SITE_CONFIG_KEY = 'gtt_site_config_custom';
+let cachedSiteConfig = null;
 
 function applyCustomHeroTelemetry() {
   let custom = null;
@@ -6603,9 +6839,27 @@ function applyCustomHeroTelemetry() {
   const bar = document.querySelector('.hero-telemetry-bar');
   if (!bar) return;
 
-  const items = [custom.item1, custom.item2, custom.item3];
-  const itemEls = bar.querySelectorAll('.telemetry-item');
+  const isEn = (typeof currentLang !== 'undefined' && currentLang === 'en');
 
+  // Support both new 2-metric {item1, item2} and legacy {val1, lbl1, val2, lbl2, val3, lbl3}
+  let items = [];
+  if (custom.item1 || custom.item2) {
+    items = [custom.item1, custom.item2].filter(Boolean);
+  } else if (custom.val2 || custom.val3) {
+    const parseLegacy = (valStr, lbl) => {
+      const s = String(valStr || '').trim();
+      const m = s.match(/^([\d.,+\s]+)\s*(.*)$/);
+      return {
+        val: m ? m[1].trim() : s,
+        unit: m ? m[2].trim() : '',
+        label: lbl || ''
+      };
+    };
+    if (custom.val2) items.push(parseLegacy(custom.val2, custom.lbl2));
+    if (custom.val3) items.push(parseLegacy(custom.val3, custom.lbl3));
+  }
+
+  const itemEls = bar.querySelectorAll('.telemetry-item');
   itemEls.forEach((itemEl, idx) => {
     const data = items[idx];
     if (!data) return;
@@ -6620,45 +6874,249 @@ function applyCustomHeroTelemetry() {
       decimals = parts[1].replace(/[^\d]/g, '').length;
     }
     const suffix = rawVal.includes('+') ? '+' : '';
-    const cleanNum = parseFloat(rawVal.replace(/[^\d.]/g, '')) || 0;
+    const cleanNum = parseFloat(rawVal.replace(/[^\d.,]/g, '').replace(/,/g, '')) || 0;
+    const unitText = isEn ? (data.unit_en || data.unit || '') : (data.unit || '');
+    const labelText = isEn ? (data.label_en || data.label || '') : (data.label || '');
 
     if (valEl) {
-      valEl.innerHTML = `<span class="counter-val" data-target="${cleanNum}" data-decimals="${decimals}" data-suffix="${suffix}">${rawVal}</span> <span class="unit">${data.unit || ''}</span>`;
+      valEl.innerHTML = `<span class="counter-val" data-target="${cleanNum}" data-decimals="${decimals}" data-suffix="${escapeHtml(suffix)}">${escapeHtml(rawVal)}</span> <span class="unit">${escapeHtml(unitText)}</span>`;
     }
 
     if (lblEl) {
-      lblEl.textContent = data.label || '';
+      lblEl.textContent = labelText;
       lblEl.removeAttribute('data-i18n');
     }
   });
 }
 
+function applySiteConfig(overrideCfg) {
+  let cfg = overrideCfg || cachedSiteConfig;
+  if (!cfg) {
+    try {
+      const raw = localStorage.getItem(SITE_CONFIG_KEY);
+      if (raw) cfg = JSON.parse(raw);
+    } catch (e) {}
+  }
+  if (!cfg || typeof cfg !== 'object') return;
+  cachedSiteConfig = cfg;
+
+  const isEn = (typeof currentLang !== 'undefined' && currentLang === 'en');
+
+  // 1. Hero & Hangar
+  if (cfg.hero && typeof cfg.hero === 'object') {
+    const h = cfg.hero;
+    const titleEl = document.querySelector('.hero-title');
+    if (titleEl) {
+      const t = isEn ? h.title_en : h.title_ru;
+      if (t) {
+        titleEl.innerHTML = t;
+        if (typeof prepareHeroTitleWords === 'function') prepareHeroTitleWords();
+      }
+    }
+    const descEl = document.querySelector('.hero-description');
+    if (descEl) {
+      const d = isEn ? h.desc_en : h.desc_ru;
+      if (d) descEl.textContent = d;
+    }
+    const heroVideo = document.getElementById('heroVideoBg');
+    if (heroVideo && h.video_src) {
+      const firstSource = heroVideo.querySelector('source');
+      const currentSrc = (firstSource ? firstSource.getAttribute('src') : heroVideo.getAttribute('src')) || '';
+      if (currentSrc !== h.video_src) {
+        if (firstSource) firstSource.setAttribute('src', h.video_src);
+        else heroVideo.setAttribute('src', h.video_src);
+        try {
+          heroVideo.load();
+          if (heroVideo.muted) heroVideo.play().catch(() => {});
+        } catch (e) {}
+      }
+    }
+    if (heroVideo && h.poster_src) {
+      heroVideo.setAttribute('poster', h.poster_src);
+    }
+    if (h.hangar_bg_mode && typeof setHangarBgMode === 'function') {
+      const garageEl = document.getElementById('garage');
+      if (garageEl && !garageEl.dataset.userChangedBg) {
+        setHangarBgMode(h.hangar_bg_mode);
+      }
+    }
+  }
+
+  // 2. Founder & Team Section
+  if (cfg.founder && typeof cfg.founder === 'object') {
+    const f = cfg.founder;
+    const fTitle = document.querySelector('#founder .founder-title');
+    if (fTitle) {
+      const val = isEn ? f.name_en : f.name_ru;
+      if (val) fTitle.textContent = val;
+    }
+    const fTagline = document.querySelector('#founder .founder-floating-card .tagline');
+    if (fTagline) {
+      const val = isEn ? f.tagline_en : f.tagline_ru;
+      if (val) fTagline.textContent = val;
+    }
+    const fHandle = document.querySelector('#founder .founder-floating-card .ig-handle');
+    if (fHandle && f.handle) {
+      const svg = fHandle.querySelector('svg');
+      fHandle.textContent = '';
+      if (svg) fHandle.appendChild(svg);
+      fHandle.appendChild(document.createTextNode(' ' + f.handle));
+    }
+    const fBio = document.querySelector('#founder .founder-bio-text');
+    if (fBio) {
+      const val = isEn ? f.bio_en : f.bio_ru;
+      if (val) fBio.textContent = val;
+    }
+    const statItems = document.querySelectorAll('#founder .founder-stat-item');
+    if (statItems.length >= 3) {
+      const statsData = [
+        { num: f.stat1_num, desc: isEn ? f.stat1_en : f.stat1_ru },
+        { num: f.stat2_num, desc: isEn ? f.stat2_en : f.stat2_ru },
+        { num: f.stat3_num, desc: isEn ? f.stat3_en : f.stat3_ru }
+      ];
+      statsData.forEach((sd, i) => {
+        if (sd.num) {
+          const numEl = statItems[i].querySelector('.num');
+          if (numEl) numEl.textContent = sd.num;
+        }
+        if (sd.desc) {
+          const descEl = statItems[i].querySelector('.desc');
+          if (descEl) descEl.textContent = sd.desc;
+        }
+      });
+    }
+    if (Array.isArray(f.milestones) && f.milestones.length) {
+      const pills = document.querySelectorAll('#founder .achieve-pill');
+      f.milestones.forEach((m, i) => {
+        if (!pills[i] || !m) return;
+        const st = pills[i].querySelector('strong');
+        const sp = pills[i].querySelector('.achieve-details span');
+        if (st && (isEn ? m.title_en : m.title_ru)) st.textContent = isEn ? m.title_en : m.title_ru;
+        if (sp && (isEn ? m.desc_en : m.desc_ru)) sp.textContent = isEn ? m.desc_en : m.desc_ru;
+      });
+    }
+    if (Array.isArray(f.photos) && f.photos.length && typeof founderPhotos !== 'undefined') {
+      f.photos.forEach((ph, i) => {
+        if (!ph || !ph.src) return;
+        if (founderPhotos[i]) {
+          founderPhotos[i].src = ph.src;
+          founderPhotos[i].caption = {
+            ru: ph.caption_ru || founderPhotos[i].caption?.ru || '',
+            en: ph.caption_en || ph.caption_ru || founderPhotos[i].caption?.en || ''
+          };
+        }
+      });
+      if (typeof updateFounderPhoto === 'function') updateFounderPhoto();
+    }
+  }
+
+  // 3. Contact & Map Section
+  if (cfg.contact && typeof cfg.contact === 'object') {
+    const c = cfg.contact;
+    const hEl = document.querySelector('#contact .gtt-contact-heading');
+    if (hEl && (isEn ? c.title_en : c.title_ru)) hEl.textContent = isEn ? c.title_en : c.title_ru;
+
+    const phoneEl = document.querySelector('#contact .gtt-contact-phone');
+    if (phoneEl && c.phone) {
+      phoneEl.textContent = c.phone;
+      phoneEl.setAttribute('href', 'tel:' + c.phone.replace(/[^+\d]/g, ''));
+    }
+    const emailEl = document.querySelector('#contact .gtt-contact-sublink[href^="mailto:"]');
+    if (emailEl && c.email) {
+      emailEl.textContent = c.email;
+      emailEl.setAttribute('href', 'mailto:' + c.email);
+    }
+    const addrEl = document.querySelector('#contact [data-i18n="contact_center_addr"]');
+    if (addrEl && (isEn ? c.address_en : c.address_ru)) addrEl.textContent = isEn ? c.address_en : c.address_ru;
+
+    const hoursEl = document.querySelector('#contact [data-i18n="contact_spec_hours_val"]');
+    if (hoursEl && (isEn ? c.hours_en : c.hours_ru)) hoursEl.textContent = isEn ? c.hours_en : c.hours_ru;
+
+    if (c.telegram_url) {
+      document.querySelectorAll('a[href*="t.me/"]').forEach(a => a.setAttribute('href', c.telegram_url));
+    }
+    if (c.vk_url) {
+      document.querySelectorAll('a[href*="vk.ru/"], a[href*="vk.com/"]').forEach(a => a.setAttribute('href', c.vk_url));
+    }
+    if (c.youtube_url) {
+      document.querySelectorAll('a[href*="youtube.com/@"]').forEach(a => a.setAttribute('href', c.youtube_url));
+    }
+
+    const mapFrame = document.getElementById('gttYandexMapFrame');
+    if (mapFrame && c.map_lat && c.map_lon) {
+      const mode = c.map_default_mode || mapFrame.getAttribute('data-current-mode') || 'dark';
+      const zoom = c.map_zoom || '16';
+      const lParam = (mode === 'sat') ? 'sat' : (mode === 'hybrid' ? 'sat,skl' : 'map');
+      const themeParam = (mode === 'dark') ? '&theme=dark' : '';
+      const newUrl = `https://yandex.ru/map-widget/v1/?ll=${encodeURIComponent(c.map_lon)}%2C${encodeURIComponent(c.map_lat)}&z=${encodeURIComponent(zoom)}&pt=${encodeURIComponent(c.map_lon)}%2C${encodeURIComponent(c.map_lat)},pm2orgm&l=${lParam}${themeParam}`;
+      if (mapFrame.getAttribute('src') !== newUrl) {
+        mapFrame.setAttribute('src', newUrl);
+        mapFrame.setAttribute('data-current-mode', mode);
+      }
+    }
+  }
+}
+
+async function syncSiteConfigFromAPI() {
+  try {
+    const raw = localStorage.getItem(SITE_CONFIG_KEY);
+    if (raw) applySiteConfig(JSON.parse(raw));
+  } catch (e) {}
+
+  let resData = null;
+  if (!isStaticHost()) {
+    try {
+      const res = await fetch('/api/settings/site_config');
+      if (res.ok) {
+        const json = await res.json();
+        if (json && json.value) {
+          resData = typeof json.value === 'string' ? JSON.parse(json.value) : json.value;
+        }
+      }
+    } catch (e) {}
+  }
+
+  if (!resData) {
+    try {
+      const res = await fetch('data/site_config.json?v=' + Date.now());
+      if (res.ok) resData = await res.json();
+    } catch (e) {}
+  }
+
+  if (resData && typeof resData === 'object') {
+    try { localStorage.setItem(SITE_CONFIG_KEY, JSON.stringify(resData)); } catch (e) {}
+    applySiteConfig(resData);
+  }
+}
+
 function initTelemetryCounters() {
   applyCustomHeroTelemetry();
 
-  // Background server fetch to sync custom hero telemetry
+  // Background server/static fetch to sync custom hero telemetry
   try {
     const fetchHero = async () => {
-      let resData = null;
-      let isLiveBackend = false;
-      try {
-        const res = await fetch('/api/settings/hero_telemetry');
-        if (res.ok) {
-          resData = await res.json();
-          isLiveBackend = true;
-        }
-      } catch (e) {}
-
-      const hasLocalHero = !!localStorage.getItem(HERO_TELEMETRY_KEY);
-      if ((!resData || !resData.value) && !hasLocalHero) {
+      let parsedHero = null;
+      if (!isStaticHost()) {
         try {
-          const res = await fetch('data/hero_telemetry.json');
-          if (res.ok) resData = await res.json();
+          const res = await fetch('/api/settings/hero_telemetry');
+          if (res.ok) {
+            const resData = await res.json();
+            if (resData && resData.value) {
+              parsedHero = typeof resData.value === 'string' ? JSON.parse(resData.value) : resData.value;
+            }
+          }
         } catch (e) {}
       }
 
-      if (resData && resData.value && (isLiveBackend || !hasLocalHero)) {
-        localStorage.setItem(HERO_TELEMETRY_KEY, resData.value);
+      if (!parsedHero) {
+        try {
+          const res = await fetch('data/hero_telemetry.json?v=' + Date.now());
+          if (res.ok) parsedHero = await res.json();
+        } catch (e) {}
+      }
+
+      if (parsedHero && typeof parsedHero === 'object') {
+        try { localStorage.setItem(HERO_TELEMETRY_KEY, JSON.stringify(parsedHero)); } catch (e) {}
         applyCustomHeroTelemetry();
       }
     };
@@ -6813,17 +7271,19 @@ function initTelemetryCounters() {
 
     localStorage.setItem(TRAFFIC_KEY, JSON.stringify(stats));
 
-    // Async record to SQLite database engine
-    fetch('/api/traffic/visit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        device: device,
-        source: source,
-        page: window.location.pathname.split('/').pop() || 'index.html',
-        isNewSession: isNewSession
-      })
-    }).catch(() => {});
+    // Async record to SQLite database engine only when live backend exists
+    if (!isStaticHost()) {
+      fetch('/api/traffic/visit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          device: device,
+          source: source,
+          page: window.location.pathname.split('/').pop() || 'index.html',
+          isNewSession: isNewSession
+        })
+      }).catch(() => {});
+    }
   } catch (err) {
     console.warn('Traffic tracking skipped', err);
   }
@@ -7264,14 +7724,25 @@ window.setGttMapMode = function(mode) {
   window.refreshGttScrollLetters = function () {
     setupLetterTargets();
     computeScrollTargets();
+    wakeLetterLoop();
   };
 
   let progressBar = null;
   let heroContent = null;
   let achievePills = [];
+  let stableVh = window.innerHeight || 900;
+  let lastKnownWidth = window.innerWidth || 0;
+  let scrollTickScheduled = false;
+  let letterLoopRafId = null;
+
+  function wakeLetterLoop() {
+    if (prefersReducedMotion || letterLoopRafId !== null) return;
+    letterLoopRafId = requestAnimationFrame(animateLetterLoop);
+  }
 
   function computeScrollTargets() {
-    const vh = window.innerHeight || 900;
+    scrollTickScheduled = false;
+    const vh = stableVh || window.innerHeight || 900;
     const scrollY = window.scrollY || window.pageYOffset || 0;
 
     if (progressBar) {
@@ -7283,15 +7754,25 @@ window.setGttMapMode = function(mode) {
     if (heroContent && !prefersReducedMotion) {
       const heroRatio = Math.min(1, Math.max(0, scrollY / (vh * 0.85)));
       heroContent.style.transform =
-        'translate3d(0, ' + (heroRatio * 42).toFixed(1) + 'px, 0) scale(' + (1 - heroRatio * 0.045).toFixed(4) + ')';
-      heroContent.style.opacity = Math.max(0, 1 - heroRatio * 1.15).toFixed(3);
+        'translate3d(0, ' + (heroRatio * 32).toFixed(1) + 'px, 0)';
+      heroContent.style.opacity = Math.max(0, 1 - heroRatio * 1.12).toFixed(3);
     }
 
+    let needsWake = false;
     for (let i = 0; i < letterTargets.length; i++) {
       const item = letterTargets[i];
       const rect = item.el.getBoundingClientRect();
       const raw = (vh * 0.92 - rect.top) / (vh * 0.48);
-      item.target = Math.min(1, Math.max(0, raw));
+      const nextTarget = Math.min(1, Math.max(0, raw));
+      if (Math.abs(nextTarget - item.target) > 0.001) {
+        item.target = nextTarget;
+      }
+      if (Math.abs(item.target - item.current) > 0.0015) {
+        needsWake = true;
+      }
+    }
+    if (needsWake) {
+      wakeLetterLoop();
     }
 
     if (achievePills.length) {
@@ -7313,27 +7794,40 @@ window.setGttMapMode = function(mode) {
     }
   }
 
+  function scheduleScrollTargets() {
+    if (scrollTickScheduled) return;
+    scrollTickScheduled = true;
+    requestAnimationFrame(computeScrollTargets);
+  }
+
   function animateLetterLoop() {
+    letterLoopRafId = null;
     let anyMoving = false;
     for (let i = 0; i < letterTargets.length; i++) {
       const item = letterTargets[i];
       const diff = item.target - item.current;
+      let changed = false;
       if (Math.abs(diff) > 0.0015) {
-        item.current += diff * 0.085;
+        item.current += diff * 0.12;
         anyMoving = true;
+        changed = true;
       } else if (item.current !== item.target) {
         item.current = item.target;
+        changed = true;
       }
 
-      const n = item.chars.length;
-      const spread = Math.min(6, Math.max(3, n * 0.22));
-      for (let c = 0; c < n; c++) {
-        const cp = Math.min(1, Math.max(0, (item.current * (n + spread) - c) / spread));
-        item.chars[c].style.setProperty('--char-p', cp.toFixed(3));
+      if (changed || item.lastApplied === undefined) {
+        item.lastApplied = item.current;
+        const n = item.chars.length;
+        const spread = Math.min(6, Math.max(3, n * 0.22));
+        for (let c = 0; c < n; c++) {
+          const cp = Math.min(1, Math.max(0, (item.current * (n + spread) - c) / spread));
+          item.chars[c].style.setProperty('--char-p', cp.toFixed(3));
+        }
       }
     }
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(animateLetterLoop);
+    if (!prefersReducedMotion && anyMoving) {
+      letterLoopRafId = requestAnimationFrame(animateLetterLoop);
     }
     return anyMoving;
   }
@@ -7390,18 +7884,25 @@ window.setGttMapMode = function(mode) {
     progressBar = document.getElementById('gttScrollProgress');
     heroContent = document.querySelector('#hero .hero-content');
     achievePills = Array.from(document.querySelectorAll('.achieve-pill'));
+    stableVh = window.innerHeight || 900;
+    lastKnownWidth = window.innerWidth || 0;
 
     setupSectionReveals();
     setupLetterTargets();
     setupCursorSpotlight();
 
-    window.addEventListener('scroll', computeScrollTargets, { passive: true });
-    window.addEventListener('resize', computeScrollTargets, { passive: true });
+    window.addEventListener('scroll', scheduleScrollTargets, { passive: true });
+    window.addEventListener('resize', () => {
+      const w = window.innerWidth || 0;
+      // Ignore height-only iOS Safari address bar expand/collapse during scroll
+      if (Math.abs(w - lastKnownWidth) >= 2) {
+        lastKnownWidth = w;
+        stableVh = window.innerHeight || 900;
+        scheduleScrollTargets();
+      }
+    }, { passive: true });
     computeScrollTargets();
-
-    if (!prefersReducedMotion) {
-      requestAnimationFrame(animateLetterLoop);
-    }
+    wakeLetterLoop();
   }
 
   if (document.readyState === 'loading') {

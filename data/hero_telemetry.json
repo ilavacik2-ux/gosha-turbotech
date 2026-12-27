@@ -1,8 +1,16 @@
 {
-  "val1": "7.810 сек",
-  "lbl1": "1/4 мили (Nissan GT-R Moses)",
-  "val2": "353 км/ч",
-  "lbl2": "Рекорд Европы (1/2 мили)",
-  "val3": "3,000+ л.с.",
-  "lbl3": "Предельная отдача автомобиля"
+  "item1": {
+    "val": "353",
+    "unit": "км/ч",
+    "label": "Рекорд Европы (1/2 мили)",
+    "unit_en": "km/h",
+    "label_en": "European Record (1/2 Mile)"
+  },
+  "item2": {
+    "val": "3,000+",
+    "unit": "л.с.",
+    "label": "Предельная отдача автомобиля",
+    "unit_en": "HP",
+    "label_en": "Maximum Output (Supercar)"
+  }
 }

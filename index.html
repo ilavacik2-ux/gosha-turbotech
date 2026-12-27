@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Manrope:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=20261209_v7">
-  <link rel="stylesheet" href="css/refive-theme.css?v=20261222_v54">
+  <link rel="stylesheet" href="css/refive-theme.css?v=20261227_v1">
   <style>
     html, body { background-color: #070709 !important; color: #fff; margin: 0; }
  #preloader { position: fixed; inset: 0; z-index: 999999; background: #070709; display: flex; align-items: center; justify-content: center; transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.5s ease; }
@@ -111,32 +111,48 @@
     <div class="mobile-drawer-content">
       <div class="mobile-drawer-header">
         <a href="#" class="brand-logo" onclick="toggleMobileNav(false)" aria-label="GoshaTurboTech">
-          <img src="assets/photos/gtt_logo_2025_compact.svg" alt="GoshaTurboTech" class="brand-mark" width="141" height="50">
+          <img src="assets/photos/gtt_logo_2025_compact.svg" alt="GoshaTurboTech" class="brand-mark" width="132" height="46">
         </a>
-        <button class="mobile-drawer-close" onclick="toggleMobileNav(false)" aria-label="Закрыть меню">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
+        <div class="mobile-drawer-head-actions">
+          <div class="mobile-drawer-lang">
+            <button type="button" class="lang-btn active" id="mobileLangRu" onclick="setLanguage('ru')">RU</button>
+            <span class="lang-divider">/</span>
+            <button type="button" class="lang-btn" id="mobileLangEn" onclick="setLanguage('en')">EN</button>
+          </div>
+          <button class="mobile-drawer-close" onclick="toggleMobileNav(false)" aria-label="Закрыть меню">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
       </div>
 
       <nav class="mobile-nav-list">
-        <a href="#garage" class="mobile-nav-link" onclick="toggleMobileNav(false)" data-i18n="nav_garage">Гараж проектов</a>
-        <a href="#founder" class="mobile-nav-link" onclick="toggleMobileNav(false)" data-i18n="nav_founder">О Гоше</a>
-        <a href="#records" class="mobile-nav-link" onclick="toggleMobileNav(false)" data-i18n="nav_records">Рекорды RDRC</a>
-        <a href="#team" class="mobile-nav-link" onclick="toggleMobileNav(false)" data-i18n="nav_team">Команда GTT</a>
-        <a href="#moto" class="mobile-nav-link" onclick="toggleMobileNav(false)" data-i18n="nav_moto">Moto Division</a>
-        <a href="#gallery" class="mobile-nav-link" onclick="toggleMobileNav(false)" data-i18n="nav_gallery">Жизнь ателье</a>
-        <a href="#partners" class="mobile-nav-link" onclick="toggleMobileNav(false)" data-i18n="nav_partners">Партнеры</a>
-        <a href="#contact" class="mobile-nav-link" onclick="toggleMobileNav(false)" data-i18n="nav_contact">Связь</a>
+        <a href="#garage" class="mobile-nav-link" onclick="toggleMobileNav(false)"><span data-i18n="nav_garage">Гараж проектов</span><span class="mobile-nav-arrow" aria-hidden="true">›</span></a>
+        <a href="#founder" class="mobile-nav-link" onclick="toggleMobileNav(false)"><span data-i18n="nav_founder">О Гоше</span><span class="mobile-nav-arrow" aria-hidden="true">›</span></a>
+        <a href="#records" class="mobile-nav-link" onclick="toggleMobileNav(false)"><span data-i18n="nav_records">Рекорды RDRC</span><span class="mobile-nav-arrow" aria-hidden="true">›</span></a>
+        <a href="#team" class="mobile-nav-link" onclick="toggleMobileNav(false)"><span data-i18n="nav_team">Команда GTT</span><span class="mobile-nav-arrow" aria-hidden="true">›</span></a>
+        <a href="#moto" class="mobile-nav-link" onclick="toggleMobileNav(false)"><span data-i18n="nav_moto">Moto Division</span><span class="mobile-nav-arrow" aria-hidden="true">›</span></a>
+        <a href="#gallery" class="mobile-nav-link" onclick="toggleMobileNav(false)"><span data-i18n="nav_gallery">Жизнь ателье</span><span class="mobile-nav-arrow" aria-hidden="true">›</span></a>
+        <a href="#partners" class="mobile-nav-link" onclick="toggleMobileNav(false)"><span data-i18n="nav_partners">Партнеры</span><span class="mobile-nav-arrow" aria-hidden="true">›</span></a>
+        <a href="#contact" class="mobile-nav-link" onclick="toggleMobileNav(false)"><span data-i18n="nav_contact">Связь</span><span class="mobile-nav-arrow" aria-hidden="true">›</span></a>
       </nav>
 
       <div class="mobile-drawer-footer">
-        <a href="https://t.me/goshaturbotech" target="_blank" rel="noopener" class="btn-primary" style="text-align: center;" data-i18n="nav_telegram">Telegram Канал</a>
+        <a href="https://t.me/goshaturbotech" target="_blank" rel="noopener" class="mobile-drawer-tg-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 0 0-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.75-.55 2.92-1.27 4.86-2.11 5.83-2.52 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .39z"/></svg>
+          <span data-i18n="nav_telegram">Telegram Канал</span>
+        </a>
         <div class="mobile-drawer-contacts">
-          <div>Штаб: <a href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C%20%D0%9C%D0%BE%D0%B6%D0%B0%D0%B9%D1%81%D0%BA%D0%BE%D0%B5%20%D1%88%D0%BE%D1%81%D1%81%D0%B5%2C%20168" target="_blank" rel="noopener">Можайское ш., 168</a></div>
-          <div>Связь: <a href="tel:+74959900077">+7 (495) 990-00-77</a></div>
+          <div class="mobile-drawer-contact-row">
+            <span class="mobile-drawer-contact-lbl" data-i18n="drawer_hq_lbl">Штаб</span>
+            <a href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%2C%20%D0%9C%D0%BE%D0%B6%D0%B0%D0%B9%D1%81%D0%BA%D0%BE%D0%B5%20%D1%88%D0%BE%D1%81%D1%81%D0%B5%2C%20168" target="_blank" rel="noopener" data-i18n="drawer_hq_addr">Можайское ш., 168</a>
+          </div>
+          <div class="mobile-drawer-contact-row">
+            <span class="mobile-drawer-contact-lbl" data-i18n="drawer_phone_lbl">Связь</span>
+            <a href="tel:+74959900077">+7 (495) 990-00-77</a>
+          </div>
         </div>
       </div>
     </div>
@@ -146,7 +162,7 @@
   <section class="hero refive-dark" id="hero">
     <div class="hero-bg-container">
       <div class="hero-backdrop-img" id="heroBackdropImg"></div>
-      <video class="hero-video-bg" id="heroVideoBg" autoplay loop muted playsinline webkit-playsinline preload="none" poster="assets/photos/hero_atelier_backdrop_hd.webp">
+      <video class="hero-video-bg" id="heroVideoBg" autoplay loop muted playsinline webkit-playsinline preload="auto" poster="assets/photos/hero_atelier_backdrop_hd.webp">
         <source src="assets/videos/hero_dodge_9_4k.mp4?v=20261219_v1" type="video/mp4">
         <source src="assets/videos/gtr_kurdalagon_776_hero.mp4?v=20261209_v3" type="video/mp4">
       </video>
@@ -197,27 +213,44 @@
     </div>
 
     <div class="hangar-bg-switcher" id="hangarBgSwitcher" aria-label="Выбор фона секции">
-      <span class="hangar-bg-switcher-lbl">Фон:</span>
-      <button type="button" class="hangar-bg-btn" data-mode="atelier" onclick="setHangarBgMode('atelier')">1. Бокс GTT</button>
-      <button type="button" class="hangar-bg-btn" data-mode="embers" onclick="setHangarBgMode('embers')">2. Искры + Свет</button>
-      <button type="button" class="hangar-bg-btn" data-mode="video" onclick="setHangarBgMode('video')">3. Видео-бернаут</button>
-      <button type="button" class="hangar-bg-btn active" data-mode="blueprint" onclick="setHangarBgMode('blueprint')">4. Сетка + Щит</button>
+      <span class="hangar-bg-switcher-lbl" data-i18n="hangar_bg_lbl">Фон:</span>
+      <button type="button" class="hangar-bg-btn" data-mode="atelier" data-i18n="hangar_bg_1" onclick="setHangarBgMode('atelier')">1. Бокс GTT</button>
+      <button type="button" class="hangar-bg-btn" data-mode="embers" data-i18n="hangar_bg_2" onclick="setHangarBgMode('embers')">2. Искры + Свет</button>
+      <button type="button" class="hangar-bg-btn" data-mode="video" data-i18n="hangar_bg_3" onclick="setHangarBgMode('video')">3. Видео-бернаут</button>
+      <button type="button" class="hangar-bg-btn active" data-mode="blueprint" data-i18n="hangar_bg_4" onclick="setHangarBgMode('blueprint')">4. Сетка + Щит</button>
     </div>
 
     <div class="gtt-garage-head">
       <h2 class="refive-headline" data-i18n="garage_title">Проекты GTT</h2>
     </div>
 
-    <!-- High-End Category Switch Tabs: Race Builds vs Street / City Division -->
-    <div class="project-category-tabs" id="projectCategoryTabs">
-      <button type="button" class="category-tab-btn active" data-category="race" onclick="setProjectCategory('race')">
-        <span class="cat-title" data-i18n="cat_race">Гоночные болиды RDRC</span>
-        <span class="cat-count" id="countRaceProjects">30</span>
-      </button>
-      <button type="button" class="category-tab-btn" data-category="street" onclick="setProjectCategory('street')">
-        <span class="cat-title" data-i18n="cat_street">Гражданский тюнинг</span>
-        <span class="cat-count" id="countStreetProjects">3</span>
-      </button>
+    <!-- High-End Category Switch Tabs + View Layout Switcher -->
+    <div class="garage-controls-bar">
+      <div class="project-category-tabs" id="projectCategoryTabs">
+        <button type="button" class="category-tab-btn active" data-category="race" onclick="setProjectCategory('race')">
+          <span class="cat-title" data-i18n="cat_race">Гоночные болиды RDRC</span>
+          <span class="cat-count" id="countRaceProjects">27</span>
+        </button>
+        <button type="button" class="category-tab-btn" data-category="street" onclick="setProjectCategory('street')">
+          <span class="cat-title" data-i18n="cat_street">Гражданский тюнинг</span>
+          <span class="cat-count" id="countStreetProjects">5</span>
+        </button>
+      </div>
+
+      <div class="garage-view-switcher" id="garageViewSwitcher" role="group" aria-label="Режим отображения автомобилей">
+        <button type="button" class="garage-view-btn" data-view="grid2" onclick="setGarageViewMode('grid2')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="4" width="7.5" height="7" rx="1.5"/><rect x="13.5" y="4" width="7.5" height="7" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7" rx="1.5"/></svg>
+          <span data-i18n="view_mode_grid2">2 в ряд</span>
+        </button>
+        <button type="button" class="garage-view-btn" data-view="slider" onclick="setGarageViewMode('slider')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2.5" y="5" width="13" height="14" rx="2"/><path d="M19 7v10"/><path d="M22 9v6"/></svg>
+          <span data-i18n="view_mode_slider">Слайдер</span>
+        </button>
+        <button type="button" class="garage-view-btn" data-view="wide" onclick="setGarageViewMode('wide')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="5" width="18" height="14" rx="2"/></svg>
+          <span data-i18n="view_mode_wide">Крупно</span>
+        </button>
+      </div>
     </div>
 
     <!-- Filter Pills for Cars (Hidden by default; revealed when expanded) -->
@@ -236,10 +269,21 @@
       <!-- Populated via js/app.js -->
     </div>
 
+    <!-- Carousel Step Controls (visible in Slider mode) -->
+    <div class="garage-slider-nav" id="garageSliderNav" style="display: none;">
+      <button type="button" class="garage-slider-arrow" onclick="stepGarageSlider(-1)" aria-label="Предыдущие авто">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <span class="garage-slider-status" id="garageSliderStatus">Листайте проекты →</span>
+      <button type="button" class="garage-slider-arrow" onclick="stepGarageSlider(1)" aria-label="Следующие авто">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+
     <!-- Expand / Collapse All Cars Wrap -->
     <div class="garage-expand-wrap" id="garageExpandWrap">
       <button class="btn-garage-expand" id="btnGarageExpand" onclick="toggleGarageExpand()">
-        <span class="expand-text" id="garageExpandText">Показать все проекты (ещё 27 болидов)</span>
+        <span class="expand-text" id="garageExpandText">Показать все проекты (+23)</span>
         <svg class="expand-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
     </div>
@@ -280,7 +324,7 @@
       <div class="founder-content">
         <h2 class="founder-title" data-i18n="founder_name">Гоша Перцхелия</h2>
         <p class="founder-bio-text" data-i18n="founder_bio">
-          За 15+ лет увлечения предельной скоростью Гоша Перцхелия прошел путь от первых кастомных турбо-проектов до постройки сложнейших гиперкаров и дрэгстеров, признанных мировым сообществом энтузиастов. Он лично курирует инженерные разработки, калибрует электронные блоки управления и тестирует болиды на главных треках и дрэг-стрипах RDRC.
+          За 15+ лет в мире предельных скоростей Гоша Перцхелия и его команда GoshaTurboTech прошли путь от первых кастомных турбо-проектов до создания сложнейших гиперкаров и дрэг-болидов, признанных на мировой арене. Вместе с командой инженеров, мотористов и калибровщиков он проектирует силовые установки, настраивает электронику и выводит автомобили на главные рекорды треков и дрэг-стрипов RDRC.
         </p>
 
         <div class="founder-stats">
@@ -1608,53 +1652,69 @@
   <section class="contact-section refive-dark" id="contact">
     <div class="gtt-contact-editorial">
       <div class="gtt-contact-top">
-        <h2 class="gtt-contact-heading" data-i18n="contact_hq_title">ТЮНИНГ-АТЕЛЬЕ GOSHATURBOTECH</h2>
-        <img src="assets/photos/gtt_shield_2025.svg" alt="" class="gtt-contact-shield-spin" aria-hidden="true" width="46" height="46" loading="lazy" decoding="async">
+        <div class="gtt-contact-brand-head">
+          <div class="gtt-contact-shield-box">
+            <img src="assets/photos/gtt_shield_2025.svg" alt="" class="gtt-contact-shield-spin" aria-hidden="true" width="48" height="48" loading="lazy" decoding="async">
+          </div>
+          <div class="gtt-contact-head-text">
+            <span class="gtt-contact-eyebrow" data-i18n="contact_hq_eyebrow">Штаб-квартира и лаборатория RDRC</span>
+            <h2 class="gtt-contact-heading" data-i18n="contact_hq_title">ТЮНИНГ-АТЕЛЬЕ GOSHATURBOTECH</h2>
+          </div>
+        </div>
+        <div class="gtt-contact-status-pill">
+          <span class="gtt-status-dot" aria-hidden="true"></span>
+          <span data-i18n="contact_spec_hours_val">Ежедневно 09:00–20:00</span>
+        </div>
       </div>
 
       <div class="gtt-contact-columns">
-        <div class="gtt-contact-col">
+        <div class="gtt-contact-card">
           <span class="gtt-contact-lbl" data-i18n="contact_phone_label">Прямая линия</span>
           <a href="tel:+74959900077" class="gtt-contact-phone">+7 (495) 990-00-77</a>
           <a href="mailto:info@goshaturbotech.com" class="gtt-contact-sublink">info@goshaturbotech.com</a>
         </div>
 
-        <div class="gtt-contact-col">
-          <span class="gtt-contact-lbl" data-i18n="contact_location_lbl">Локация и график</span>
+        <div class="gtt-contact-card">
+          <span class="gtt-contact-lbl" data-i18n="contact_location_lbl">Локация и адрес</span>
           <div class="gtt-contact-val" data-i18n="contact_center_addr">Можайское шоссе, 168</div>
-          <div class="gtt-contact-muted" data-i18n="contact_spec_hours_val">Ежедневно 09:00–20:00</div>
+          <button type="button" class="gtt-copy-addr-btn" onclick="copyGttAddress(this)" data-i18n="contact_copy_addr">Скопировать адрес</button>
         </div>
 
-        <div class="gtt-contact-col gtt-contact-col--actions">
+        <div class="gtt-contact-card gtt-contact-col--actions">
+          <span class="gtt-contact-lbl" data-i18n="contact_nav_channels_lbl">Маршрут и каналы</span>
           <a href="yandexnavi://build_route_on_map?lat_to=55.70845&lon_to=37.38530" onclick="openYandexNavi(event, this)" class="refive-trust-pill" data-i18n="contact_btn_route">Построить маршрут</a>
           <div class="refive-trust-channels">
             <a href="https://t.me/goshaturbotech" target="_blank" rel="noopener">Telegram</a>
-            <span>·</span>
             <a href="https://vk.ru/goshaturbotech" target="_blank" rel="noopener">VK</a>
-            <span>·</span>
+            <a href="https://www.youtube.com/@GoshaTurboTech" target="_blank" rel="noopener">YouTube</a>
             <a href="https://yandex.ru/maps/?ll=37.38530%2C55.70845&amp;z=16&amp;pt=37.38530%2C55.70845%2Cpm2orgm" target="_blank" rel="noopener" data-i18n="contact_sub_yandex">Яндекс Карты</a>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Full-Width Stylized Yandex Map with Mode Switcher -->
-    <div class="refive-dark-map-wrap refive-dark-map-wrap--full" id="gttMapWrap">
-      <div class="gtt-map-mode-switch" role="group" aria-label="Режим карты">
-        <button type="button" class="gtt-map-mode-btn active" data-map-mode="dark" data-i18n="map_mode_dark" onclick="setGttMapMode('dark')">Тёмная</button>
-        <button type="button" class="gtt-map-mode-btn" data-map-mode="light" data-i18n="map_mode_light" onclick="setGttMapMode('light')">Светлая</button>
-        <button type="button" class="gtt-map-mode-btn" data-map-mode="sat" data-i18n="map_mode_sat" onclick="setGttMapMode('sat')">Спутник</button>
-        <button type="button" class="gtt-map-mode-btn" data-map-mode="hybrid" data-i18n="map_mode_hybrid" onclick="setGttMapMode('hybrid')">Гибрид</button>
+    <!-- Full-Width Stylized Yandex Map with Integrated Topbar (never collides with Yandex internal controls) -->
+    <div class="gtt-map-shell" id="gttMapShell">
+      <div class="gtt-map-topbar">
+        <div class="gtt-map-mode-switch" role="group" aria-label="Режим карты">
+          <button type="button" class="gtt-map-mode-btn active" data-map-mode="dark" data-i18n="map_mode_dark" onclick="setGttMapMode('dark')">Тёмная</button>
+          <button type="button" class="gtt-map-mode-btn" data-map-mode="light" data-i18n="map_mode_light" onclick="setGttMapMode('light')">Светлая</button>
+          <button type="button" class="gtt-map-mode-btn" data-map-mode="sat" data-i18n="map_mode_sat" onclick="setGttMapMode('sat')">Спутник</button>
+          <button type="button" class="gtt-map-mode-btn" data-map-mode="hybrid" data-i18n="map_mode_hybrid" onclick="setGttMapMode('hybrid')">Гибрид</button>
+        </div>
+        <a href="https://yandex.ru/maps/?ll=37.38530%2C55.70845&amp;z=16&amp;pt=37.38530%2C55.70845%2Cpm2orgm" target="_blank" rel="noopener" class="gtt-map-open-ext" data-i18n="map_open_yandex">Открыть в Яндекс Картах ↗</a>
       </div>
-      <iframe
-        id="gttYandexMapFrame"
-        class="refive-dark-map-frame"
-        data-current-mode="dark"
-        referrerpolicy="strict-origin-when-cross-origin"
-        src="https://yandex.ru/map-widget/v1/?ll=37.38530%2C55.70845&z=16&pt=37.38530%2C55.70845,pm2orgm&l=map&theme=dark"
-        title="Карта проезда GoshaTurboTech — Можайское шоссе, 168"
-        allowfullscreen>
-      </iframe>
+      <div class="refive-dark-map-wrap refive-dark-map-wrap--full" id="gttMapWrap">
+        <iframe
+          id="gttYandexMapFrame"
+          class="refive-dark-map-frame"
+          data-current-mode="dark"
+          referrerpolicy="strict-origin-when-cross-origin"
+          src="https://yandex.ru/map-widget/v1/?ll=37.38530%2C55.70845&z=16&pt=37.38530%2C55.70845,pm2orgm&l=map&theme=dark"
+          title="Карта проезда GoshaTurboTech — Можайское шоссе, 168"
+          allowfullscreen>
+        </iframe>
+      </div>
     </div>
   </section>
 
@@ -1797,7 +1857,7 @@
   </button>
 
   <script src="js/media-db.js?v=20261107_v4"></script>
-  <script src="js/app.js?v=20261220_v41"></script>
+  <script src="js/app.js?v=20261227_v1"></script>
   <script>
     // Safeguard fallback: ensure preloader never hangs if external scripts fail
     setTimeout(function() {

@@ -11,5 +11,15 @@ venv/
 __pycache__/
 gtt_config.json
 .env
+.env.example
 *.bak
 *.bak.*
+
+# Keep admin panel, backend server, and local scratch directories out of public GitHub Pages
+private_admin/
+server.py
+database.py
+requirements.txt
+deploy/
+tmp/
+output/
