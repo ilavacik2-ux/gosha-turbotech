@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Manrope:wght@500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=20261209_v7">
-  <link rel="stylesheet" href="css/refive-theme.css?v=20261227_v1">
+  <link rel="stylesheet" href="css/refive-theme.css?v=20261227_v2">
   <style>
     html, body { background-color: #070709 !important; color: #fff; margin: 0; }
  #preloader { position: fixed; inset: 0; z-index: 999999; background: #070709; display: flex; align-items: center; justify-content: center; transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.5s ease; }
@@ -324,21 +324,24 @@
       <div class="founder-content">
         <h2 class="founder-title" data-i18n="founder_name">Гоша Перцхелия</h2>
         <p class="founder-bio-text" data-i18n="founder_bio">
-          За 15+ лет в мире предельных скоростей Гоша Перцхелия и его команда GoshaTurboTech прошли путь от первых кастомных турбо-проектов до создания сложнейших гиперкаров и дрэг-болидов, признанных на мировой арене. Вместе с командой инженеров, мотористов и калибровщиков он проектирует силовые установки, настраивает электронику и выводит автомобили на главные рекорды треков и дрэг-стрипов RDRC.
+          Более 15 лет в большом автоспорте основатель и главный идеолог GoshaTurboTech Гоша Перцхелия строит инженерное ателье мирового уровня — от первых кастомных турбо-проектов до рекордных гиперкаров и драг-болидов. Под его руководством коллектив мотористов, инженеров и калибровщиков проектирует силовые установки, настраивает электронику и выводит автомобили на главные рекорды треков и дрэг-стрипов RDRC.
         </p>
 
         <div class="founder-stats">
-          <div class="founder-stat-item">
-            <div class="num">15+</div>
+          <div class="founder-stat-item" data-radar-target="15" data-radar-suffix="+" data-radar-fill="88">
+            <div class="num"><span class="founder-stat-counter">15</span>+</div>
             <div class="desc" data-i18n="founder_stat1">Лет в автоспорте</div>
+            <div class="founder-stat-radar" aria-hidden="true"><span class="founder-stat-radar-fill"></span></div>
           </div>
-          <div class="founder-stat-item">
-            <div class="num">12+</div>
+          <div class="founder-stat-item" data-radar-target="12" data-radar-suffix="+" data-radar-fill="92">
+            <div class="num"><span class="founder-stat-counter">12</span>+</div>
             <div class="desc" data-i18n="founder_stat2">Мировых & Евро рекордов</div>
+            <div class="founder-stat-radar" aria-hidden="true"><span class="founder-stat-radar-fill"></span></div>
           </div>
-          <div class="founder-stat-item">
-            <div class="num">100%</div>
+          <div class="founder-stat-item" data-radar-target="100" data-radar-suffix="%" data-radar-fill="100">
+            <div class="num"><span class="founder-stat-counter">100</span>%</div>
             <div class="desc" data-i18n="founder_stat3">Кастомный инжиниринг</div>
+            <div class="founder-stat-radar" aria-hidden="true"><span class="founder-stat-radar-fill"></span></div>
           </div>
         </div>
 
@@ -386,7 +389,30 @@
     <div class="records-bg-backdrop"></div>
 
     <div class="records-editorial-single" style="position: relative; z-index: 5;">
-      <h2 class="refive-headline" data-i18n="records_title">Мировые рекорды и победы RDRC</h2>
+      <h2 class="refive-headline records-headline-with-rdrc">
+        <span data-i18n="records_title_prefix">Мировые рекорды и победы</span>
+        <span class="rdrc-sticker-badge" aria-label="RDRC">
+          <svg viewBox="0 0 184 52" width="128" height="36" role="img" aria-label="RDRC">
+            <rect x="1" y="1" width="182" height="50" rx="8" fill="#FFD200"/>
+            <!-- R -->
+            <path d="M12 10h24c6 0 10 4 10 10 0 5-3 8-7 9l8 13H35l-6-11h-6v11H12V10zm11 8v6h9c2 0 3-1 3-3s-1-3-3-3h-9z" fill="#0B0B0E"/>
+            <polygon points="22,19 31,21 25,25 32,29 22,29" fill="#FF4800"/>
+            <polygon points="23,21 28,23 24,26" fill="#FFD200"/>
+            <!-- D -->
+            <path d="M54 10h22c9 0 15 6 15 16s-6 16-15 16H54V10zm11 9v14h9c4 0 6-3 6-7s-2-7-6-7h-9z" fill="#0B0B0E"/>
+            <polygon points="65,20 79,26 65,32 71,26" fill="#FF4800"/>
+            <polygon points="66,23 74,26 66,29" fill="#FFD200"/>
+            <!-- R -->
+            <path d="M98 10h24c6 0 10 4 10 10 0 5-3 8-7 9l8 13h-12l-6-11h-6v11H98V10zm11 8v6h9c2 0 3-1 3-3s-1-3-3-3h-9z" fill="#0B0B0E"/>
+            <polygon points="108,19 117,21 111,25 118,29 108,29" fill="#FF4800"/>
+            <polygon points="109,21 114,23 110,26" fill="#FFD200"/>
+            <!-- C -->
+            <path d="M168 20h-13c-3 0-5 2-5 6s2 6 5 6h13v10h-15c-10 0-16-6-16-16s6-16 16-16h15v10z" fill="#0B0B0E"/>
+            <polygon points="148,26 162,21 157,26 162,31" fill="#FF4800"/>
+            <polygon points="151,26 158,24 156,26 158,28" fill="#FFD200"/>
+          </svg>
+        </span>
+      </h2>
     </div>
 
     <!-- RDRC Timing Board & Live Car Preview -->
@@ -1657,13 +1683,9 @@
             <img src="assets/photos/gtt_shield_2025.svg" alt="" class="gtt-contact-shield-spin" aria-hidden="true" width="48" height="48" loading="lazy" decoding="async">
           </div>
           <div class="gtt-contact-head-text">
-            <span class="gtt-contact-eyebrow" data-i18n="contact_hq_eyebrow">Штаб-квартира и лаборатория RDRC</span>
             <h2 class="gtt-contact-heading" data-i18n="contact_hq_title">ТЮНИНГ-АТЕЛЬЕ GOSHATURBOTECH</h2>
+            <span class="gtt-contact-hours-line" data-i18n="contact_spec_hours_val">Ежедневно 09:00–20:00</span>
           </div>
-        </div>
-        <div class="gtt-contact-status-pill">
-          <span class="gtt-status-dot" aria-hidden="true"></span>
-          <span data-i18n="contact_spec_hours_val">Ежедневно 09:00–20:00</span>
         </div>
       </div>
 
@@ -1681,14 +1703,8 @@
         </div>
 
         <div class="gtt-contact-card gtt-contact-col--actions">
-          <span class="gtt-contact-lbl" data-i18n="contact_nav_channels_lbl">Маршрут и каналы</span>
+          <span class="gtt-contact-lbl" data-i18n="contact_route_lbl">Навигатор</span>
           <a href="yandexnavi://build_route_on_map?lat_to=55.70845&lon_to=37.38530" onclick="openYandexNavi(event, this)" class="refive-trust-pill" data-i18n="contact_btn_route">Построить маршрут</a>
-          <div class="refive-trust-channels">
-            <a href="https://t.me/goshaturbotech" target="_blank" rel="noopener">Telegram</a>
-            <a href="https://vk.ru/goshaturbotech" target="_blank" rel="noopener">VK</a>
-            <a href="https://www.youtube.com/@GoshaTurboTech" target="_blank" rel="noopener">YouTube</a>
-            <a href="https://yandex.ru/maps/?ll=37.38530%2C55.70845&amp;z=16&amp;pt=37.38530%2C55.70845%2Cpm2orgm" target="_blank" rel="noopener" data-i18n="contact_sub_yandex">Яндекс Карты</a>
-          </div>
         </div>
       </div>
     </div>
@@ -1857,7 +1873,7 @@
   </button>
 
   <script src="js/media-db.js?v=20261107_v4"></script>
-  <script src="js/app.js?v=20261227_v1"></script>
+  <script src="js/app.js?v=20261227_v2"></script>
   <script>
     // Safeguard fallback: ensure preloader never hangs if external scripts fail
     setTimeout(function() {

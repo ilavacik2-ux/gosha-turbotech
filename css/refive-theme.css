@@ -20,15 +20,15 @@
 
 /* Smooth adaptive navbar over light vs dark sections */
 .navbar {
-  background: rgba(7, 7, 9, 0.56) !important;
-  backdrop-filter: blur(18px) !important;
-  -webkit-backdrop-filter: blur(18px) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  background: linear-gradient(180deg, rgba(6, 7, 10, 0.94) 0%, rgba(7, 7, 9, 0.86) 100%) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
   transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease !important;
 }
 
 .navbar.navbar--light {
-  background: rgba(20, 20, 24, 0.78) !important;
+  background: rgba(10, 11, 15, 0.92) !important;
   border-bottom-color: rgba(255, 255, 255, 0.1) !important;
 }
 
@@ -2888,7 +2888,7 @@ section.refive-dark:not(.hero) > :not(.hangar-smoke-fx) {
   align-items: center;
   justify-content: center;
   gap: 0.06em;
-  font-family: var(--font-display, 'Chakra Petch', sans-serif);
+  font-family: 'Chakra Petch', 'Manrope', sans-serif !important;
   font-style: italic;
   font-weight: 800;
   line-height: 1;
@@ -4342,6 +4342,329 @@ video {
   .gtt-map-shell .refive-dark-map-wrap--full {
     height: 340px !important;
   }
+}
+
+/* ==========================================================================
+   2026-12-27 v2 POLISH: HERO, DRAWER LOCK, GARAGE MODES, MODAL, RADAR & RDRC
+   ========================================================================== */
+
+/* Disable floating mobile bottom bar that causes scroll jitter & overlaps Safari UI */
+#mobileBottomBar,
+.mobile-bottom-bar {
+  display: none !important;
+}
+
+body {
+  padding-bottom: 0 !important;
+}
+
+/* Mobile Drawer Scroll Containment */
+#mobileDrawer {
+  overscroll-behavior: contain;
+}
+
+#mobileDrawer .mobile-drawer-content {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Mobile Hero: align headline/copy/telemetry flush & pull video slightly wider */
+@media (max-width: 768px) {
+  .hero {
+    padding: 84px 18px 34px !important;
+  }
+
+  .hero .hero-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .hero .hero-title {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding: 0 !important;
+    font-size: clamp(32px, 9.2vw, 44px) !important;
+    line-height: 1.03 !important;
+  }
+
+  .hero .hero-description {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .hero .hero-telemetry-bar {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding: 14px 0 0 !important;
+  }
+
+  .hero .hero-bg-container {
+    top: 52px !important;
+    height: 68svh !important;
+    min-height: 440px !important;
+    bottom: auto !important;
+  }
+
+  .hero .hero-video-bg,
+  .hero .hero-backdrop-img {
+    object-fit: cover !important;
+    object-position: center 46% !important;
+  }
+
+  .hero .hero-video-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(7, 7, 9, 0.72) 0%,
+      rgba(7, 7, 9, 0.06) 24%,
+      rgba(7, 7, 9, 0.14) 54%,
+      rgba(7, 7, 9, 0.82) 84%,
+      #070709 100%
+    ) !important;
+  }
+}
+
+/* Garage: Distinct Compact vs Large Cinema ("Крупно") on BOTH Desktop & Mobile */
+@media (min-width: 769px) {
+  #garageGrid[data-view-mode="grid2"] {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+  }
+
+  #garageGrid[data-view-mode="wide"] {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 26px !important;
+  }
+
+  #garageGrid[data-view-mode="wide"] .car-card-media {
+    height: auto !important;
+    aspect-ratio: 16 / 9 !important;
+  }
+
+  #garageGrid[data-view-mode="wide"] .car-card-info {
+    padding: 20px 22px 22px !important;
+  }
+
+  #garageGrid[data-view-mode="wide"] .car-model-title {
+    font-size: 19px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  #garageGrid[data-view-mode="wide"] {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+
+  #garageGrid[data-view-mode="wide"] .car-card {
+    border-radius: 16px !important;
+  }
+
+  #garageGrid[data-view-mode="wide"] .car-card-media {
+    aspect-ratio: 16 / 9 !important;
+    height: auto !important;
+  }
+
+  #garageGrid[data-view-mode="wide"] .car-card-info {
+    padding: 15px 16px 16px !important;
+  }
+
+  #garageGrid[data-view-mode="wide"] .car-model-title {
+    font-size: 15.5px !important;
+    line-height: 1.25 !important;
+  }
+}
+
+/* Brighten 1/4 Mile & Speed Labels on Car Cards */
+#garageGrid .car-specs-row .spec-lbl {
+  color: rgba(243, 240, 234, 0.78) !important;
+  font-weight: 600 !important;
+}
+
+.car-card-video-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 9px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(234, 91, 12, 0.14);
+  border: 1px solid rgba(234, 91, 12, 0.35);
+  color: #FF8A4C;
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* Car Modal: Crisp aligned metric columns on mobile + prominent top video CTA */
+.carmodal-top-video-wrap {
+  display: flex;
+  justify-content: center;
+  margin: -6px 0 18px;
+}
+
+.carmodal-top-video-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(234, 91, 12, 0.48);
+  background: linear-gradient(135deg, rgba(234, 91, 12, 0.22), rgba(234, 91, 12, 0.08));
+  color: #ffffff;
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.carmodal-top-video-btn:hover {
+  background: rgba(234, 91, 12, 0.3);
+  border-color: #EA5B0C;
+}
+
+@media (max-width: 768px) {
+  .carmodal-metric-card {
+    display: grid !important;
+    grid-template-columns: 24px minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 11px 14px !important;
+    text-align: left !important;
+  }
+
+  .carmodal-metric-icon {
+    order: 0 !important;
+    margin-bottom: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: rgba(243, 240, 234, 0.72) !important;
+  }
+
+  .carmodal-metric-lbl {
+    order: 1 !important;
+    margin-top: 0 !important;
+    text-align: left !important;
+    justify-self: start !important;
+    color: rgba(243, 240, 234, 0.72) !important;
+    font-size: 10.5px !important;
+    letter-spacing: 0.06em !important;
+  }
+
+  .carmodal-metric-val {
+    order: 2 !important;
+    justify-self: end !important;
+    font-size: 17px !important;
+  }
+}
+
+/* Founder Radar Progress Telemetry Bars */
+.founder-stat-radar {
+  width: 100%;
+  height: 3px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  position: relative;
+}
+
+.founder-stat-radar-fill {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #EA5B0C 0%, #FFB800 100%);
+  box-shadow: 0 0 10px rgba(234, 91, 12, 0.65);
+  transition: width 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Records Heading + Official RDRC Championship Sticker */
+.records-headline-with-rdrc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.rdrc-sticker-badge {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  transform: rotate(-1.5deg);
+  filter: drop-shadow(0 6px 14px rgba(255, 210, 0, 0.22));
+}
+
+.rdrc-sticker-badge svg {
+  display: block;
+  height: clamp(26px, 3.6vw, 38px);
+  width: auto;
+}
+
+/* Records Preview: remove meta clutter line & add compact mini photo thumbs in rows */
+.records-preview-meta {
+  display: none !important;
+}
+
+.records-row-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.records-row-thumb {
+  width: 44px;
+  height: 32px;
+  border-radius: 7px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #101218;
+}
+
+@media (max-width: 768px) {
+  .records-row-thumb {
+    width: 40px;
+    height: 30px;
+    border-radius: 6px;
+  }
+}
+
+/* Team: hide overlapping #01..#34 badge IDs */
+.team-badge-id {
+  display: none !important;
+}
+
+/* Partners: 4-Row Counter-Scrolling Marquee */
+.partners-dual-marquee.partners-quad-marquee {
+  gap: 14px !important;
+}
+
+@media (min-width: 769px) {
+  .partners-dual-marquee.partners-quad-marquee {
+    gap: 18px !important;
+  }
+}
+
+/* Contact: Clean Hours Subtitle (no green AI status dot) */
+.gtt-contact-hours-line {
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(239, 236, 230, 0.65);
 }
 
 
